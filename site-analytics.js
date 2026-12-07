@@ -1,8 +1,8 @@
 /* Vercel Web Analytics for pasero.app (no cookies; see privacy.html, section on the website).
    - A channel tag from a launch link (?src=reddit, kept by source-tag.js for this tab only) is passed on
      as utm_source, so visits can be counted per channel. Nothing else is added.
-   - A download click is counted as a page view of /download/<platform>: the free plan has no custom
-     events. The file itself still comes straight from GitHub Releases. */
+   - A download click is counted as a "Download" event with the platform (windows / macos / android).
+     The file itself still comes straight from GitHub Releases. */
 window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 window.va('beforeSend', function (event) {
   try {
@@ -20,5 +20,5 @@ document.addEventListener('click', function (event) {
   if (!link || link.getAttribute('aria-disabled') === 'true') return;
   var platform = link.getAttribute('data-release-platform');
   if (!/^(windows|macos|android)$/.test(platform || '')) return;
-  try { window.va('pageview', { route: '/download/' + platform, path: '/download/' + platform }); } catch (e) {}
+  try { window.va('event', { name: 'Download', data: { platform: platform } }); } catch (e) {}
 }, true);
