@@ -660,7 +660,7 @@ html[lang="zh-CN"] .hero h1,html[lang="zh-CN"] .explorer-title,html[lang="zh-CN"
  .header.nav-wrap .nav{order:3;flex:1 1 100%!important;justify-content:space-between!important;flex-wrap:wrap!important;row-gap:6px!important}
  .header.nav-wrap .actions{margin-left:auto!important}
 }</style><script>(function(){function fit(){var h=document.querySelector('.header'),n=h&&h.querySelector('.nav');if(!n)return;h.classList.remove('nav-wrap');var last=n.lastElementChild,a=h.querySelector('.actions');if(!last||!a)return;if(n.scrollWidth>n.clientWidth+1||last.getBoundingClientRect().right>a.getBoundingClientRect().left-2)h.classList.add('nav-wrap')}
-document.addEventListener('DOMContentLoaded',fit);addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('pasero:language',fit);document.addEventListener('pasero:language',fit);setTimeout(fit,600)})();</script></head>
+document.addEventListener('DOMContentLoaded',fit);addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('pasero:language',fit);document.addEventListener('pasero:language',fit);setTimeout(fit,600)})();</script><script src="/site-analytics.js?v=1"></script><script defer src="/_vercel/insights/script.js"></script></head>
 <body>
 <header class="header"><a class="hx-brand" href="index.html" aria-label="Pasero"><img class="hx-brand-full" src="assests/pasero-wordmark.png" alt="Pasero"><img class="hx-brand-mark" src="assests/pasero-mark.png" alt="" aria-hidden="true"></a><nav class="nav" aria-label="Main"><a href="#desktop-explorer">Desktop</a><a href="#mobile-story">Mobile</a><a href="#pricing">Pricing</a><a href="tools/index.html">Tools</a></nav><div class="actions"><div class="pasero-lang-picker" data-pasero-lang-picker><button type="button" class="pasero-lang-trigger" aria-label="Choose site language" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9"></path></svg></button><div class="pasero-lang-options" role="menu" hidden><button type="button" role="menuitemradio" data-pasero-lang-option="en" aria-checked="true">English</button><button type="button" role="menuitemradio" data-pasero-lang-option="zh" aria-checked="false">简体中文</button><button type="button" role="menuitemradio" data-pasero-lang-option="ja" aria-checked="false">日本語</button></div></div><a class="download" href="download.html">Download ↗︎</a></div></header>
 <main><section class="hx" aria-label="Pasero hero">
@@ -780,7 +780,7 @@ document.addEventListener('DOMContentLoaded',fit);addEventListener('load',fit);a
    <p class="px-lead" data-px-lead></p>
   </div>
   <div class="px-controls">
-   <div class="px-seg" role="group" data-px-billing><button type="button" data-value="annual" aria-pressed="true">Yearly</button><button type="button" data-value="monthly" aria-pressed="false">Monthly</button></div>
+   <div class="px-seg" role="group" data-px-billing><button type="button" data-value="early" aria-pressed="true">Early bird</button><button type="button" data-value="regular" aria-pressed="false">Regular</button></div>
    <div class="px-seg" role="group" data-px-currency><button type="button" data-value="USD" aria-pressed="true">USD</button><button type="button" data-value="JPY" aria-pressed="false">JPY</button><button type="button" data-value="CNY" aria-pressed="false">CNY</button></div>
   </div>
   <div class="px-plans" data-px-plans aria-live="polite"></div>
@@ -954,7 +954,7 @@ const storyRead=document.getElementById('story-read');const storyExpanded=docume
 storyRead.addEventListener('click',()=>{const open=storyRead.getAttribute('aria-expanded')!=='true';storyRead.setAttribute('aria-expanded',String(open));storyExpanded.hidden=!open;storyRead.firstChild.textContent=open?'Close the story ':'Read the story ';window.PaseroI18n?.refresh();});
 document.querySelectorAll('[data-story-lang]').forEach(button=>button.addEventListener('click',()=>{const lang=button.dataset.storyLang;document.querySelectorAll('[data-story-lang]').forEach(b=>{b.classList.toggle('selected',b===button);b.setAttribute('aria-pressed',String(b===button));});document.querySelectorAll('[data-story-content]').forEach(el=>el.hidden=el.dataset.storyContent!==lang); }));
 </script>
-<script src="pasero-ja.js?v=20261108-tools"></script><script src="pasero-i18n.js?v=20261108-tools"></script><script src="pricing-2026.js?v=3"></script><script src="pasero-flow.js?v=3"></script></body></html>
+<script src="pasero-ja.js?v=20261108-tools"></script><script src="pasero-i18n.js?v=20261108-tools"></script><script src="pricing-2026.js?v=4"></script><script src="pasero-flow.js?v=3"></script></body></html>
 
 
 

@@ -24,7 +24,7 @@ footer = footer.replace('href="download.html"', 'href="../download.html"')
 
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
        "font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net https://raw.githubusercontent.com; "
-       "img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'")
+       "img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'")
 
 def a(s): return html.escape(s, quote=True)
 def t(en, zh, ja, tag='span', cls=None, attrs=''):
@@ -131,7 +131,7 @@ def page(slug, titles, desc, body, scripts=(), noindex=False, csp=None):
            f'<meta http-equiv="Content-Security-Policy" content="{csp or CSP}">'
            f'<title>{html.escape(te)}</title><meta name="description" content="{a(desc)}">{robots}'
            f'<link rel="canonical" href="https://pasero.app/tools/{"" if slug == "index" else slug + ".html"}">'
-           + styles + f'<link rel="stylesheet" href="tools.css?v={V}b"><script src="../source-tag.js?v=1"></script></head>'
+           + styles + f'<link rel="stylesheet" href="tools.css?v={V}b"><script src="../source-tag.js?v=1"></script><script src="/site-analytics.js?v=1"></script><script defer src="/_vercel/insights/script.js"></script></head>'
            f'<body class="dl-page" id="top" data-title-en="{a(te)}" data-title-zh="{a(tz)}" data-title-ja="{a(tj)}">'
            + header + '<main class="dl tl" data-copy><div class="dl-wrap">' + body + '</div></main>' + footer +
            f'<script src="../pasero-ja.js?v=20261108-tools"></script><script src="../pasero-i18n.js?v=20261108-tools"></script>'
@@ -503,7 +503,7 @@ with open(os.path.join(OUT, 'figure.html'), 'w', encoding='utf8') as f:
 
 
 # ======================= Protocol finder & AI organiser ===================
-PROTO_CSP = CSP.replace("connect-src 'none'", "connect-src https://www.ebi.ac.uk https://gnfxemlrgjwcqxqruzev.supabase.co")
+PROTO_CSP = CSP.replace("connect-src 'self'", "connect-src 'self' https://www.ebi.ac.uk https://gnfxemlrgjwcqxqruzev.supabase.co")
 PROTO_PRIVATE = ('<p class="tl-private">' + LOCK +
   t('Search and PDF download go straight to Europe PMC. Only when you press AI organise, ask or rewrite is the protocol text sent to Pasero AI; it is not stored.',
     '搜索和下载 PDF 直接连 Europe PMC。只有点「AI 整理」「提问」「改写」时，方案文字才会发给 Pasero AI 处理，不会保存。',
