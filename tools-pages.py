@@ -450,9 +450,9 @@ tool_page('plot', ('Data', '数据', 'データ'),
 
 # ======================= Figure canvas ===================================
 FIG_PRIVATE = (f'<p class="tl-private">{LOCK}' +
-           t('Runs in your browser. Your figure stays on this computer and is never uploaded.',
-             '在你的浏览器里运行。图只保存在这台电脑上，不会上传。',
-             'ブラウザ内で動作します。図はこのパソコンにだけ保存され、送信されません。') + '</p>')
+           t('Runs in your browser. Your figure stays on this computer and is never uploaded. To draw a gene, only the gene name, ID, link or coordinates you type go to Ensembl; sequences you paste stay here.',
+             '在你的浏览器里运行。图只保存在这台电脑上，不会上传。画基因结构时，只把你输入的基因名、ID、链接或坐标发给 Ensembl；粘贴的序列不离开这台电脑。',
+             'ブラウザ内で動作します。図はこのパソコンにだけ保存され、送信されません。遺伝子を描くときは、入力した遺伝子名・ID・リンク・座標だけを Ensembl に送ります。貼り付けた配列はこのパソコンから出ません。') + '</p>')
 fig_body = ('<div class="tl-figure"><iframe id="figureFrame" class="tl-figure-frame" src="figure/app.html?lang=en" '
             'title="Pasero figure canvas" loading="eager"></iframe></div>' +
             t('Best on a computer. On a phone the canvas works, but it is small.',
@@ -463,6 +463,7 @@ fig_body = ('<div class="tl-figure"><iframe id="figureFrame" class="tl-figure-fr
             ''.join('<li>' + t(*x) + '</li>' for x in [
               ('2,000+ icons: lab ware, cells, organs, molecules, animals', '2,000 多个图标：实验器材、细胞、器官、分子、动物', '2,000 点以上のアイコン：実験器具、細胞、臓器、分子、動物'),
               ('12 templates: transfection to western blot, CRISPR, cloning, ELISA, RT-qPCR and more', '12 个样图：转染到 WB、CRISPR、克隆、ELISA、RT-qPCR 等', '12 種類の見本：トランスフェクションからウェスタン、CRISPR、クローニング、ELISA、RT-qPCR など'),
+              ('Gene structures drawn to scale: type a gene name, ID or a link from Ensembl, NCBI or UCSC, or paste a GenBank record, and mark gRNAs and primers', '按比例画基因结构：输入基因名、ID 或 Ensembl、NCBI、UCSC 的链接，或粘贴 GenBank 记录，再标出 gRNA 和引物', '遺伝子構造を縮尺どおりに：遺伝子名・ID・Ensembl / NCBI / UCSC のリンクを入れるか GenBank を貼り、gRNA やプライマーも表示'),
               ('Text, arrows, boxes, recolouring, alignment, undo', '文字、箭头、方框、改颜色、对齐、撤销', 'テキスト、矢印、四角、色の変更、整列、元に戻す'),
               ('PNG and SVG download with a small “Made with Pasero” mark', '下载 PNG 和 SVG，角落带一行小字 “Made with Pasero”', 'PNG・SVG でダウンロード（隅に小さく “Made with Pasero”）')]) +
             '</ul></div><div>' +
@@ -484,16 +485,16 @@ fig_body = ('<div class="tl-figure"><iframe id="figureFrame" class="tl-figure-fr
             '</section>')
 tool_page('figure', ('Figures', '科研作图', '作図'),
   ('Draw the experiment, <em>not the icons.</em>', '画实验，<em>不用画图标。</em>', '実験を描く。<em>アイコンは描かなくていい。</em>'),
-  ('A free canvas for lab workflows and study schematics: drag in science icons, start from a template, download PNG or SVG. No sign-up.',
-   '免费的科研作图画布：拖入科研图标，或者从样图开始，画实验流程和机制示意图，下载 PNG 或 SVG。无需注册。',
-   '実験の流れや模式図のための無料キャンバス。サイエンスアイコンをドラッグするか見本から始めて、PNG・SVG でダウンロード。登録不要。'),
+  ('A free canvas for lab workflows and study schematics: drag in science icons, start from a template, or draw a gene to scale, then download PNG or SVG. No sign-up.',
+   '免费的科研作图画布：拖入科研图标，从样图开始，或者按比例画基因结构，下载 PNG 或 SVG。无需注册。',
+   '実験の流れや模式図のための無料キャンバス。サイエンスアイコンをドラッグするか、見本から始めるか、遺伝子を縮尺どおりに描いて、PNG・SVG でダウンロード。登録不要。'),
   fig_body, (('In Pasero', '在 Pasero 里', 'Pasero なら'),
              ('Your figures, connected to your notes and slides.', '你的图，和笔记、组会 PPT 连在一起。', '図が、ノートとスライドにつながる。'),
              ('The same canvas is built into Pasero, the lab notebook for molecular biology. Draw from the steps you already recorded, keep every figure, and drop it into your next lab meeting.',
               '同一块画布也在 Pasero 里。Pasero 是为分子生物学做的实验记录软件：用已经记下的实验步骤直接出图，所有图都保存好，下次组会直接插进 PPT。',
               '同じキャンバスが、分子生物学のための実験ノート Pasero にも入っています。記録済みの手順から図を作り、すべての図を保存し、次のラボミーティングのスライドにそのまま使えます。')),
   ['figure-page.js'],
-  'Free science figure canvas: draw lab workflows and study schematics with 2,000+ free science icons (Bioicons and Pasero) and 12 templates such as transfection to western blot, CRISPR and RT-qPCR. Download PNG or SVG. Runs in your browser, no sign-up.')
+  'Free science figure canvas: draw lab workflows and study schematics with 2,000+ free science icons (Bioicons and Pasero) and 12 templates such as transfection to western blot, CRISPR and RT-qPCR, plus gene structures drawn to scale from a gene name, Ensembl, NCBI or UCSC link, or GenBank record, with gRNAs and primers marked. Download PNG or SVG. Runs in your browser, no sign-up.')
 # the figure page says what it keeps instead of the calculator wording
 with open(os.path.join(OUT, 'figure.html'), encoding='utf8') as f:
     _doc = f.read()
@@ -571,9 +572,9 @@ with open(os.path.join(OUT, 'protocol-organizer.html'), 'w', encoding='utf8') as
 
 # ======================= Hub =============================================
 HUB_PRIVATE = ('<p class="tl-private">' + LOCK +
-  t('The calculators and the figure canvas run entirely in your browser; nothing you type is uploaded. Only the protocol AI organiser sends text, when you sign in and ask it to.',
-    '计算器和作图画布全部在你的浏览器里运行，输入的内容不会上传。只有方案的 AI 整理，在你登录并点按钮时才会发送文字。',
-    '計算ツールと作図キャンバスはすべてブラウザ内で動作し、入力内容は送信されません。プロトコルの AI 整理だけは、ログインしてボタンを押したときに文章を送ります。') + '</p>')
+  t('The calculators and the figure canvas run in your browser; nothing you type is uploaded. Two exceptions: the canvas’s gene-structure tab sends the gene name, ID or coordinates you type to Ensembl, and the protocol AI organiser sends text when you sign in and ask it to.',
+    '计算器和作图画布在你的浏览器里运行，输入的内容不会上传。只有两处例外：作图画布的「基因结构」会把你输入的基因名、ID 或坐标发给 Ensembl 查询；方案的 AI 整理在你登录并点按钮时才会发送文字。',
+    '計算ツールと作図キャンバスはブラウザ内で動作し、入力内容は送信されません。例外は 2 つ：作図キャンバスの「遺伝子構造」は入力した遺伝子名・ID・座標を Ensembl に送って調べます。プロトコルの AI 整理は、ログインしてボタンを押したときに文章を送ります。') + '</p>')
 groups_html = ''
 for key, label in GROUPS:
     cards = ''.join(card(x) for x in TOOLS if x['group'] == key)
