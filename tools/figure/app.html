@@ -26,7 +26,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pill.primary:hover{background:#24372f}
 .pill.ai{background:var(--violet-bg);border-color:var(--violet-line);color:#4b3796}
 .spacer{flex:1}
-#zoomv{font-size:12px;color:var(--soft);min-width:42px;text-align:center}
+/* the stage scrolls inside its box; the zoom bar stays in the box's corner */
+#stageBox{position:relative;min-width:0;min-height:0}
+#stageBox>#stage{position:absolute;inset:0}
+#zoombar{position:absolute;right:16px;bottom:16px;z-index:5;display:flex;align-items:center;gap:2px;padding:4px 6px;border:1px solid var(--violet-line);border-radius:999px;background:#fff;box-shadow:0 2px 10px rgba(20,36,31,.12)}
+#zoombar button{border:0;background:transparent;border-radius:999px;height:32px;min-width:34px;padding:0 10px;font-size:15px;font-weight:700;line-height:1}
+#zoombar button:hover{background:var(--bg)}
+#zoombar button:focus-visible,.tb:focus-visible,.pill:focus-visible{outline:2px solid var(--violet);outline-offset:1px}
+#zoombar #zoomv{font-size:13px;min-width:56px;font-variant-numeric:tabular-nums}
+#zoombar #zoomFit{font-size:13px;font-weight:600}
+#zoombar i{width:1px;height:18px;background:var(--line);margin:0 2px}
+#main.nolib{grid-template-columns:1fr auto}
+#main.nolib #lib{display:none}
+#stage.pan,#stage.pan *{cursor:grab!important}
+#stage.panning,#stage.panning *{cursor:grabbing!important}
 select.small{border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:12px;background:#fff;height:30px}
 #aibar{display:none;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);background:#fbfaff;align-items:flex-start}
 #aibar.open{display:flex}
@@ -57,7 +70,9 @@ select.small{border:1px solid var(--line);border-radius:8px;padding:4px 6px;font
 .empty{grid-column:span 3;color:var(--soft);font-size:12px;padding:12px 4px;line-height:1.5}
 #more{grid-column:span 3}
 #stage{position:relative;overflow:auto;background:var(--bg);min-height:0}
-#stageInner{min-width:100%;min-height:100%;display:flex;align-items:center;justify-content:center;padding:28px}
+/* centred with auto margins, not justify-content: a figure zoomed past the stage must stay reachable on its left and top */
+#stageInner{min-width:100%;min-height:100%;width:max-content;height:max-content;display:flex;padding:28px}
+#canvasWrap{margin:auto}
 #canvasWrap{box-shadow:0 1px 3px rgba(20,36,31,.12),0 10px 30px rgba(20,36,31,.08);background:#fff;line-height:0}
 #props{width:0;overflow:hidden;border-left:1px solid var(--line);background:#fff;transition:width .12s}
 #props.open{width:236px;overflow:auto}
@@ -138,7 +153,9 @@ html,body{height:100%}
   #grid{grid-template-columns:repeat(5,minmax(0,1fr))}
   .tpl,.empty,#more{grid-column:span 5}
   #props.open{position:absolute;right:0;top:0;bottom:0;z-index:6;box-shadow:-8px 0 24px rgba(20,36,31,.12)}
-  #stage{min-height:320px}
+  #stageBox{min-height:320px}
+  #main.nolib{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  #zoombar{right:10px;bottom:10px}
   #title{width:110px}
 }
 </style>
@@ -146,6 +163,7 @@ html,body{height:100%}
 <body>
 <div id="app">
   <div id="top">
+    <button class="tb" id="libToggle" data-tip="libHide" aria-pressed="true">◧</button>
     <input id="title" spellcheck="false">
     <div class="sep"></div>
     <button class="tb" id="undo" data-tip="undo">↶</button>
@@ -157,11 +175,10 @@ html,body{height:100%}
     <button class="tb" id="addRect" data-tip="rect">▭</button>
     <button class="tb" id="addEllipse" data-tip="ellipse">◯</button>
     <div class="sep"></div>
-    <button class="tb" id="zoomOut">−</button><span id="zoomv">100%</span><button class="tb" id="zoomIn">+</button>
-    <button class="tb" id="zoomFit" data-tip="fit">⤢</button>
     <select class="small" id="size"></select>
     <div class="sep"></div>
         <div class="spacer"></div>
+    <button class="pill" id="fullBtn"></button>
     <button class="pill" id="newBtn"></button>
     <button class="pill" id="exportBtn"></button>
     <a class="pill primary" id="ctaBtn" href="../../download.html?src=figure-tool" target="_top" rel="noopener"></a>
@@ -173,12 +190,15 @@ html,body{height:100%}
       <div id="cats"></div>
       <div id="grid"></div>
     </div>
-    <div id="stage"><div id="stageInner"><div id="canvasWrap"><canvas id="c"></canvas></div></div><div id="toast"></div><div id="busy"></div></div>
+    <div id="stageBox">
+      <div id="stage"><div id="stageInner"><div id="canvasWrap"><canvas id="c"></canvas></div></div><div id="toast"></div><div id="busy"></div></div>
+      <div id="zoombar"><button id="zoomOut" data-tip="zout">−</button><button id="zoomv" data-tip="z100">100%</button><button id="zoomIn" data-tip="zin">+</button><i></i><button id="zoomFit" data-tip="fit"></button></div>
+    </div>
     <div id="props"><div id="propsIn"></div></div>
   </div>
 </div>
 <div id="menu"></div>
 <div id="legendBox"><div id="legendCard"><b id="legendTitle"></b><p id="legendHelp"></p><textarea id="legendText" readonly></textarea><div class="acts"><button class="pill" id="legendClose"></button><button class="pill primary" id="legendCopy"></button></div></div></div>
-<script src="app.js"></script>
+<script src="app.js?v=20261215a"></script>
 </body>
 </html>

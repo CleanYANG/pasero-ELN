@@ -5,7 +5,7 @@
 const INK = "#14241f", ACCENT = "#8e73cf", TINT = "#e8e1f7";
 const FONT = '"Noto Sans CJK SC","Microsoft YaHei","Yu Gothic UI","Hiragino Sans","Helvetica Neue",Arial,sans-serif';
 const T = {
-  en: { title: "Untitled figure", legend: "Copy figure-legend credit", legendTitle: "Credit for your figure legend", legendHelp: "Paste this into the figure legend or acknowledgements. Pasero icons are CC BY 4.0, so this line is all the credit they need.", legendCopy: "Copy", legendCopied: "Copied", undo: "Undo (Ctrl+Z)", redo: "Redo (Ctrl+Y)", text: "Text", arrow: "Arrow", line: "Line", rect: "Box", ellipse: "Ellipse", fit: "Fit to window",
+  en: { title: "Untitled figure", legend: "Copy figure-legend credit", legendTitle: "Credit for your figure legend", legendHelp: "Paste this into the figure legend or acknowledgements. Pasero icons are CC BY 4.0, so this line is all the credit they need.", legendCopy: "Copy", legendCopied: "Copied", undo: "Undo (Ctrl+Z)", redo: "Redo (Ctrl+Y)", text: "Text", arrow: "Arrow", line: "Line", rect: "Box", ellipse: "Ellipse", fit: "Fit to window", fitShort: "Fit", zin: "Zoom in (Ctrl + wheel)", zout: "Zoom out (Ctrl + wheel)", z100: "Actual size (100%)", full: "Full screen", fullExit: "Exit full screen", libHide: "Hide or show the icon panel",
         ai: "✨ AI layout", save: "Save", note: "Save to note", export: "Export", aiGo: "Lay out", aiClose: "Close", aiPh: "Describe the figure, e.g. HEK293T transfected with Flag-X, IP after 48 h, then western blot for Flag and GAPDH",
         aiInfo: "AI picks icons from the library and arranges them; you can edit everything afterwards. Uses 3 AI points.", aiAppend: "Add to the current figure",
         icons: "Icons", templates: "Templates", notes: "From notes", search: "Search icons", all: "All", own: "Pasero", more: "Show more",
@@ -16,7 +16,7 @@ const T = {
         none: "None", end: "End", both: "Both", radius: "Corners", saved: "Saved", credit: "Icon credits", exportPng: "PNG image", exportSvg: "SVG (vector)", exportPdf: "PDF",
         sizes: { "1600x900": "16:9 slide", "1200x900": "4:3 slide", "1000x1000": "Square", "1240x1754": "A4 portrait", "1754x1240": "A4 landscape" },
         replace: "Replace the current figure", canvasBg: "Background", white: "White", transparent: "Transparent", busy: "Working…", emptyHint: "Click or drag an icon from the left onto the canvas" },
-  zh: { title: "未命名图", legend: "复制图注推荐语", legendTitle: "图注推荐语", legendHelp: "把这段话写进图注或致谢。Pasero 图标采用 CC BY 4.0 许可，写上这一句就满足署名要求。", legendCopy: "复制", legendCopied: "已复制", undo: "撤销（Ctrl+Z）", redo: "重做（Ctrl+Y）", text: "文字", arrow: "箭头", line: "线", rect: "方框", ellipse: "椭圆", fit: "适合窗口",
+  zh: { title: "未命名图", legend: "复制图注推荐语", legendTitle: "图注推荐语", legendHelp: "把这段话写进图注或致谢。Pasero 图标采用 CC BY 4.0 许可，写上这一句就满足署名要求。", legendCopy: "复制", legendCopied: "已复制", undo: "撤销（Ctrl+Z）", redo: "重做（Ctrl+Y）", text: "文字", arrow: "箭头", line: "线", rect: "方框", ellipse: "椭圆", fit: "适合窗口", fitShort: "适应窗口", zin: "放大（Ctrl + 滚轮）", zout: "缩小（Ctrl + 滚轮）", z100: "实际大小（100%）", full: "全屏", fullExit: "退出全屏", libHide: "收起或展开图标栏",
         ai: "✨ AI 排版", save: "保存", note: "存到笔记", export: "导出", aiGo: "排版", aiClose: "关闭", aiPh: "描述你要的图，例如：HEK293T 转染 Flag-X，48 h 后做 IP，再用 WB 检测 Flag 和 GAPDH",
         aiInfo: "AI 从图库挑图标并排好位置，之后每一处都可以自己改。每次用 3 点 AI 点数。", aiAppend: "加到当前图里",
         icons: "图标", templates: "样图", notes: "从笔记", search: "搜索图标", all: "全部", own: "Pasero", more: "显示更多",
@@ -27,7 +27,7 @@ const T = {
         none: "无", end: "末端", both: "两端", radius: "圆角", saved: "已保存", credit: "图标来源", exportPng: "PNG 图片", exportSvg: "SVG 矢量图", exportPdf: "PDF",
         sizes: { "1600x900": "16:9 幻灯片", "1200x900": "4:3 幻灯片", "1000x1000": "正方形", "1240x1754": "A4 竖版", "1754x1240": "A4 横版" },
         replace: "替换当前的图", canvasBg: "背景", white: "白色", transparent: "透明", busy: "处理中…", emptyHint: "从左边点击或拖动图标到画布上" },
-  ja: { title: "無題の図", legend: "図の説明用クレジットをコピー", legendTitle: "図の説明に入れるクレジット", legendHelp: "図の説明（レジェンド）か謝辞に貼り付けてください。Pasero のアイコンは CC BY 4.0 なので、この 1 文でクレジットの条件を満たします。", legendCopy: "コピー", legendCopied: "コピーしました", undo: "元に戻す（Ctrl+Z）", redo: "やり直す（Ctrl+Y）", text: "テキスト", arrow: "矢印", line: "線", rect: "四角", ellipse: "楕円", fit: "ウィンドウに合わせる",
+  ja: { title: "無題の図", legend: "図の説明用クレジットをコピー", legendTitle: "図の説明に入れるクレジット", legendHelp: "図の説明（レジェンド）か謝辞に貼り付けてください。Pasero のアイコンは CC BY 4.0 なので、この 1 文でクレジットの条件を満たします。", legendCopy: "コピー", legendCopied: "コピーしました", undo: "元に戻す（Ctrl+Z）", redo: "やり直す（Ctrl+Y）", text: "テキスト", arrow: "矢印", line: "線", rect: "四角", ellipse: "楕円", fit: "ウィンドウに合わせる", fitShort: "全体表示", zin: "拡大（Ctrl + ホイール）", zout: "縮小（Ctrl + ホイール）", z100: "実寸（100%）", full: "全画面", fullExit: "全画面を終了", libHide: "アイコン欄を隠す・表示する",
         ai: "✨ AI レイアウト", save: "保存", note: "ノートに保存", export: "書き出し", aiGo: "レイアウト", aiClose: "閉じる", aiPh: "図の内容を書いてください。例：HEK293T に Flag-X をトランスフェクションし、48 時間後に IP、Flag と GAPDH をウェスタンで検出",
         aiInfo: "AI が図ライブラリからアイコンを選んで配置します。あとからすべて編集できます。1 回 3 ポイント。", aiAppend: "今の図に追加",
         icons: "アイコン", templates: "見本", notes: "ノートから", search: "アイコンを検索", all: "すべて", own: "Pasero", more: "さらに表示",
@@ -281,7 +281,22 @@ async function loadSpec(spec, replace) {
 function fitZoom() {
   const st = $("stage");
   const z = Math.min((st.clientWidth - 56) / S.w, (st.clientHeight - 56) / S.h);
+  S.fit = true;  // "fit" follows the window until the user picks a zoom of their own
   setZoom(Math.max(0.1, Math.min(2, z)));
+}
+const ZOOM_MIN = 0.1, ZOOM_MAX = 8;
+/* Zoom to z keeping the point under (cx, cy) where it is (the middle of the stage when none is given). */
+function zoomTo(z, cx, cy) {
+  z = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, z));
+  const st = $("stage");
+  if (cx == null) { const sr = st.getBoundingClientRect(); cx = sr.left + sr.width / 2; cy = sr.top + sr.height / 2; }
+  const before = canvas.upperCanvasEl.getBoundingClientRect();
+  const px = (cx - before.left) / S.zoom, py = (cy - before.top) / S.zoom;
+  S.fit = false;
+  setZoom(z);
+  const after = canvas.upperCanvasEl.getBoundingClientRect();
+  st.scrollLeft += after.left + px * z - cx;
+  st.scrollTop += after.top + py * z - cy;
 }
 function setZoom(z) {
   S.zoom = z;
@@ -464,7 +479,7 @@ function removeSelected() {
   canvas.discardActiveObject(); changed(); renderProps();
 }
 let lastPropsOpen = false;
-function fitZoomIfNeeded() { const open = $("props").classList.contains("open"); if (open !== lastPropsOpen) { lastPropsOpen = open; fitZoom(); } }
+function fitZoomIfNeeded() { const open = $("props").classList.contains("open"); if (open !== lastPropsOpen) { lastPropsOpen = open; if (S.fit) fitZoom(); } }  // a zoom the user chose is kept
 canvas.on("selection:created", renderProps); canvas.on("selection:updated", renderProps); canvas.on("selection:cleared", renderProps);
 
 /* ------------------------------------------------------------------ export & actions */
@@ -1582,6 +1597,7 @@ function texts() {
   $("title").placeholder = tr("title");
   document.querySelectorAll("[data-tip]").forEach(b => b.title = tr(b.dataset.tip));
   $("newBtn").textContent = tr("newFig"); $("exportBtn").textContent = tr("export") + " ▾";
+  $("zoomFit").textContent = tr("fitShort"); fullLabel();
   $("ctaBtn").textContent = tr("cta"); $("ctaBtn").title = tr("ctaTip");
   S.templates = (S.allTemplates || {})[S.lang] || [];
   $("search").placeholder = tr("search");
@@ -1595,9 +1611,23 @@ $("addArrow").onclick = () => { const c = centre(); const o = makeArrow(c.x - 12
 $("addLine").onclick = () => { const c = centre(); const o = makeArrow(c.x - 120, c.y, c.x + 120, c.y, { head: "none", width: 3 }); canvas.add(o); canvas.setActiveObject(o); };
 $("addRect").onclick = () => { const c = centre(); const o = makeRect(c.x, c.y, 260, 150, {}); canvas.add(o); canvas.setActiveObject(o); };
 $("addEllipse").onclick = () => { const c = centre(); const o = makeEllipse(c.x, c.y, 220, 150, {}); canvas.add(o); canvas.setActiveObject(o); };
-$("zoomIn").onclick = () => setZoom(Math.min(4, S.zoom * 1.2));
-$("zoomOut").onclick = () => setZoom(Math.max(0.1, S.zoom / 1.2));
+$("zoomIn").onclick = () => zoomTo(S.zoom * 1.25);
+$("zoomOut").onclick = () => zoomTo(S.zoom / 1.25);
+$("zoomv").onclick = () => zoomTo(1);
 $("zoomFit").onclick = fitZoom;
+$("libToggle").onclick = () => {
+  const hidden = $("main").classList.toggle("nolib");
+  $("libToggle").setAttribute("aria-pressed", String(!hidden));
+  if (S.fit) fitZoom();
+};
+/* Full screen: the whole canvas app (inside the page's frame, which allows it). */
+function fullLabel() { $("fullBtn").textContent = "⛶ " + tr(document.fullscreenElement ? "fullExit" : "full"); }
+if (!document.fullscreenEnabled) $("fullBtn").style.display = "none";
+$("fullBtn").onclick = () => {
+  const done = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  if (done && done.catch) done.catch(() => {});
+};
+document.addEventListener("fullscreenchange", () => { fullLabel(); setTimeout(() => { if (S.fit) fitZoom(); }, 60); });
 $("size").onchange = e => { const [w, h] = e.target.value.split("x").map(Number); setSize(w, h); rebuildAllGenes(); };
 $("newBtn").onclick = e => { if (!canvas.getObjects().length) return newFigure(); showMenu(e.currentTarget, [[tr("newConfirm"), newFigure]]); };
 $("exportBtn").onclick = e => showMenu(e.currentTarget, [[tr("exportPng"), () => exportAs("png")], [tr("exportSvg"), () => exportAs("svg")], [tr("legend"), showLegend]]);
@@ -1605,6 +1635,42 @@ $("title").addEventListener("change", persist);
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { S.tab = b.dataset.tab; renderTabs(); renderGrid(); });
 $("search").addEventListener("input", e => { S.query = e.target.value; S.limit = 120; renderGrid(); });
 const wrap = $("stage");
+/* Ctrl / ⌘ + wheel (and a trackpad pinch, which browsers send the same way) zooms at the pointer.
+   A plain wheel scrolls the stage as usual. */
+wrap.addEventListener("wheel", e => {
+  if (!(e.ctrlKey || e.metaKey)) return;
+  e.preventDefault();
+  const step = Math.max(-60, Math.min(60, e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY));
+  zoomTo(S.zoom * Math.exp(-step * 0.0035), e.clientX, e.clientY);
+}, { passive: false });
+/* Safari sends pinches as gesture events instead */
+let pinchFrom = 1;
+wrap.addEventListener("gesturestart", e => { e.preventDefault(); pinchFrom = S.zoom; });
+wrap.addEventListener("gesturechange", e => { e.preventDefault(); zoomTo(pinchFrom * e.scale, e.clientX, e.clientY); });
+/* Hold Space and drag (or drag with the middle button) to move around a zoomed-in figure. */
+let panKey = false, panFrom = null;
+function panMode(on) {
+  panKey = on;
+  wrap.classList.toggle("pan", on);
+  canvas.selection = !on; canvas.skipTargetFind = on;
+}
+document.addEventListener("keyup", e => { if (e.code === "Space" && panKey) panMode(false); });
+window.addEventListener("blur", () => { if (panKey) panMode(false); panFrom = null; wrap.classList.remove("panning"); });
+wrap.addEventListener("pointerdown", e => {
+  if (!(panKey || e.button === 1)) return;
+  e.preventDefault(); e.stopPropagation();
+  panFrom = { x: e.clientX, y: e.clientY, left: wrap.scrollLeft, top: wrap.scrollTop };
+  wrap.classList.add("panning");
+  try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+}, true);
+wrap.addEventListener("pointermove", e => {
+  if (!panFrom) return;
+  wrap.scrollLeft = panFrom.left - (e.clientX - panFrom.x);
+  wrap.scrollTop = panFrom.top - (e.clientY - panFrom.y);
+}, true);
+const panEnd = () => { panFrom = null; wrap.classList.remove("panning"); };
+wrap.addEventListener("pointerup", panEnd, true);
+wrap.addEventListener("pointercancel", panEnd, true);
 wrap.addEventListener("dragover", e => e.preventDefault());
 wrap.addEventListener("drop", e => {
   e.preventDefault();
@@ -1620,6 +1686,10 @@ document.addEventListener("keydown", e => {
   const inField = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName);
   if (editing || inField) return;
   const mod = e.ctrlKey || e.metaKey;
+  if (e.code === "Space" && !mod) { e.preventDefault(); if (!panKey && !e.repeat) panMode(true); return; }
+  if (mod && (e.key === "=" || e.key === "+")) { e.preventDefault(); zoomTo(S.zoom * 1.25); return; }
+  if (mod && e.key === "-") { e.preventDefault(); zoomTo(S.zoom / 1.25); return; }
+  if (mod && e.key === "0") { e.preventDefault(); fitZoom(); return; }
   if (mod && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); }
   else if (mod && e.key.toLowerCase() === "y") { e.preventDefault(); redo(); }
   else if (mod && (e.key.toLowerCase() === "d" || e.key.toLowerCase() === "c")) { e.preventDefault(); if (e.key.toLowerCase() === "d") duplicate(); else S.clip = true; }
@@ -1641,7 +1711,7 @@ canvas.on("mouse:down", opt => {
     m.style.display = "block"; m.style.left = opt.e.clientX + "px"; m.style.top = opt.e.clientY + "px";
   }
 });
-window.addEventListener("resize", () => { if (S.ready) fitZoom(); });
+window.addEventListener("resize", () => { if (S.ready && S.fit) fitZoom(); });
 
 /* ------------------------------------------------------------------ start-up (web) */
 function setLang(lang) {
