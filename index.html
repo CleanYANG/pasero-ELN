@@ -28,6 +28,11 @@ header.bar .gut{display:flex;align-items:center;gap:10px;padding-block:10px}
 .logo{font:700 22px var(--display);letter-spacing:-1px}
 .spacer{flex:1}
 .skip{color:var(--muted);font-size:13px;white-space:nowrap}
+.overcol{display:grid;gap:12px;justify-items:center;width:100%;max-height:100%}
+.skiptop{font:600 clamp(16px,2vw,19px)/1.3 var(--display);color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);border-radius:99px;padding:9px 18px;text-decoration:none;text-align:center;text-wrap:balance}
+.skiptop:hover{background:var(--lav-soft)}
+.skiptop[hidden]{display:none}
+body.start .skip{display:none}
 .lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--paper)}
 .lang button{border:0;background:none;padding:5px 9px;white-space:nowrap;font-size:12.5px;color:var(--muted)}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
@@ -127,7 +132,7 @@ h1 span{color:var(--lav)}
     <div class="banner" id="banner" hidden></div>
   </div>
   <ul class="stages gut" id="stages"></ul>
-  <div class="over" id="over"><div class="card" id="overbox"></div></div>
+  <div class="over" id="over"><div class="overcol"><a class="skiptop" id="skiptop" href="features.html" hidden></a><div class="card" id="overbox"></div></div></div>
 </div>
 
 <script>
@@ -323,8 +328,8 @@ function finish(){G.mode='done';hideBanner();
 let bannerLeft=0;
 function showBanner(html,sec){const b=document.getElementById('banner');b.innerHTML=html;b.hidden=false;bannerLeft=sec}
 function hideBanner(){document.getElementById('banner').hidden=true;bannerLeft=0}
-function showOver(html,cls){const b=document.getElementById('overbox');b.className='card '+(cls||'');b.innerHTML=html;document.getElementById('over').hidden=false;document.getElementById('frame').classList.add('blur');document.getElementById('over').scrollTop=0}
-function hideOver(){document.getElementById('over').hidden=true;document.getElementById('frame').classList.remove('blur')}
+function showOver(html,cls){const b=document.getElementById('overbox');b.className='card '+(cls||'');b.innerHTML=html;const top=cls==='s';document.getElementById('skiptop').hidden=!top;document.body.classList.toggle('start',top);document.getElementById('over').hidden=false;document.getElementById('frame').classList.add('blur');document.getElementById('over').scrollTop=0}
+function hideOver(){document.body.classList.remove('start');document.getElementById('over').hidden=true;document.getElementById('frame').classList.remove('blur')}
 function step(dt){
   G.t+=dt;
   if(bannerLeft>0&&bannerLeft<90){bannerLeft-=dt;if(bannerLeft<=0&&G.mode==='run')hideBanner()}
@@ -365,7 +370,7 @@ function ui(light){
   [...st.children].forEach((li,i)=>{const p=i<G.stage||G.mode==='done'?100:i===G.stage&&G.mode!=='idle'?Math.min(100,(G.seg+Math.min(1,G.dist/LEN))/ST[i].segs.length*100):0;li.firstChild.style.setProperty('--p',p+'%');li.className=(i===G.stage&&G.mode!=='done'?'cur ':'')+(G.usedP[i]?'pas':'')});
   if(light)return;
   document.documentElement.lang=lang;
-  document.getElementById('dl').textContent=L(T.dl);document.getElementById('skip').textContent=L(T.skip);
+  document.getElementById('dl').textContent=L(T.dl);document.getElementById('skip').textContent=L(T.skip);document.getElementById('skiptop').textContent=L(T.skip);
   const on=!(G.mode==='idle'||G.mode==='done');document.getElementById('stname').innerHTML=on?`<span style="white-space:nowrap">${T.stage(G.stage+1)} ·</span> <span style="white-space:nowrap">${L(ST[G.stage].n)}</span>`:'';document.getElementById('stintro').textContent=on?L(ST[G.stage].intro):'';
   const nw=document.getElementById('now'),showNow=G.mode==='run';nw.hidden=!showNow;
   if(showNow){const k=G.stage+'.'+G.seg+lang;document.getElementById('nowk').textContent=T.jumpn(G.seg+1,L(SEG().n));document.getElementById('nowt').textContent=L(SEG().now);if(nw.dataset.k!==k){nw.dataset.k=k;nw.classList.remove('pop');void nw.offsetWidth;nw.classList.add('pop')}}
