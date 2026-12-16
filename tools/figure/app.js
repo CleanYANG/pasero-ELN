@@ -5,7 +5,7 @@
 const INK = "#14241f", ACCENT = "#8e73cf", TINT = "#e8e1f7";
 const FONT = '"Noto Sans CJK SC","Microsoft YaHei","Yu Gothic UI","Hiragino Sans","Helvetica Neue",Arial,sans-serif';
 const T = {
-  en: { title: "Untitled figure", legend: "Copy figure-legend credit", legendTitle: "Credit for your figure legend", legendHelp: "Paste this into the figure legend or acknowledgements. Pasero icons are CC BY 4.0, so this line is all the credit they need.", legendCopy: "Copy", legendCopied: "Copied", undo: "Undo (Ctrl+Z)", redo: "Redo (Ctrl+Y)", text: "Text", arrow: "Arrow", line: "Line", rect: "Box", ellipse: "Ellipse", fit: "Fit to window",
+  en: { title: "Untitled figure", legend: "Copy figure-legend credit", legendTitle: "Credit for your figure legend", legendHelp: "Paste this into the figure legend or acknowledgements. Pasero icons are CC BY 4.0, so this line is all the credit they need.", legendCopy: "Copy", legendCopied: "Copied", undo: "Undo (Ctrl+Z)", redo: "Redo (Ctrl+Y)", text: "Text", arrow: "Arrow", line: "Line", rect: "Box", ellipse: "Ellipse", fit: "Fit to window", fitShort: "Fit", zin: "Zoom in (Ctrl + wheel)", zout: "Zoom out (Ctrl + wheel)", z100: "Actual size (100%)", full: "Full screen", fullExit: "Exit full screen", libHide: "Hide or show the icon panel",
         ai: "✨ AI layout", save: "Save", note: "Save to note", export: "Export", aiGo: "Lay out", aiClose: "Close", aiPh: "Describe the figure, e.g. HEK293T transfected with Flag-X, IP after 48 h, then western blot for Flag and GAPDH",
         aiInfo: "AI picks icons from the library and arranges them; you can edit everything afterwards. Uses 3 AI points.", aiAppend: "Add to the current figure",
         icons: "Icons", templates: "Templates", notes: "From notes", search: "Search icons", all: "All", own: "Pasero", more: "Show more",
@@ -16,7 +16,7 @@ const T = {
         none: "None", end: "End", both: "Both", radius: "Corners", saved: "Saved", credit: "Icon credits", exportPng: "PNG image", exportSvg: "SVG (vector)", exportPdf: "PDF",
         sizes: { "1600x900": "16:9 slide", "1200x900": "4:3 slide", "1000x1000": "Square", "1240x1754": "A4 portrait", "1754x1240": "A4 landscape" },
         replace: "Replace the current figure", canvasBg: "Background", white: "White", transparent: "Transparent", busy: "Working…", emptyHint: "Click or drag an icon from the left onto the canvas" },
-  zh: { title: "未命名图", legend: "复制图注推荐语", legendTitle: "图注推荐语", legendHelp: "把这段话写进图注或致谢。Pasero 图标采用 CC BY 4.0 许可，写上这一句就满足署名要求。", legendCopy: "复制", legendCopied: "已复制", undo: "撤销（Ctrl+Z）", redo: "重做（Ctrl+Y）", text: "文字", arrow: "箭头", line: "线", rect: "方框", ellipse: "椭圆", fit: "适合窗口",
+  zh: { title: "未命名图", legend: "复制图注推荐语", legendTitle: "图注推荐语", legendHelp: "把这段话写进图注或致谢。Pasero 图标采用 CC BY 4.0 许可，写上这一句就满足署名要求。", legendCopy: "复制", legendCopied: "已复制", undo: "撤销（Ctrl+Z）", redo: "重做（Ctrl+Y）", text: "文字", arrow: "箭头", line: "线", rect: "方框", ellipse: "椭圆", fit: "适合窗口", fitShort: "适应窗口", zin: "放大（Ctrl + 滚轮）", zout: "缩小（Ctrl + 滚轮）", z100: "实际大小（100%）", full: "全屏", fullExit: "退出全屏", libHide: "收起或展开图标栏",
         ai: "✨ AI 排版", save: "保存", note: "存到笔记", export: "导出", aiGo: "排版", aiClose: "关闭", aiPh: "描述你要的图，例如：HEK293T 转染 Flag-X，48 h 后做 IP，再用 WB 检测 Flag 和 GAPDH",
         aiInfo: "AI 从图库挑图标并排好位置，之后每一处都可以自己改。每次用 3 点 AI 点数。", aiAppend: "加到当前图里",
         icons: "图标", templates: "样图", notes: "从笔记", search: "搜索图标", all: "全部", own: "Pasero", more: "显示更多",
@@ -27,7 +27,7 @@ const T = {
         none: "无", end: "末端", both: "两端", radius: "圆角", saved: "已保存", credit: "图标来源", exportPng: "PNG 图片", exportSvg: "SVG 矢量图", exportPdf: "PDF",
         sizes: { "1600x900": "16:9 幻灯片", "1200x900": "4:3 幻灯片", "1000x1000": "正方形", "1240x1754": "A4 竖版", "1754x1240": "A4 横版" },
         replace: "替换当前的图", canvasBg: "背景", white: "白色", transparent: "透明", busy: "处理中…", emptyHint: "从左边点击或拖动图标到画布上" },
-  ja: { title: "無題の図", legend: "図の説明用クレジットをコピー", legendTitle: "図の説明に入れるクレジット", legendHelp: "図の説明（レジェンド）か謝辞に貼り付けてください。Pasero のアイコンは CC BY 4.0 なので、この 1 文でクレジットの条件を満たします。", legendCopy: "コピー", legendCopied: "コピーしました", undo: "元に戻す（Ctrl+Z）", redo: "やり直す（Ctrl+Y）", text: "テキスト", arrow: "矢印", line: "線", rect: "四角", ellipse: "楕円", fit: "ウィンドウに合わせる",
+  ja: { title: "無題の図", legend: "図の説明用クレジットをコピー", legendTitle: "図の説明に入れるクレジット", legendHelp: "図の説明（レジェンド）か謝辞に貼り付けてください。Pasero のアイコンは CC BY 4.0 なので、この 1 文でクレジットの条件を満たします。", legendCopy: "コピー", legendCopied: "コピーしました", undo: "元に戻す（Ctrl+Z）", redo: "やり直す（Ctrl+Y）", text: "テキスト", arrow: "矢印", line: "線", rect: "四角", ellipse: "楕円", fit: "ウィンドウに合わせる", fitShort: "全体表示", zin: "拡大（Ctrl + ホイール）", zout: "縮小（Ctrl + ホイール）", z100: "実寸（100%）", full: "全画面", fullExit: "全画面を終了", libHide: "アイコン欄を隠す・表示する",
         ai: "✨ AI レイアウト", save: "保存", note: "ノートに保存", export: "書き出し", aiGo: "レイアウト", aiClose: "閉じる", aiPh: "図の内容を書いてください。例：HEK293T に Flag-X をトランスフェクションし、48 時間後に IP、Flag と GAPDH をウェスタンで検出",
         aiInfo: "AI が図ライブラリからアイコンを選んで配置します。あとからすべて編集できます。1 回 3 ポイント。", aiAppend: "今の図に追加",
         icons: "アイコン", templates: "見本", notes: "ノートから", search: "アイコンを検索", all: "すべて", own: "Pasero", more: "さらに表示",
@@ -68,7 +68,7 @@ const S = {
 };
 const canvas = new fabric.Canvas("c", { preserveObjectStacking: true, backgroundColor: "#ffffff", selectionColor: "rgba(142,115,207,.08)", selectionBorderColor: ACCENT, stopContextMenu: true, fireRightClick: true });
 fabric.Object.prototype.set({ borderColor: ACCENT, cornerColor: "#ffffff", cornerStrokeColor: ACCENT, cornerStyle: "circle", transparentCorners: false, cornerSize: 9, borderScaleFactor: 1.4 });
-const EXTRA = ["iconRef", "credit", "license", "kind", "inkColor", "accentColor", "tintColor", "arrowHead", "locked2", "lockMovementX", "lockMovementY", "lockScalingX", "lockScalingY", "lockRotation", "hasControls", "selectable"];
+const EXTRA = ["iconRef", "credit", "license", "kind", "inkColor", "accentColor", "tintColor", "arrowHead", "locked2", "lockMovementX", "lockMovementY", "lockScalingX", "lockScalingY", "lockRotation", "hasControls", "selectable", "geneData"];
 const $ = id => document.getElementById(id);
 const tr = k => S.t[k] || T.en[k] || k;
 
@@ -154,6 +154,8 @@ function renderGrid() {
       grid.appendChild(d);
       thumbFor(tpl).then(src => { if (src) d.querySelector("img").src = src; });
     });
+  } else if (S.tab === "gene") {
+    renderGenePanel();
   } else {
     if (!S.notes.length) { grid.innerHTML = `<div class="empty">${tr("noNotes")}</div>`; return; }
     S.notes.forEach(n => {
@@ -279,7 +281,22 @@ async function loadSpec(spec, replace) {
 function fitZoom() {
   const st = $("stage");
   const z = Math.min((st.clientWidth - 56) / S.w, (st.clientHeight - 56) / S.h);
+  S.fit = true;  // "fit" follows the window until the user picks a zoom of their own
   setZoom(Math.max(0.1, Math.min(2, z)));
+}
+const ZOOM_MIN = 0.1, ZOOM_MAX = 8;
+/* Zoom to z keeping the point under (cx, cy) where it is (the middle of the stage when none is given). */
+function zoomTo(z, cx, cy) {
+  z = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, z));
+  const st = $("stage");
+  if (cx == null) { const sr = st.getBoundingClientRect(); cx = sr.left + sr.width / 2; cy = sr.top + sr.height / 2; }
+  const before = canvas.upperCanvasEl.getBoundingClientRect();
+  const px = (cx - before.left) / S.zoom, py = (cy - before.top) / S.zoom;
+  S.fit = false;
+  setZoom(z);
+  const after = canvas.upperCanvasEl.getBoundingClientRect();
+  st.scrollLeft += after.left + px * z - cx;
+  st.scrollTop += after.top + py * z - cy;
 }
 function setZoom(z) {
   S.zoom = z;
@@ -353,6 +370,7 @@ function toHex(v) {
   return "#000000";
 }
 function renderProps() {
+  if (S.quietProps) return;
   const o = sel();
   const box = $("props");
   if (!o) { box.classList.remove("open"); setTimeout(fitZoomIfNeeded, 130); return; }
@@ -376,6 +394,7 @@ function renderProps() {
        + row(tr("head"), `<select id="pHead"><option value="end">${tr("end")}</option><option value="both">${tr("both")}</option><option value="none">${tr("none")}</option></select>`)
        + row(tr("dash"), `<input type="checkbox" id="pDash" ${o.arrowDash ? "checked" : ""}>`);
   }
+  if (!multi && o.kind === "gene") h += genePropsHtml(o);
   h += row(tr("opacity"), `<input type="number" id="pOp" min="10" max="100" step="10" value="${Math.round((o.opacity ?? 1) * 100)}">`);
   h += `<div class="ph">${tr("order")}</div><div class="btns"><button data-a="front">${tr("front")}</button><button data-a="up">${tr("up")}</button><button data-a="down">${tr("down")}</button><button data-a="back">${tr("back")}</button><button data-a="flip">${tr("flip")}</button><button data-a="lock">${o.lockMovementX ? tr("unlock") : tr("lock")}</button></div>`;
   h += `<div class="ph">${tr("alignTo")}</div><div class="btns"><button data-a="al">⟸ ${tr("left")}</button><button data-a="ac">⇔ ${tr("center")}</button><button data-a="ar">${tr("right")} ⟹</button><button data-a="at">⇑</button><button data-a="am">⇕</button><button data-a="ab">⇓</button></div>`;
@@ -383,6 +402,7 @@ function renderProps() {
   if (!multi && o.credit) h += `<div class="credit">${tr("credit")}: ${escapeHtml(o.credit)} · via Bioicons</div>`;
   $("propsIn").innerHTML = h;
   bindProps(o);
+  if (!multi && o.kind === "gene") bindGeneProps(o);
   if (!multi && $("pAlign")) $("pAlign").value = o.textAlign || "center";
   if (!multi && $("pHead")) $("pHead").value = o.arrowHead || "end";
   setTimeout(fitZoomIfNeeded, 130);
@@ -428,7 +448,7 @@ function act(a) {
     case "back": canvas.sendToBack(o); break;
     case "up": canvas.bringForward(o); break;
     case "down": canvas.sendBackwards(o); break;
-    case "flip": o.set("flipX", !o.flipX); break;
+    case "flip": if (o.kind !== "gene") o.set("flipX", !o.flipX); break;
     case "lock": { const l = !o.lockMovementX; o.set({ lockMovementX: l, lockMovementY: l, lockScalingX: l, lockScalingY: l, lockRotation: l, hasControls: !l }); break; }
     case "al": move(-bound.left, 0); break;
     case "ar": move(S.w - bound.left - bound.width, 0); break;
@@ -459,7 +479,7 @@ function removeSelected() {
   canvas.discardActiveObject(); changed(); renderProps();
 }
 let lastPropsOpen = false;
-function fitZoomIfNeeded() { const open = $("props").classList.contains("open"); if (open !== lastPropsOpen) { lastPropsOpen = open; fitZoom(); } }
+function fitZoomIfNeeded() { const open = $("props").classList.contains("open"); if (open !== lastPropsOpen) { lastPropsOpen = open; if (S.fit) fitZoom(); } }  // a zoom the user chose is kept
 canvas.on("selection:created", renderProps); canvas.on("selection:updated", renderProps); canvas.on("selection:cleared", renderProps);
 
 /* ------------------------------------------------------------------ export & actions */
@@ -552,11 +572,1032 @@ function showMenu(anchor, items) {
 }
 document.addEventListener("click", e => { if (!e.target.closest("#menu") && !e.target.closest("#exportBtn") && !e.target.closest("#newBtn") && !e.target.closest(".tpl")) $("menu").style.display = "none"; });
 
+/* ------------------------------------------------------------------ gene structure, drawn to scale */
+// A gene is one locked group on the canvas. Its data (exons, highlights, options) travel with it in
+// geneData, so the figure redraws offline and after a reload. Only gene names, IDs, links and
+// coordinates are sent to Ensembl; sequences to mark are searched on this computer.
+const GT = {
+  en: { gene: "Gene", gFind: "Find gene", gPaste: "Paste", gLib: "My library",
+        gQueryLabel: "Gene name, ID, coordinates, or a link copied from Ensembl / NCBI / UCSC", gQueryPh: "e.g. Dazl, ENSMUSG…, NM_…, chr17:…", gGo: "Find",
+        gSpecies: "Species", gSeen: "Recognised: ", gKSymbol: "gene name", gKEns: "Ensembl gene ID", gKEnst: "Ensembl transcript ID", gKRefseq: "RefSeq transcript",
+        gKEntrez: "NCBI Gene ID", gKRegion: "coordinates", gVia: { ensembl: "Ensembl link", ncbi: "NCBI link", ucsc: "UCSC link" },
+        gOldAsm: a => `These coordinates are on ${a}; Ensembl now uses GRCh38 / GRCm39. Search by gene name or ID instead.`,
+        gBadUrl: "Can't read this link. Paste the gene name or ID instead.", gBad: "Not recognised. Paste a gene name, ID, coordinates or a link.",
+        gLooking: "Looking up in Ensembl…", gErrNet: "Can't reach Ensembl. It may be the network: try again later, or paste a GenBank record under Paste.",
+        gErrSlow: "Ensembl is taking too long. Try again.", gErrBusy: "Ensembl is busy. Try again in a moment.", gErrNotFound: q => `Not found in Ensembl: ${q}`,
+        gErrNoGene: "No annotated gene in this region.", gErrBig: "Region too large (over 5 Mb).", gErrApi: m => `Ensembl answered: ${m}`,
+        gPickGene: "Several genes overlap this region. Pick one:", gTranscript: "Transcript", gExonsN: n => `${n} exons`, gNonCoding: "non-coding",
+        gHlLabel: "Sequences to mark (optional): one per line, name, space, sequence", gPlace: "Place on canvas",
+        gPrivacyFind: "Only the gene name, ID, link or coordinates go to Ensembl. Sequences to mark stay on this computer.",
+        gPasteLabel: "Paste GenBank, EMBL, FASTA or plain sequence", gRecGb: "GenBank annotation", gRecEmbl: "EMBL annotation", gRecCase: "upper-case exons, lower-case introns",
+        gRecPlain: "plain sequence", gCdsOnly: "only the CDS is annotated, so no UTRs", gNoExon: "no exons can be read from it", gBadPaste: "Not a sequence: only letters A C G T (and N, IUPAC codes) are read.",
+        gCaseWarn: "If the lower case is repeat masking rather than introns, treat it as plain sequence.", gAsPlain: "Treat as plain sequence", gAsCase: "Read upper and lower case",
+        gWhichGene: "Which gene is it from? It is looked for there (exact match)", gFindIn: "Find in this gene", gManual: "Or type exon positions (optional), e.g. 1-96, 2501-2560",
+        gNotInGene: g => `Not found in ${g} or 5 kb around it. It has to match exactly.`, gMrna: "Which mRNA",
+        gPastePrivacy: "What you paste is read on this computer and not sent. “Find in this gene” sends only the gene name.",
+        gLibWeb: "Coming to the Pasero app: pick sequences from your plasmid and primer libraries to draw and mark.", gLibSoon: "Coming in the next version: pick sequences from your plasmid and primer libraries here.", gLibEmpty: "Plasmids and primers with sequences appear here.",
+        gSource: "Source · open the same region to check", gPastedSrc: "your pasted sequence", gAuto: "Auto",
+        gWidth: (cm, a4) => `Figure width ${cm} cm (at ${a4 ? "A4" : "slide"} size)`, gIntrons: "Introns", gReal: "True length", gComp: "Compressed",
+        gSize: "Height and text", gS: "Small", gM: "Medium", gL: "Large", gShow: "Show", gNums: "Exon numbers", gUtr: "Separate UTRs", gEnds: "5′ / 3′",
+        gTss: "Transcription start arrow", gScaleBar: "Scale bar", gTitleOpt: "Title", gSrcLine: "Source line", gIlen: "Intron lengths", gColors: "Colours",
+        gPal: { pasero: "Pasero", cb: "Colour-blind safe", bw: "Black and grey" }, gOwn: "Or pick your own", gCdsC: "Coding", gUtrC: "UTR", gLineC: "Line",
+        gRemember: "Remember my colours", gMarks: "Marked sequences", gAdd: "Add", gAddPh: "name sequence", gColorOf: n => `Colour of ${n}`, gRemove: "Remove",
+        gExonN: n => `exon ${n}`, gIntronN: n => `intron ${n}`, gUp: "upstream", gDown: "downstream",
+        gHits: (n, c) => `${n}: found in ${c} places, the first one is used`, gNoHit: n => `${n}: not found here (it has to match exactly)`,
+        gBadSeq: n => `${n}: use only A, C, G, T, N, at least 10 letters`, gNeedSeq: "To add sequences, paste the original sequence again under Paste (only the figure was kept).",
+        gSeqBig: "This gene is too long to search sequences in (over 3 Mb).", gPastedSeq: "pasted sequence", gSeqN: n => `Sequence ${n}`, gPlaced: "Placed on the canvas." },
+  zh: { gene: "基因结构", gFind: "找基因", gPaste: "贴序列", gLib: "从库里选",
+        gQueryLabel: "基因名、ID、坐标，或从 Ensembl / NCBI / UCSC 复制的网页链接", gQueryPh: "如 Dazl、ENSMUSG…、NM_…、chr17:…", gGo: "查找",
+        gSpecies: "物种", gSeen: "认出了：", gKSymbol: "基因名", gKEns: "Ensembl 基因 ID", gKEnst: "Ensembl 转录本 ID", gKRefseq: "RefSeq 转录本",
+        gKEntrez: "NCBI Gene ID", gKRegion: "坐标", gVia: { ensembl: "Ensembl 链接", ncbi: "NCBI 链接", ucsc: "UCSC 链接" },
+        gOldAsm: a => `这是 ${a} 的坐标，Ensembl 现在用 GRCh38 / GRCm39，请用基因名或 ID 查。`,
+        gBadUrl: "认不出这个链接，请直接贴基因名或 ID。", gBad: "认不出，请贴基因名、ID、坐标或链接。",
+        gLooking: "正在向 Ensembl 查询…", gErrNet: "连不上 Ensembl，可能是网络问题。稍后再试，或者在「贴序列」里粘贴 GenBank 记录。",
+        gErrSlow: "Ensembl 响应太慢，请再试一次。", gErrBusy: "Ensembl 正忙，请稍后再试。", gErrNotFound: q => `Ensembl 里没找到：${q}`,
+        gErrNoGene: "这段区域里没有已注释的基因。", gErrBig: "区域太大（超过 5 Mb）。", gErrApi: m => `Ensembl 返回：${m}`,
+        gPickGene: "这段区域有几个基因，选一个：", gTranscript: "转录本", gExonsN: n => `${n} 个外显子`, gNonCoding: "非编码",
+        gHlLabel: "要标在图上的序列（可选）：每行一段，名字 空格 序列", gPlace: "放到画布",
+        gPrivacyFind: "查找只把基因名、ID、链接或坐标发给 Ensembl；要标的序列不离开这台电脑。",
+        gPasteLabel: "粘贴 GenBank、EMBL、FASTA 或纯序列", gRecGb: "GenBank 注释", gRecEmbl: "EMBL 注释", gRecCase: "外显子大写、内含子小写",
+        gRecPlain: "纯序列", gCdsOnly: "只注释了 CDS，没有 UTR", gNoExon: "认不出外显子", gBadPaste: "这不是序列：只读 A C G T（以及 N 和简并碱基）。",
+        gCaseWarn: "如果小写是重复序列遮蔽而不是内含子，请当作纯序列。", gAsPlain: "当作纯序列", gAsCase: "按大小写读",
+        gWhichGene: "这是哪个基因？在这个基因里找它（要完全一致）", gFindIn: "在这个基因里找", gManual: "或者自己填外显子位置（可选），如 1-96, 2501-2560",
+        gNotInGene: g => `在 ${g} 和前后 5 kb 里没找到这段序列，需要完全一致。`, gMrna: "用哪个 mRNA",
+        gPastePrivacy: "粘贴的内容只在这台电脑上读取，不发送。「在这个基因里找」只发送基因名。",
+        gLibWeb: "即将在 Pasero 里提供：从你的质粒库、引物库里直接选序列来画、来标注。", gLibSoon: "下一版加入：在这里直接从质粒库、引物库选序列。", gLibEmpty: "质粒库、引物库里有序列的条目会出现在这里。",
+        gSource: "来源 · 打开同一段核对", gPastedSrc: "你粘贴的序列", gAuto: "自动",
+        gWidth: (cm, a4) => `图宽 ${cm} cm（按${a4 ? " A4 " : "幻灯片"}实际尺寸）`, gIntrons: "内含子", gReal: "真实长度", gComp: "压缩",
+        gSize: "高度和字号", gS: "小", gM: "中", gL: "大", gShow: "显示", gNums: "外显子编号", gUtr: "区分 UTR", gEnds: "5′ / 3′",
+        gTss: "转录起始箭头", gScaleBar: "比例尺", gTitleOpt: "标题", gSrcLine: "来源行", gIlen: "内含子长度", gColors: "颜色",
+        gPal: { pasero: "Pasero", cb: "色盲友好", bw: "黑白灰" }, gOwn: "或者自己选", gCdsC: "编码区", gUtrC: "UTR", gLineC: "骨架线",
+        gRemember: "记住我的颜色", gMarks: "标出的序列", gAdd: "加", gAddPh: "名字 序列", gColorOf: n => `${n} 的颜色`, gRemove: "删掉",
+        gExonN: n => `外显子 ${n}`, gIntronN: n => `内含子 ${n}`, gUp: "上游", gDown: "下游",
+        gHits: (n, c) => `${n}：找到 ${c} 处，用了第一处`, gNoHit: n => `${n}：这里没找到（需要完全一致）`,
+        gBadSeq: n => `${n}：只能是 A、C、G、T、N，至少 10 个`, gNeedSeq: "要再加序列，请在「贴序列」里重新粘贴原来的序列（这张图只存了图，没存序列）。",
+        gSeqBig: "这个基因太长（超过 3 Mb），没法在里面找序列。", gPastedSeq: "粘贴的序列", gSeqN: n => `序列 ${n}`, gPlaced: "已放到画布。" },
+  ja: { gene: "遺伝子", gFind: "遺伝子を検索", gPaste: "配列を貼る", gLib: "ライブラリ",
+        gQueryLabel: "遺伝子名、ID、座標、または Ensembl / NCBI / UCSC からコピーしたリンク", gQueryPh: "例：Dazl、ENSMUSG…、NM_…、chr17:…", gGo: "検索",
+        gSpecies: "生物種", gSeen: "認識：", gKSymbol: "遺伝子名", gKEns: "Ensembl 遺伝子 ID", gKEnst: "Ensembl 転写産物 ID", gKRefseq: "RefSeq 転写産物",
+        gKEntrez: "NCBI Gene ID", gKRegion: "座標", gVia: { ensembl: "Ensembl のリンク", ncbi: "NCBI のリンク", ucsc: "UCSC のリンク" },
+        gOldAsm: a => `${a} の座標です。Ensembl は現在 GRCh38 / GRCm39 を使っています。遺伝子名か ID で検索してください。`,
+        gBadUrl: "このリンクは読み取れません。遺伝子名か ID を貼ってください。", gBad: "認識できません。遺伝子名、ID、座標、リンクのいずれかを貼ってください。",
+        gLooking: "Ensembl に問い合わせ中…", gErrNet: "Ensembl に接続できません。ネットワークの問題かもしれません。時間をおいて再試行するか、「配列を貼る」に GenBank レコードを貼ってください。",
+        gErrSlow: "Ensembl の応答が遅すぎます。もう一度お試しください。", gErrBusy: "Ensembl が混み合っています。少し待ってからお試しください。", gErrNotFound: q => `Ensembl に見つかりません：${q}`,
+        gErrNoGene: "この領域に注釈のある遺伝子はありません。", gErrBig: "領域が大きすぎます（5 Mb 超）。", gErrApi: m => `Ensembl の応答：${m}`,
+        gPickGene: "この領域に複数の遺伝子があります。1 つ選んでください：", gTranscript: "転写産物", gExonsN: n => `エキソン ${n} 個`, gNonCoding: "非コード",
+        gHlLabel: "図に示す配列（任意）：1 行に 1 つ、名前・スペース・配列", gPlace: "キャンバスに配置",
+        gPrivacyFind: "Ensembl に送るのは遺伝子名・ID・リンク・座標だけです。示す配列はこのパソコンから出ません。",
+        gPasteLabel: "GenBank、EMBL、FASTA、または配列のみを貼る", gRecGb: "GenBank の注釈", gRecEmbl: "EMBL の注釈", gRecCase: "大文字がエキソン、小文字がイントロン",
+        gRecPlain: "配列のみ", gCdsOnly: "CDS だけの注釈なので UTR はありません", gNoExon: "エキソンは読み取れません", gBadPaste: "配列ではありません：A C G T（と N、縮重塩基）だけを読みます。",
+        gCaseWarn: "小文字がリピートのマスクでイントロンでない場合は、配列のみとして扱ってください。", gAsPlain: "配列のみとして扱う", gAsCase: "大文字・小文字で読む",
+        gWhichGene: "どの遺伝子の配列ですか？その中で探します（完全一致）", gFindIn: "この遺伝子で探す", gManual: "またはエキソンの位置を入力（任意）、例：1-96, 2501-2560",
+        gNotInGene: g => `${g} とその前後 5 kb に見つかりません。完全一致が必要です。`, gMrna: "どの mRNA",
+        gPastePrivacy: "貼った内容はこのパソコンで読むだけで送信しません。「この遺伝子で探す」は遺伝子名だけを送ります。",
+        gLibWeb: "Pasero アプリに追加予定：プラスミド・プライマーのライブラリから配列を選んで描画・表示。", gLibSoon: "次のバージョンで追加：ここでプラスミド・プライマーのライブラリから配列を選べます。", gLibEmpty: "配列のあるプラスミドとプライマーがここに表示されます。",
+        gSource: "出典 · 同じ領域を開いて確認", gPastedSrc: "貼り付けた配列", gAuto: "自動",
+        gWidth: (cm, a4) => `図の幅 ${cm} cm（${a4 ? "A4" : "スライド"}の実寸）`, gIntrons: "イントロン", gReal: "実際の長さ", gComp: "圧縮",
+        gSize: "高さと文字", gS: "小", gM: "中", gL: "大", gShow: "表示", gNums: "エキソン番号", gUtr: "UTR を区別", gEnds: "5′ / 3′",
+        gTss: "転写開始の矢印", gScaleBar: "スケールバー", gTitleOpt: "タイトル", gSrcLine: "出典の行", gIlen: "イントロン長", gColors: "色",
+        gPal: { pasero: "Pasero", cb: "色覚に配慮", bw: "白黒グレー" }, gOwn: "自分で選ぶ", gCdsC: "コード領域", gUtrC: "UTR", gLineC: "線",
+        gRemember: "この色を記憶", gMarks: "示した配列", gAdd: "追加", gAddPh: "名前 配列", gColorOf: n => `${n} の色`, gRemove: "削除",
+        gExonN: n => `エキソン ${n}`, gIntronN: n => `イントロン ${n}`, gUp: "上流", gDown: "下流",
+        gHits: (n, c) => `${n}：${c} か所見つかり、最初のものを使いました`, gNoHit: n => `${n}：ここには見つかりません（完全一致が必要）`,
+        gBadSeq: n => `${n}：A、C、G、T、N のみ、10 文字以上`, gNeedSeq: "配列を追加するには、「配列を貼る」に元の配列をもう一度貼ってください（図だけが保存されています）。",
+        gSeqBig: "この遺伝子は長すぎて（3 Mb 超）配列を探せません。", gPastedSeq: "貼り付けた配列", gSeqN: n => `配列 ${n}`, gPlaced: "キャンバスに配置しました。" },
+};
+Object.keys(GT).forEach(l => Object.assign(T[l], GT[l]));
+
+const ENSEMBL = "https://rest.ensembl.org";
+const SPECIES = [
+  { id: "homo_sapiens", ucsc: "hg38", asm: "GRCh38", org: "Homo sapiens", names: ["Human", "人", "ヒト"] },
+  { id: "mus_musculus", ucsc: "mm39", asm: "GRCm39", org: "Mus musculus", names: ["Mouse", "小鼠", "マウス"] },
+  { id: "rattus_norvegicus", ucsc: "rn7", asm: "mRatBN7.2", org: "Rattus norvegicus", names: ["Rat", "大鼠", "ラット"] },
+  { id: "danio_rerio", ucsc: "danRer11", asm: "GRCz11", org: "Danio rerio", names: ["Zebrafish", "斑马鱼", "ゼブラフィッシュ"] },
+  { id: "drosophila_melanogaster", ucsc: "dm6", asm: "BDGP6", org: "Drosophila melanogaster", names: ["Fruit fly", "果蝇", "ショウジョウバエ"] },
+  { id: "caenorhabditis_elegans", ucsc: "ce11", asm: "WBcel235", org: "Caenorhabditis elegans", names: ["C. elegans", "线虫", "線虫"] },
+  { id: "saccharomyces_cerevisiae", ucsc: "sacCer3", asm: "R64", org: "Saccharomyces cerevisiae", names: ["Yeast", "酵母", "酵母"] },
+];
+// UCSC databases on assemblies Ensembl no longer serves: a gene name still works, coordinates do not
+const OLD_UCSC = { hg19: ["homo_sapiens", "GRCh37 / hg19"], hg18: ["homo_sapiens", "hg18"], mm10: ["mus_musculus", "GRCm38 / mm10"], mm9: ["mus_musculus", "mm9"],
+                   rn6: ["rattus_norvegicus", "rn6"], danRer10: ["danio_rerio", "danRer10"], dm3: ["drosophila_melanogaster", "dm3"], ce10: ["caenorhabditis_elegans", "ce10"] };
+const PAL = {
+  pasero: { cds: "#2d5940", utr: "#a9c4b3", line: "#14241f", hl: ["#7e61b2", "#4b3770", "#c2410c", "#0e7490"] },
+  cb: { cds: "#0072b2", utr: "#9fd0ee", line: "#222222", hl: ["#d55e00", "#cc79a7", "#e69f00", "#009e73"] },
+  bw: { cds: "#222222", utr: "#bdbdbd", line: "#222222", hl: ["#ffffff", "#777777", "#000000", "#bbbbbb"] },
+};
+const SCALES = [0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 50, 100, 200, 500];
+const GENE_PREF = "pasero-gene-prefs-v1";
+function genePrefs() { try { return JSON.parse(localStorage.getItem(GENE_PREF) || "null") || {}; } catch (e) { return {}; } }
+function saveGenePrefs(p) { try { localStorage.setItem(GENE_PREF, JSON.stringify(Object.assign(genePrefs(), p))); } catch (e) { /* private mode: not remembered */ } }
+S.gene = { mode: "find", query: "", species: genePrefs().species || "homo_sapiens", parsed: null, busy: false, error: "", note: "", model: null, choices: null,
+           txId: null, hint: null, hlText: "", paste: "", pasted: null, mrna: 0, asPlain: false, whichGene: "", manual: "" };
+S.seqCache = {}; S.library = [];
+function spInfo(id) { return SPECIES.find(s => s.id === id) || null; }
+function spName(id) { const s = spInfo(id); return s ? s.names[{ en: 0, zh: 1, ja: 2 }[S.lang] || 0] : String(id || "").replace(/_/g, " "); }
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function fmtLen(bp) {
+  if (bp < 1000) return Math.round(bp) + " bp";
+  const kb = bp / 1000;
+  return (kb >= 100 ? Math.round(kb).toString() : kb.toFixed(kb >= 10 ? 1 : 2).replace(/\.?0+$/, "")) + " kb";
+}
+function fmtScale(kb) { return kb < 1 ? Math.round(kb * 1000) + " bp" : kb + " kb"; }
+function lum(hex) {
+  const h = toHex(hex), c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function revComp(s) { const m = { A: "T", T: "A", C: "G", G: "C", N: "N" }; let o = ""; for (let i = s.length - 1; i >= 0; i--) o += m[s[i]] || "N"; return o; }
+function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + "-" + s.length; }
+
+/* ---- reading what the person typed */
+function urlParams(url) {
+  // Ensembl joins its parameters with ";" as well as "&"
+  const out = {};
+  url.search.replace(/^\?/, "").split(/[;&]/).forEach(kv => {
+    if (!kv) return;
+    const i = kv.indexOf("=");
+    try { out[decodeURIComponent((i < 0 ? kv : kv.slice(0, i)).replace(/\+/g, " "))] = i < 0 ? "" : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " ")); } catch (e) { /* skip a broken pair */ }
+  });
+  return out;
+}
+function parseRegion(s) {
+  const m = String(s || "").replace(/,/g, "").replace(/\s+/g, "").match(/^(?:chr)?([0-9A-Za-z_.]+):(\d+)(?:-|\.\.)(\d+)(?::-?1)?$/i);
+  if (!m) return null;
+  let chr = m[1];
+  if (/^(m|mt|mito)$/i.test(chr)) chr = "MT"; else if (/^[xyw]$/i.test(chr)) chr = chr.toUpperCase();
+  const a = +m[2], b = +m[3];
+  return b > a ? { chr, start: a, end: b } : null;
+}
+function parseGeneToken(tok, species, via) {
+  const s = String(tok || "").trim().replace(/\s+/g, "");
+  if (/^(ENS[A-Z]*T\d+|FBtr\d+)(\.\d+)?$/i.test(s)) return { kind: "enst", value: s.replace(/\.\d+$/, ""), species, via };
+  if (/^(ENS[A-Z]*G\d+|FBgn\d+|WBGene\d+)(\.\d+)?$/i.test(s)) return { kind: "ensembl", value: s.replace(/\.\d+$/, ""), species, via };
+  if (/^[NX][MR]_\d+(\.\d+)?$/i.test(s)) return { kind: "refseq", value: s.toUpperCase(), species, via, needsSpecies: !species };
+  if (/^\d{1,9}$/.test(s)) return { kind: "entrez", value: s, species, via, needsSpecies: !species };
+  const r = parseRegion(s);
+  if (r) return Object.assign({ kind: "region", species, via, needsSpecies: !species }, r);
+  if (/^[A-Za-z0-9][A-Za-z0-9._\-\/@]*$/.test(s) && s.length <= 40) return { kind: "symbol", value: s, species, via, needsSpecies: !species };
+  return { kind: "bad" };
+}
+function parseGeneUrl(url) {
+  const host = url.hostname.toLowerCase(), p = urlParams(url), parts = url.pathname.split("/").filter(Boolean);
+  if (host === "ensembl.org" || host.endsWith(".ensembl.org")) {
+    const sp = /^[A-Z][a-z]+_[a-z]+$/.test(parts[0] || "") ? parts[0].toLowerCase() : null;
+    if (p.g) return { kind: "ensembl", value: p.g.replace(/\.\d+$/, ""), species: sp, transcript: p.t ? p.t.replace(/\.\d+$/, "") : null, via: "ensembl" };
+    if (p.t) return { kind: "enst", value: p.t.replace(/\.\d+$/, ""), species: sp, via: "ensembl" };
+    if (p.r) {
+      if (host.startsWith("grch37")) return { kind: "unsupported", asm: "GRCh37 / hg19", via: "ensembl" };
+      const r = parseRegion(p.r);
+      if (r && sp) return Object.assign({ kind: "region", species: sp, via: "ensembl" }, r);
+    }
+    return { kind: "unknownUrl", via: "ensembl" };
+  }
+  if (host.endsWith("ncbi.nlm.nih.gov")) {
+    if (parts[0] === "gene" && /^\d+$/.test(parts[1] || "")) return { kind: "entrez", value: parts[1], via: "ncbi", needsSpecies: true };
+    if (parts[0] === "gene" && p.term) return Object.assign(parseGeneToken(p.term.split(/[\s\[]/)[0], null, null), { via: "ncbi" });
+    if (parts[0] === "nuccore" && parts[1]) { const t = parseGeneToken(parts[1], null, null); if (t.kind === "refseq") return Object.assign(t, { via: "ncbi" }); }
+    return { kind: "unknownUrl", via: "ncbi" };
+  }
+  if (host.endsWith("ucsc.edu")) {
+    const db = p.db || "", sp = SPECIES.find(x => x.ucsc === db), old = OLD_UCSC[db];
+    const pos = p.position || p.pos || "";
+    const r = parseRegion(pos);
+    if (r) {
+      if (sp) return Object.assign({ kind: "region", species: sp.id, via: "ucsc" }, r);
+      return { kind: "unsupported", asm: old ? old[1] : (db || "?"), via: "ucsc" };
+    }
+    if (pos) return Object.assign(parseGeneToken(pos, sp ? sp.id : old ? old[0] : null, null), { via: "ucsc" });
+    return { kind: "unknownUrl", via: "ucsc" };
+  }
+  return { kind: "unknownUrl", via: "" };
+}
+function parseGeneQuery(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return null;
+  if (/^https?:\/\//i.test(s) || /^(www\.|[a-z0-9-]+\.)?(ensembl\.org|ncbi\.nlm\.nih\.gov|ucsc\.edu)\//i.test(s) || /^genome[a-z-]*\.ucsc\.edu/i.test(s)) {
+    try { return parseGeneUrl(new URL(/^https?:/i.test(s) ? s : "https://" + s)); } catch (e) { return { kind: "unknownUrl", via: "" }; }
+  }
+  return parseGeneToken(s, null, null);
+}
+function readout(q) {
+  if (!q) return null;
+  if (q.kind === "unsupported") return { warn: true, text: tr("gOldAsm")(q.asm) };
+  if (q.kind === "unknownUrl") return { warn: true, text: tr("gBadUrl") };
+  if (q.kind === "bad") return { warn: true, text: tr("gBad") };
+  const parts = [];
+  if (q.via) parts.push(tr("gVia")[q.via]);
+  if (q.species) parts.push(spName(q.species));
+  const what = { symbol: "gKSymbol", ensembl: "gKEns", enst: "gKEnst", refseq: "gKRefseq", entrez: "gKEntrez", region: "gKRegion" }[q.kind];
+  if (q.kind === "region") parts.push(`${tr(what)} ${q.chr}:${q.start.toLocaleString("en")}-${q.end.toLocaleString("en")}`);
+  else parts.push(`${tr(what)} ${q.value}`);
+  if (q.transcript) parts.push(q.transcript);
+  return { warn: false, text: tr("gSeen") + parts.join(" · ") };
+}
+
+/* ---- Ensembl */
+class GeneErr extends Error { constructor(code, detail) { super(code); this.code = code; this.detail = detail || ""; } }
+async function ens(path, params) {
+  // content type goes in the query string: a plain GET with no custom headers needs no CORS preflight
+  const url = ENSEMBL + path + "?content-type=application/json" + (params ? ";" + params : "");
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
+    let res;
+    try { res = await fetch(url, { signal: ctl.signal }); } catch (e) { clearTimeout(timer); throw new GeneErr(e.name === "AbortError" ? "slow" : "net"); }
+    clearTimeout(timer);
+    if (res.status === 429 && attempt === 0) { await new Promise(r => setTimeout(r, 1500)); continue; }
+    let body = null;
+    try { body = await res.json(); } catch (e) { body = null; }
+    const detail = (body && body.error) || ("HTTP " + res.status);
+    if (res.status === 400 && /not found|no valid lookup|cannot find|could not find/i.test(detail)) throw new GeneErr("notFound", detail);
+    if (!res.ok) throw new GeneErr(res.status === 429 ? "busy" : "api", detail);
+    return body;
+  }
+  throw new GeneErr("busy");
+}
+async function ensRelease() {
+  if (S.ensRelease !== undefined) return S.ensRelease;
+  try { const r = await ens("/info/data"); S.ensRelease = (r && r.releases && r.releases[0]) || null; } catch (e) { S.ensRelease = null; }
+  return S.ensRelease;
+}
+const ensId = id => /^(ENS|FB|WBGene)/i.test(String(id || ""));
+async function resolveGeneId(q, species) {
+  if (q.kind === "ensembl") return { id: q.value, tx: q.transcript || null };
+  if (q.kind === "enst") { const t = await ens("/lookup/id/" + encodeURIComponent(q.value)); if (!t || !t.Parent) throw new GeneErr("notFound"); return { id: t.Parent, tx: t.id }; }
+  if (q.kind === "symbol") {
+    try { const g = await ens(`/lookup/symbol/${species}/${encodeURIComponent(q.value)}`); return { id: g.id, tx: null }; }
+    catch (e) { if (e.code === "api") throw new GeneErr("notFound", e.detail); throw e; }
+  }
+  if (q.kind === "refseq") {
+    for (const acc of [...new Set([q.value.replace(/\.\d+$/, ""), q.value])]) {
+      let hits = [];
+      try { hits = await ens(`/xrefs/symbol/${species}/${encodeURIComponent(acc)}`); } catch (e) { if (e.code !== "api" && e.code !== "notFound") throw e; }
+      const tx = (hits || []).find(h => h.type === "transcript" && ensId(h.id)), gn = (hits || []).find(h => h.type === "gene" && ensId(h.id));
+      if (tx) { const t = await ens("/lookup/id/" + encodeURIComponent(tx.id)); return { id: t.Parent, tx: t.id, refseq: q.value }; }
+      if (gn) return { id: gn.id, tx: null, refseq: q.value };
+    }
+    throw new GeneErr("notFound");
+  }
+  if (q.kind === "entrez") {
+    // an NCBI Gene ID does not say the species: try the chosen one first, then the others
+    for (const sp of [species].concat(SPECIES.map(s => s.id).filter(x => x !== species))) {
+      let hits = [];
+      try { hits = await ens(`/xrefs/name/${sp}/${q.value}`, "external_db=EntrezGene"); } catch (e) { if (e.code !== "api" && e.code !== "notFound") throw e; }
+      const hit = (hits || []).find(h => String(h.primary_id) === q.value && h.display_id);
+      if (hit) { const g = await ens(`/lookup/symbol/${sp}/${encodeURIComponent(hit.display_id)}`); return { id: g.id, tx: null }; }
+    }
+    throw new GeneErr("notFound");
+  }
+  if (q.kind === "region") {
+    if (q.end - q.start + 1 > 5e6) throw new GeneErr("tooBig");
+    const genes = await ens(`/overlap/region/${species}/${q.chr}:${q.start}-${q.end}`, "feature=gene");
+    if (!genes || !genes.length) throw new GeneErr("noGene");
+    if (genes.length === 1) return { id: genes[0].id, tx: null };
+    const coding = g => (g.biotype === "protein_coding" ? 0 : 1);
+    return { choices: genes.slice().sort((a, b) => coding(a) - coding(b) || (b.end - b.start) - (a.end - a.start)).slice(0, 12)
+      .map(g => ({ id: g.id, name: g.external_name || g.id, biotype: g.biotype || "", len: g.end - g.start + 1 })) };
+  }
+  throw new GeneErr("bad");
+}
+async function loadGeneModel(id) {
+  const g = await ens("/lookup/id/" + encodeURIComponent(id), "expand=1;mane=1");
+  if (!g || g.object_type !== "Gene") throw new GeneErr("notFound");
+  const canon = String(g.canonical_transcript || "").replace(/\.\d+$/, "");
+  const txs = (g.Transcript || []).map(t => {
+    const mane = (t.MANE || []).find(x => /select/i.test(x.type || "")) || (t.MANE || [])[0] || null;
+    return { id: t.id, version: t.version || null, name: t.display_name || t.id, biotype: t.biotype || "", canonical: t.is_canonical === 1 || t.id === canon,
+             mane: mane ? String(mane.type || "MANE").replace(/_/g, " ") : "", refseq: mane ? (mane.refseq_match || mane.refseq || "") : "",
+             start: t.start, end: t.end, strand: t.strand, exons: (t.Exon || []).map(e => [e.start, e.end]),
+             cds: t.Translation ? [t.Translation.start, t.Translation.end] : null };
+  }).filter(t => t.exons.length);
+  if (!txs.length) throw new GeneErr("notFound");
+  const rank = t => (t.mane ? 0 : t.canonical ? 1 : t.biotype === "protein_coding" ? 2 : 3);
+  txs.sort((a, b) => rank(a) - rank(b) || String(a.name).localeCompare(String(b.name)));
+  return { g, txs };
+}
+function pickTx(txs, prefer) { return (txs.find(t => t.id === prefer) || txs.find(t => t.mane) || txs.find(t => t.canonical) || txs[0]).id; }
+async function fillRefseq(txs, txId, hint) {
+  // MANE gives the matching RefSeq; otherwise ask Ensembl for the RefSeq cross-reference of this transcript
+  const t = txs.find(x => x.id === txId);
+  if (!t || t.refseq || t.refseqTried) return;
+  t.refseqTried = true;
+  if (hint && hint.tx === txId && hint.refseq) { t.refseq = hint.refseq; return; }
+  try {
+    const xs = await ens("/xrefs/id/" + encodeURIComponent(txId), "external_db=" + (t.cds ? "RefSeq_mRNA" : "RefSeq_ncRNA"));
+    const x = (xs || []).find(v => /^[NX][MR]_/.test(v.display_id || v.primary_id || ""));
+    if (x) t.refseq = x.display_id || x.primary_id;
+  } catch (e) { /* no RefSeq shown, nothing else changes */ }
+}
+function geneErrText(e, label) {
+  const c = e && e.code;
+  if (c === "net") return tr("gErrNet");
+  if (c === "slow") return tr("gErrSlow");
+  if (c === "busy") return tr("gErrBusy");
+  if (c === "notFound") return tr("gErrNotFound")(label || "");
+  if (c === "noGene") return tr("gErrNoGene");
+  if (c === "tooBig") return tr("gErrBig");
+  if (c === "seqBig") return tr("gSeqBig");
+  if (c === "needSeq") return tr("gNeedSeq");
+  if (c === "api") return tr("gErrApi")(e.detail);
+  if (c === "bad") return tr("gBad");
+  return String((e && e.message) || e);
+}
+
+/* ---- pasted records */
+function splitTop(s) { const out = []; let depth = 0, cur = ""; for (const ch of s) { if (ch === "(") depth++; if (ch === ")") depth--; if (ch === "," && depth === 0) { out.push(cur); cur = ""; } else cur += ch; } if (cur) out.push(cur); return out; }
+function parseLocation(str) {
+  const out = [];
+  (function walk(x, strand) {
+    x = x.trim();
+    let m;
+    if ((m = x.match(/^complement\((.*)\)$/))) return walk(m[1], -strand);
+    if ((m = x.match(/^(join|order)\((.*)\)$/))) { splitTop(m[2]).forEach(p => walk(p, strand)); return; }
+    if (x.includes(":")) return;                       // a part on another record: not drawn
+    if ((m = x.match(/^<?(\d+)\.\.>?(\d+)$/))) { out.push({ s: +m[1], e: +m[2], strand }); return; }
+    if ((m = x.match(/^<?(\d+)>?$/))) out.push({ s: +m[1], e: +m[1], strand });
+  })(String(str || "").replace(/\s+/g, ""), 1);
+  if (!out.length) return null;
+  const minus = out.every(o => o.strand === -1);
+  out.sort((a, b) => (minus ? b.s - a.s : a.s - b.s));
+  return out.map(o => ({ s: Math.min(o.s, o.e), e: Math.max(o.s, o.e), strand: minus ? -1 : 1 }));
+}
+function parseFlat(text) {
+  const embl = /^ID\s/m.test(text) && /^FT\s/m.test(text);
+  let name = "", acc = "", len = 0, seq = "", inFeat = false, inSeq = false, cur = null;
+  const feats = [];
+  for (const raw of text.split("\n")) {
+    let line = raw.replace(/\s+$/, "");
+    if (embl) {
+      if (/^ID\s/.test(line)) { name = line.slice(5).split(";")[0].trim(); const m = line.match(/(\d+)\s*BP/i); if (m) len = +m[1]; continue; }
+      if (/^AC\s/.test(line)) { acc = acc || line.slice(5).split(";")[0].trim(); continue; }
+      if (/^SQ\s/.test(line)) { inSeq = true; continue; }
+      if (/^\/\//.test(line)) { inSeq = false; continue; }
+      if (inSeq) { seq += line.replace(/[^A-Za-z]/g, ""); continue; }
+      if (!/^FT/.test(line)) continue;
+      line = "  " + line.slice(2);
+    } else {
+      if (/^LOCUS\s/.test(line)) { name = line.split(/\s+/)[1] || ""; const m = line.match(/(\d+)\s+bp/i); if (m) len = +m[1]; continue; }
+      if (/^VERSION\s/.test(line)) { acc = line.split(/\s+/)[1] || acc; continue; }
+      if (/^ACCESSION\s/.test(line)) { acc = acc || line.split(/\s+/)[1] || ""; continue; }
+      if (/^FEATURES\s/.test(line)) { inFeat = true; continue; }
+      if (/^ORIGIN/.test(line)) { inFeat = false; inSeq = true; continue; }
+      if (/^\/\//.test(line)) { inSeq = false; continue; }
+      if (inSeq) { seq += line.replace(/[^A-Za-z]/g, ""); continue; }
+      if (inFeat && /^\S/.test(line)) inFeat = false;
+      if (!inFeat) continue;
+    }
+    const key = line.match(/^ {5}(\S+)\s+(.*)$/);
+    if (key) { cur = { key: key[1], loc: key[2].trim(), q: {}, open: null, locDone: false }; feats.push(cur); continue; }
+    const cont = line.match(/^ {21}(.*)$/);
+    if (!cont || !cur) continue;
+    const c = cont[1];
+    if (cur.open) { cur.q[cur.open] += " " + c.replace(/"$/, ""); if (/"$/.test(c)) cur.open = null; continue; }
+    if (c.startsWith("/")) {
+      cur.locDone = true;
+      const m = c.match(/^\/([^=]+)(?:=(.*))?$/);
+      if (m) { let v = m[2] || ""; if (v.startsWith('"')) { v = v.slice(1); if (v.length && v.endsWith('"')) v = v.slice(0, -1); else cur.open = m[1]; } cur.q[m[1]] = v; }
+      continue;
+    }
+    if (!cur.locDone) cur.loc += c.trim();
+  }
+  seq = seq.toUpperCase();
+  const withLoc = k => feats.filter(f => f.key === k).map(f => ({ f, segs: parseLocation(f.loc) })).filter(x => x.segs && x.segs.length);
+  const mrna = withLoc("mRNA"), cds = withLoc("CDS"), exon = withLoc("exon");
+  const label = (f, i, kind) => f.q.product || f.q.gene || f.q.label || f.q.standard_name || f.q.locus_tag || `${kind} ${i + 1}`;
+  const span = segs => [Math.min(...segs.map(s => s.s)), Math.max(...segs.map(s => s.e))];
+  const cdsFor = x => {
+    const [a, b] = span(x.segs);
+    const inside = cds.filter(c => { const [p, q] = span(c.segs); return p >= a && q <= b; });
+    return inside.find(c => x.f.q.gene && c.f.q.gene === x.f.q.gene) || inside[0] || null;
+  };
+  const mk = (segs, c, lab, cdsOnly) => {
+    const [a, b] = span(segs), strand = segs[0].strand;
+    return { id: lab, name: lab, start: a, end: b, strand, exons: segs.map(s => [s.s, s.e]), cds: c ? span(c.segs) : null, biotype: c ? "protein_coding" : "", cdsOnly: !!cdsOnly };
+  };
+  let models = [];
+  if (mrna.length) models = mrna.map((x, i) => mk(x.segs, cdsFor(x), label(x.f, i, "mRNA"), false));
+  else if (exon.length) { const segs = parseLocation("join(" + exon.map(x => x.f.loc).join(",") + ")") || exon.flatMap(x => x.segs); models = [mk(segs, cds[0] || null, label(exon[0].f, 0, "exon"), false)]; }
+  else if (cds.length) models = cds.map((x, i) => mk(x.segs, x, label(x.f, i, "CDS"), true));
+  const geneQ = (feats.find(f => f.key === "gene" && f.q.gene) || mrna[0] && mrna[0].f || {}).q || {};
+  return { kind: embl ? "embl" : "gb", name, acc, len: len || seq.length, seq, models, gene: geneQ.gene || "" };
+}
+function parsePasted(text) {
+  const t = String(text || "").replace(/\r/g, "");
+  if (!t.trim()) return null;
+  if (/^LOCUS\s/m.test(t) || /^FEATURES\s/m.test(t) || (/^ID\s/m.test(t) && /^FT\s/m.test(t))) return parseFlat(t);
+  let name = "", body = t;
+  const fa = t.match(/^\s*>([^\n]*)\n([\s\S]*)$/);
+  if (fa) { name = fa[1].trim().split(/\s+/)[0] || ""; body = fa[2].split(/\n>/)[0]; }
+  const raw = body.replace(/[\s\d\/]/g, "");
+  if (!raw || /[^ACGTUNRYKMSWBDHVacgtunrykmswbdhv\-.]/.test(raw)) return { kind: "bad" };
+  const seq = raw.replace(/[-.]/g, "").replace(/u/g, "t").replace(/U/g, "T");
+  const caseOk = /[ACGT]/.test(seq) && /[acgt]/.test(seq);
+  const exons = [];
+  if (caseOk) { const re = /[A-Z]+/g; let m; while ((m = re.exec(seq))) exons.push([m.index + 1, m.index + m[0].length]); }
+  return { kind: caseOk ? "case" : "plain", name, seq: seq.toUpperCase(), len: seq.length, exons };
+}
+function manualExons(text, len) {
+  const out = [];
+  String(text || "").replace(/(\d+)\s*(?:-|\.\.|–)\s*(\d+)/g, (_, a, b) => { const s = Math.max(1, Math.min(+a, +b)), e = Math.min(len, Math.max(+a, +b)); if (e >= s) out.push([s, e]); return ""; });
+  out.sort((x, y) => x[0] - y[0]);
+  return out.filter((x, i) => !i || x[0] > out[i - 1][1]);
+}
+
+/* ---- the drawing's data */
+function colorsFromPrefs() {
+  const p = genePrefs();
+  if (p.remember === false || !p.palette) return { palette: "pasero", colors: { cds: PAL.pasero.cds, utr: PAL.pasero.utr, line: PAL.pasero.line } };
+  if (p.palette === "custom" && p.colors) return { palette: "custom", colors: Object.assign({ cds: PAL.pasero.cds, utr: PAL.pasero.utr, line: PAL.pasero.line }, p.colors) };
+  const P = PAL[p.palette] || PAL.pasero;
+  return { palette: PAL[p.palette] ? p.palette : "pasero", colors: { cds: P.cds, utr: P.utr, line: P.line } };
+}
+function hlColor(d, i) { const list = (PAL[d.palette] || PAL.pasero).hl; return list[i % list.length]; }
+function newGeneData(base) {
+  const t = base.transcripts[base.tx || 0];
+  const d = Object.assign({ v: 1, highlights: [], tx: 0 }, colorsFromPrefs(), base);
+  d.opts = Object.assign({ kbPerCm: 1, compCm: 0.6, autoScale: true, introns: t.exons.length > 1 ? "compress" : "real", size: "m",
+                           nums: true, utr: true, ends: true, tss: false, scale: true, title: true, src: true, ilen: true }, base.opts || {});
+  return d;
+}
+function ensemblData(model, txId) {
+  const g = model.g;
+  return newGeneData({ source: "ensembl", species: g.species, assembly: g.assembly_name || "", release: S.ensRelease || null, chr: String(g.seq_region_name || ""),
+    gene: { id: g.id, symbol: g.display_name || g.id, start: g.start, end: g.end, strand: g.strand, biotype: g.biotype || "" },
+    transcripts: model.txs.map(t => Object.assign({}, t, { refseqTried: undefined })), tx: Math.max(0, model.txs.findIndex(t => t.id === txId)) });
+}
+function recordData(rec, model, source) {
+  const t = model || { id: "seq", name: rec.name || tr("gPastedSeq"), start: 1, end: rec.len, strand: 1, exons: [], cds: null, biotype: "" };
+  const key = "paste:" + hashStr(rec.seq || "");
+  if (rec.seq) S.seqCache[key] = { seq: rec.seq, start: 1 };
+  return newGeneData({ source, record: { name: rec.name || "", acc: rec.acc || "", length: rec.len }, species: "", assembly: "", chr: "",
+    gene: { id: "", symbol: rec.gene || rec.name || tr("gPastedSeq"), start: 1, end: rec.len, strand: 1 },
+    transcripts: [t], tx: 0, seqKey: key, seq: rec.seq && rec.seq.length <= 60000 ? rec.seq : undefined });
+}
+const curTx = d => d.transcripts[d.tx] || d.transcripts[0];
+async function geneSeq(d) {
+  // the sequence to look for marks in, forward strand, with the genomic (or record) position of its first base
+  if (d.source !== "ensembl") {
+    const hit = S.seqCache[d.seqKey] || (d.seq ? { seq: d.seq, start: 1 } : null);
+    if (!hit) throw new GeneErr("needSeq");
+    return hit;
+  }
+  const pad = 5000, a = Math.max(1, d.gene.start - pad), b = d.gene.end + pad;
+  if (b - a > 3e6) throw new GeneErr("seqBig");
+  const key = `${d.species}:${d.chr}:${a}-${b}`;
+  if (!S.seqCache[key]) { const r = await ens(`/sequence/region/${d.species}/${d.chr}:${a}..${b}:1`); S.seqCache[key] = { seq: String((r && r.seq) || "").toUpperCase(), start: a }; }
+  return S.seqCache[key];
+}
+function parseMarks(text) {
+  const t = String(text || "").trim();
+  if (!t) return [];
+  const out = [];
+  if (t.startsWith(">")) {
+    t.split(/\n(?=>)/).forEach((rec, i) => { const [h, ...rest] = rec.split("\n"); out.push({ name: h.replace(/^>/, "").trim() || tr("gSeqN")(i + 1), seq: rest.join("").replace(/[\s\d]/g, "").toUpperCase() }); });
+    return out;
+  }
+  t.split("\n").map(l => l.trim()).filter(Boolean).forEach((l, i) => {
+    if (/^[ACGTNU\s]+$/i.test(l)) { out.push({ name: tr("gSeqN")(i + 1), seq: l.replace(/\s/g, "").toUpperCase() }); return; }
+    const m = l.match(/^(.*?)[\s,:;\t]+([ACGTNUacgtnu\s]+)$/);
+    if (m && m[1]) out.push({ name: m[1].trim(), seq: m[2].replace(/\s/g, "").toUpperCase() });
+    else out.push({ name: tr("gSeqN")(i + 1), seq: l.replace(/\s/g, "").toUpperCase() });
+  });
+  return out;
+}
+function findAll(hay, needle) { const out = []; let i = hay.indexOf(needle); while (i >= 0 && out.length < 50) { out.push(i); i = hay.indexOf(needle, i + 1); } return out; }
+function locateMarks(d, region, marks) {
+  const hits = [], notes = [];
+  marks.forEach(mk => {
+    const s = mk.seq.replace(/U/g, "T");
+    if (s.length < 10 || /[^ACGTN]/.test(s)) { notes.push(tr("gBadSeq")(mk.name)); return; }
+    const fwd = findAll(region.seq, s), rc = revComp(s), rev = rc === s ? [] : findAll(region.seq, rc);
+    const n = fwd.length + rev.length;
+    if (!n) { notes.push(tr("gNoHit")(mk.name)); return; }
+    if (n > 1) notes.push(tr("gHits")(mk.name, n));
+    // with several matches, take the first one reading the gene 5′ to 3′
+    const t = curTx(d), cands = fwd.map(i => ({ i, strand: 1 })).concat(rev.map(i => ({ i, strand: -1 })));
+    cands.sort((a, b) => toP(t, region.start + a.i) - toP(t, region.start + b.i));
+    const g0 = region.start + cands[0].i;
+    hits.push({ name: mk.name, s: g0, e: g0 + s.length - 1, strand: cands[0].strand, color: hlColor(d, (d.highlights || []).length + hits.length) });
+  });
+  return { hits, notes };
+}
+
+/* ---- drawing to scale */
+function genePxPerCm() {
+  // slides are 120 px per inch (1600 px = 13.33 in), the A4 sizes 150 px per inch
+  const a4 = (S.w === 1240 && S.h === 1754) || (S.w === 1754 && S.h === 1240);
+  return (a4 ? 150 : 120) / 2.54;
+}
+function geneIsA4() { return (S.w === 1240 && S.h === 1754) || (S.w === 1754 && S.h === 1240); }
+function toP(t, g) { return t.strand === -1 ? t.end - g : g - t.start; }
+function geneModel(d) {
+  const t = curTx(d), len = t.end - t.start + 1;
+  const span = (a, b) => { const p = toP(t, a), q = toP(t, b); return [Math.min(p, q), Math.max(p, q) + 1]; };
+  const exons = t.exons.map(([a, b]) => span(a, b)).sort((x, y) => x[0] - y[0]);
+  const cds = t.cds && d.opts.utr ? span(t.cds[0], t.cds[1]) : null;
+  const hls = (d.highlights || []).map(h => { const [p0, p1] = span(h.s, h.e); return Object.assign({}, h, { p0, p1, sameDir: (h.strand || 1) === (t.strand || 1) }); });
+  return { t, len, exons, cds, coding: !!t.cds, hls, lo: Math.min(0, ...hls.map(h => h.p0)), hi: Math.max(len, ...hls.map(h => h.p1)) };
+}
+function geneSegments(m, d, pxPerBp, compW) {
+  const segs = [], comp = d.opts.introns === "compress";
+  const gap = (a, b, kind, idx) => { if (b <= a) return; const real = (b - a) * pxPerBp, c = comp && real > compW * 1.25; segs.push({ kind, idx, p0: a, p1: b, w: c ? compW : real, comp: c }); };
+  if (!m.exons.length) { gap(m.lo, 0, "up"); segs.push({ kind: "bar", p0: 0, p1: m.len, w: Math.max(2, m.len * pxPerBp) }); gap(m.len, m.hi, "down"); }
+  else {
+    gap(m.lo, m.exons[0][0], "up");
+    m.exons.forEach(([a, b], i) => { if (i) gap(m.exons[i - 1][1], a, "intron", i); segs.push({ kind: "exon", idx: i + 1, p0: a, p1: b, w: Math.max(1, (b - a) * pxPerBp) }); });
+    gap(m.exons[m.exons.length - 1][1], m.hi, "down");
+  }
+  let x = 0;
+  segs.forEach(s => { s.x0 = x; x += s.w; s.x1 = x; });
+  return segs;
+}
+function posToX(segs, p) {
+  for (const s of segs) if (p >= s.p0 && p <= s.p1) return s.x0 + (s.p1 > s.p0 ? (p - s.p0) / (s.p1 - s.p0) : 0) * (s.x1 - s.x0);
+  return p < segs[0].p0 ? segs[0].x0 : segs[segs.length - 1].x1;
+}
+function geneWidth(d) { const m = geneModel(d), ppc = genePxPerCm(); const segs = geneSegments(m, d, ppc / (d.opts.kbPerCm * 1000), d.opts.compCm * ppc); return segs[segs.length - 1].x1; }
+function autoScale(d) {
+  // the largest drawing (fewest kb per cm) that fits in 80% of the canvas width
+  const m = geneModel(d), ppc = genePxPerCm(), limit = S.w * 0.8;
+  for (const comp of d.opts.introns === "compress" ? [0.6, 0.45, 0.3, 0.2] : [0.6]) {
+    for (const kb of SCALES) {
+      const segs = geneSegments(m, d, ppc / (kb * 1000), comp * ppc);
+      if (segs[segs.length - 1].x1 <= limit) { d.opts.kbPerCm = kb; d.opts.compCm = comp; return; }
+    }
+  }
+  d.opts.kbPerCm = SCALES[SCALES.length - 1]; d.opts.compCm = 0.2;
+}
+function geneTitle(d) { return d.source === "ensembl" ? d.gene.symbol : (d.gene.symbol || tr("gPastedSeq")); }
+function geneSourceLine(d) {
+  const t = curTx(d);
+  if (d.source === "ensembl") return [spName(d.species), t.name !== t.id ? t.name : "", t.id + (t.version ? "." + t.version : ""), t.refseq, d.assembly, d.release ? "Ensembl " + d.release : "Ensembl"].filter(Boolean).join(" · ");
+  const r = d.record || {};
+  return [r.acc || r.name, d.source === "genbank" ? "GenBank" : d.source === "embl" ? "EMBL" : "", fmtLen(r.length || (t.end - t.start + 1))].filter(Boolean).join(" · ");
+}
+function buildGeneGroup(d) {
+  const ppc = genePxPerCm(), u = ppc * ({ s: 0.8, m: 1, l: 1.3 }[d.opts.size] || 1);
+  const m = geneModel(d), segs = geneSegments(m, d, ppc / (d.opts.kbPerCm * 1000), d.opts.compCm * ppc);
+  const W = segs[segs.length - 1].x1, C = d.colors, line = C.line;
+  const exH = 0.5 * u, utrH = 0.24 * u, lw = Math.max(1.5, 0.05 * u);
+  const fs = Math.max(12, Math.round(0.38 * u)), fsS = Math.max(11, Math.round(0.32 * u)), fsT = Math.max(16, Math.round(0.6 * u));
+  const parts = [];
+  const txt = (s, x, y, o) => new fabric.Text(String(s), Object.assign({ left: x, top: y, fontSize: fs, fontFamily: FONT, fill: line, originX: "center", originY: "top" }, o || {}));
+  const rect = (x0, x1, yc, h, fill, extra) => new fabric.Rect(Object.assign({ left: x0, top: yc - h / 2, width: Math.max(1, x1 - x0), height: h, fill, strokeWidth: 0, originX: "left", originY: "top" }, extra || {}));
+  const seg = (x0, y0, x1, y1, w) => new fabric.Line([x0, y0, x1, y1], { stroke: line, strokeWidth: w || lw, strokeLineCap: "butt" });
+  let y = 0;
+  if (d.opts.title) { parts.push(txt(geneTitle(d), 0, y, { originX: "left", fontSize: fsT, fontWeight: 600, fontStyle: d.source === "ensembl" || (d.record && d.gene.symbol && d.gene.symbol !== d.record.name && d.gene.symbol !== tr("gPastedSeq")) ? "italic" : "normal" })); y += fsT * 1.3; }
+  if (d.opts.src) { const s = geneSourceLine(d); if (s) { parts.push(txt(s, 0, y, { originX: "left", fontSize: fsS, opacity: 0.72 })); y += fsS * 1.5; } }
+  if (y) y += 0.12 * u;
+  // marked sequences: labels in rows so they never overlap, the nearest row on top of the bars
+  const rows = [], marks = m.hls.map(h => { const x0 = posToX(segs, h.p0), x1 = Math.max(posToX(segs, h.p1), x0 + 3); return Object.assign(h, { x0, x1 }); });
+  marks.forEach(h => {
+    const ink = lum(h.color) > 0.85 ? line : h.color, cx = (h.x0 + h.x1) / 2;
+    const t = txt(h.sameDir ? h.name + " →" : "← " + h.name, cx, 0, { fontWeight: 600, fill: ink });
+    const l = cx - t.width / 2 - 3, r = cx + t.width / 2 + 3;
+    let row = rows.findIndex(edge => edge < l);
+    if (row < 0) { row = rows.length; rows.push(r); } else rows[row] = r;
+    h._t = t; h._row = row;
+  });
+  const rowH = fs * 1.3, barH = 0.18 * u;
+  marks.forEach(h => { h._t.set({ top: y + (rows.length - 1 - h._row) * rowH }); parts.push(h._t); });
+  const barTop = y + rows.length * rowH + (rows.length ? 0.04 * u : 0);
+  let bandC = barTop + (marks.length ? barH + 0.12 * u : 0) + exH / 2;
+  if (d.opts.tss && !marks.length) bandC = Math.max(bandC, y + 0.5 * u + exH / 2);
+  marks.forEach(h => parts.push(rect(h.x0, h.x1, barTop + barH / 2, barH, h.color, lum(h.color) > 0.85 ? { stroke: line, strokeWidth: 1.2 } : null)));
+  // the backbone: a line through introns and flanks, broken by // where an intron is shortened
+  const brk = 0.1 * u, sl = 0.07 * u, sh = 0.17 * u;
+  segs.forEach(s => {
+    if (s.kind === "exon" || s.kind === "bar") return;
+    if (!s.comp) { parts.push(seg(s.x0, bandC, s.x1, bandC)); return; }
+    const cx = (s.x0 + s.x1) / 2;
+    parts.push(seg(s.x0, bandC, cx - brk, bandC), seg(cx + brk, bandC, s.x1, bandC));
+    [cx - brk * 0.55, cx + brk * 0.55].forEach(x => parts.push(seg(x - sl, bandC + sh, x + sl, bandC - sh, Math.max(1.2, lw * 0.8))));
+  });
+  // exons: coding parts tall, UTRs half height
+  segs.forEach(s => {
+    if (s.kind === "bar") { parts.push(rect(s.x0, s.x1, bandC, exH * 0.6, "#ffffff", { stroke: line, strokeWidth: lw })); return; }
+    if (s.kind !== "exon") return;
+    const X = p => posToX(segs, p);
+    if (!m.cds) { parts.push(rect(s.x0, s.x1, bandC, exH, C.cds)); return; }
+    const [c0, c1] = m.cds, a = s.p0, b = s.p1;
+    if (Math.min(b, c0) > a) parts.push(rect(X(a), X(Math.min(b, c0)), bandC, utrH, C.utr));
+    if (Math.min(b, c1) > Math.max(a, c0)) parts.push(rect(X(Math.max(a, c0)), X(Math.min(b, c1)), bandC, exH, C.cds));
+    if (b > Math.max(a, c1)) parts.push(rect(X(Math.max(a, c1)), X(b), bandC, utrH, C.utr));
+  });
+  if (d.opts.ends) {
+    parts.push(txt("5′", -0.18 * u, bandC, { originX: "right", originY: "center", fontSize: fsS }));
+    parts.push(txt("3′", W + 0.18 * u, bandC, { originX: "left", originY: "center", fontSize: fsS }));
+  }
+  if (d.opts.tss && m.exons.length) {
+    const x = posToX(segs, 0), top = bandC - exH / 2 - 0.42 * u, ah = 0.12 * u;
+    parts.push(seg(x, bandC - exH / 2, x, top), seg(x, top, x + 0.38 * u, top));
+    parts.push(new fabric.Triangle({ left: x + 0.38 * u + ah * 0.5, top, width: ah * 1.6, height: ah * 1.8, angle: 90, fill: line, originX: "center", originY: "center" }));
+  }
+  // under the band: shortened-intron lengths, then exon numbers, each row without overlaps
+  let yb = bandC + exH / 2 + 0.1 * u;
+  const rowOf = (items, size, op) => { let last = -Infinity, any = false; items.forEach(([s, x]) => { const t = txt(s, x, yb, { fontSize: size, opacity: op }); const l = x - t.width / 2; if (l > last + 3) { parts.push(t); last = l + t.width; any = true; } }); if (any) yb += size * 1.35; };
+  if (d.opts.ilen) rowOf(segs.filter(s => s.comp).map(s => [fmtLen(s.p1 - s.p0), (s.x0 + s.x1) / 2]), fsS, 0.72);
+  if (d.opts.nums && m.exons.length > 1) rowOf(segs.filter(s => s.kind === "exon").map(s => [String(s.idx), (s.x0 + s.x1) / 2]), fsS, 1);
+  if (d.opts.scale) {
+    yb += 0.15 * u;
+    const tick = 0.1 * u;
+    parts.push(seg(0, yb + tick, ppc, yb + tick), seg(0, yb, 0, yb + tick), seg(ppc, yb, ppc, yb + tick));
+    parts.push(txt(fmtScale(d.opts.kbPerCm), ppc + 0.15 * u, yb + tick, { originX: "left", originY: "center", fontSize: fsS }));
+  }
+  const g = new fabric.Group(parts, { originX: "left", originY: "top" });
+  g.set({ kind: "gene", geneData: d, lockScalingX: true, lockScalingY: true, lockRotation: true, hasControls: false });
+  return g;
+}
+function addGeneToCanvas(d) {
+  // a second gene goes under the last one, lined up on the left (wild type above, allele below)
+  const g = buildGeneGroup(d), others = canvas.getObjects().filter(o => o.kind === "gene");
+  let left = Math.max(12, (S.w - g.width) / 2), top = Math.max(12, (S.h - g.height) / 2);
+  if (others.length) {
+    const r = others.map(o => o.getBoundingRect(true, true)), bottom = Math.max(...r.map(b => b.top + b.height));
+    if (bottom + 0.5 * genePxPerCm() + g.height <= S.h) { top = bottom + 0.5 * genePxPerCm(); left = Math.max(12, Math.min(...r.map(b => b.left))); }
+  }
+  g.set({ left, top });
+  g.setCoords(); canvas.add(g); canvas.setActiveObject(g); canvas.requestRenderAll();
+  return g;
+}
+function replaceGene(o, d, quiet) {
+  // the panel stays open while a colour is dragged: no selection events reach it during the swap
+  const n = buildGeneGroup(d);
+  n.set({ left: o.left, top: o.top, opacity: o.opacity, lockMovementX: o.lockMovementX, lockMovementY: o.lockMovementY });
+  const idx = canvas.getObjects().indexOf(o), wasActive = canvas.getActiveObject() === o;
+  S.restoring = true; S.quietProps = true;
+  canvas.remove(o); canvas.insertAt(n, Math.max(0, idx));
+  if (wasActive) canvas.setActiveObject(n);
+  S.restoring = false; S.quietProps = false;
+  n.setCoords(); changed();
+  if (wasActive && !quiet) renderProps();
+  return n;
+}
+// a duplicated gene must not share its data with the original
+canvas.on("object:added", e => { const o = e.target; if (o && o.kind === "gene" && o.geneData) o.geneData = JSON.parse(JSON.stringify(o.geneData)); });
+function rebuildAllGenes() {
+  canvas.getObjects().slice().forEach(o => { if (o.kind === "gene" && o.geneData) { if (o.geneData.opts.autoScale) autoScale(o.geneData); replaceGene(o, o.geneData, true); } });
+  canvas.discardActiveObject(); canvas.requestRenderAll(); renderProps();
+}
+
+/* ---- the library panel */
+function speciesSelect(id, value, onchange) {
+  const s = el("select"); s.id = id;
+  SPECIES.forEach(sp => { const o = el("option", "", spName(sp.id)); o.value = sp.id; s.appendChild(o); });
+  s.value = value; s.onchange = () => onchange(s.value);
+  return s;
+}
+function renderGenePanel() {
+  const G = S.gene, grid = $("grid");
+  grid.innerHTML = "";
+  const box = el("div", "gp"); grid.appendChild(box);
+  const seg = el("div", "gseg");
+  [["find", "gFind"], ["paste", "gPaste"], ["lib", "gLib"]].forEach(([k, label]) => {
+    const b = el("button", G.mode === k ? "on" : "", tr(label)); b.type = "button";
+    b.onclick = () => { G.mode = k; G.error = ""; G.note = ""; renderGenePanel(); };
+    seg.appendChild(b);
+  });
+  box.appendChild(seg);
+  if (G.mode === "find") renderFind(box); else if (G.mode === "paste") renderPaste(box); else renderLib(box);
+}
+function statusLine(box) {
+  const G = S.gene, st = el("div", "gstatus");
+  if (G.busy) st.textContent = tr("gLooking");
+  else if (G.error) { st.textContent = G.error; st.classList.add("err"); }
+  else if (G.note) st.textContent = G.note;
+  box.appendChild(st);
+}
+function marksBox(box) {
+  const G = S.gene, lab = el("label", "gl", tr("gHlLabel")); lab.htmlFor = "gHl";
+  const ta = el("textarea"); ta.id = "gHl"; ta.rows = 3; ta.value = G.hlText; ta.spellcheck = false;
+  ta.placeholder = "gRNA-1 GACCTTGAGCTACAGCGTCA\nF ATGTCTGCCACAACTTCTGAGG";
+  ta.addEventListener("input", () => { G.hlText = ta.value; });
+  box.append(lab, ta);
+}
+function renderFind(box) {
+  const G = S.gene;
+  const lab = el("label", "gl", tr("gQueryLabel")); lab.htmlFor = "gQ"; box.appendChild(lab);
+  const row = el("div", "grow"), inp = el("input"), go = el("button", "pill primary", tr("gGo"));
+  inp.id = "gQ"; inp.value = G.query; inp.placeholder = tr("gQueryPh"); inp.spellcheck = false; inp.autocomplete = "off"; go.type = "button";
+  row.append(inp, go); box.appendChild(row);
+  const read = el("div", "gread"), spRow = el("div", "grow");
+  box.append(read, spRow);
+  const paint = () => {
+    const r = readout(G.parsed);
+    read.textContent = r ? r.text : ""; read.classList.toggle("warn", !!(r && r.warn));
+    spRow.innerHTML = "";
+    if (G.parsed && G.parsed.needsSpecies) {
+      const l = el("label", "gl", tr("gSpecies")); l.htmlFor = "gSp"; l.style.alignSelf = "center";
+      spRow.append(l, speciesSelect("gSp", G.species, v => { G.species = v; saveGenePrefs({ species: v }); }));
+    }
+  };
+  G.parsed = parseGeneQuery(G.query); paint();
+  inp.addEventListener("input", () => { G.query = inp.value; G.parsed = parseGeneQuery(G.query); paint(); });
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); doFind(); } });
+  go.onclick = doFind;
+  statusLine(box);
+  if (G.choices && !G.busy) {
+    box.appendChild(el("div", "gl", tr("gPickGene")));
+    G.choices.forEach(c => {
+      const b = el("button", "gchoice"); b.type = "button";
+      b.append(el("b", "", c.name), document.createTextNode(` · ${c.id} · ${c.biotype.replace(/_/g, " ")} · ${fmtLen(c.len)}`));
+      b.onclick = () => runFind(async () => { G.choices = null; await loadIntoPanel({ id: c.id, tx: null }); }, c.name);
+      box.appendChild(b);
+    });
+  }
+  if (G.model && !G.busy) renderFoundGene(box);
+  box.appendChild(el("div", "gsmall", tr("gPrivacyFind")));
+}
+async function runFind(fn, label) {
+  const G = S.gene;
+  G.busy = true; G.error = ""; G.note = ""; renderGenePanel();
+  try { await fn(); } catch (e) { G.error = geneErrText(e, label); G.model = G.model || null; }
+  finally { G.busy = false; renderGenePanel(); }
+}
+function doFind() {
+  const G = S.gene, q = G.parsed = parseGeneQuery(G.query);
+  if (!q) return;
+  if (["bad", "unknownUrl", "unsupported"].includes(q.kind)) { G.error = readout(q).text; G.model = null; renderGenePanel(); return; }
+  const species = q.species || G.species;
+  G.model = null; G.choices = null;
+  runFind(async () => {
+    const rel = ensRelease();
+    const r = await resolveGeneId(q, species);
+    if (r.choices) { G.choices = r.choices; return; }
+    await loadIntoPanel(r);
+    await rel;
+  }, (q.value || `${q.chr}:${q.start}-${q.end}`) + (q.kind !== "ensembl" && q.kind !== "enst" ? ` (${spName(species)})` : ""));
+}
+async function loadIntoPanel(r) {
+  const G = S.gene, model = await loadGeneModel(r.id);
+  G.model = model; G.hint = r.refseq ? { tx: r.tx, refseq: r.refseq } : null;
+  G.txId = pickTx(model.txs, r.tx);
+  await fillRefseq(model.txs, G.txId, G.hint);
+}
+function txLabel(t) {
+  return [t.name, t.id, t.refseq, tr("gExonsN")(t.exons.length), t.mane || (t.canonical ? "Ensembl canonical" : ""), t.cds ? "" : tr("gNonCoding")].filter(Boolean).join(" · ");
+}
+function renderFoundGene(box) {
+  const G = S.gene, g = G.model.g, t0 = G.model.txs.find(t => t.id === G.txId);
+  const card = el("div", "gcard");
+  const sym = el("b"); sym.style.fontStyle = "italic"; sym.textContent = g.display_name || g.id;
+  card.append(sym, document.createTextNode(` · ${spName(g.species)} · chr${g.seq_region_name}:${g.start.toLocaleString("en")}-${g.end.toLocaleString("en")} (${g.strand === -1 ? "−" : "+"}) · ${fmtLen(g.end - g.start + 1)}`));
+  box.appendChild(card);
+  const lab = el("label", "gl", tr("gTranscript")); lab.htmlFor = "gTx";
+  const sel2 = el("select"); sel2.id = "gTx";
+  G.model.txs.forEach(t => { const o = el("option", "", txLabel(t)); o.value = t.id; sel2.appendChild(o); });
+  sel2.value = G.txId;
+  sel2.onchange = async () => { G.txId = sel2.value; await fillRefseq(G.model.txs, G.txId, G.hint); renderGenePanel(); };
+  box.append(lab, sel2);
+  if (t0) sel2.title = txLabel(t0);
+  marksBox(box);
+  const place = el("button", "pill primary gplace", tr("gPlace")); place.type = "button";
+  place.onclick = () => placeGene(() => ensemblData(G.model, G.txId));
+  box.appendChild(place);
+}
+async function placeGene(makeData) {
+  const G = S.gene;
+  const marks = parseMarks(G.hlText);
+  let d;
+  try {
+    d = makeData();
+    if (marks.length) {
+      G.busy = true; G.error = ""; G.note = ""; renderGenePanel();
+      const res = locateMarks(d, await geneSeq(d), marks);
+      d.highlights = res.hits; G.note = res.notes.join("\n");
+    }
+  } catch (e) { G.busy = false; G.error = geneErrText(e); renderGenePanel(); return; }
+  autoScale(d);
+  addGeneToCanvas(d);
+  G.busy = false; if (!G.note) G.note = tr("gPlaced");
+  renderGenePanel();
+}
+function renderPaste(box) {
+  const G = S.gene;
+  const lab = el("label", "gl", tr("gPasteLabel")); lab.htmlFor = "gP";
+  const ta = el("textarea"); ta.id = "gP"; ta.rows = 7; ta.value = G.paste; ta.spellcheck = false;
+  ta.placeholder = "LOCUS …\nFEATURES …\n     mRNA   join(1..96,2501..2560,…)\nORIGIN …";
+  box.append(lab, ta);
+  const details = el("div", "gp gsub"); box.appendChild(details);
+  let timer = null;
+  ta.addEventListener("input", () => { G.paste = ta.value; clearTimeout(timer); timer = setTimeout(() => { G.pasted = parsePasted(G.paste); G.mrna = 0; G.asPlain = false; G.error = ""; G.note = ""; paintPaste(details); }, 250); });
+  if (G.paste && !G.pasted) G.pasted = parsePasted(G.paste);
+  paintPaste(details);
+}
+function paintPaste(box) {
+  const G = S.gene, p = G.pasted;
+  box.innerHTML = "";
+  if (!p) { box.appendChild(el("div", "gsmall", tr("gPastePrivacy"))); return; }
+  if (p.kind === "bad") { const r = el("div", "gread warn", tr("gBadPaste")); box.appendChild(r); return; }
+  const read = el("div", "gread"); box.appendChild(read);
+  const flat = p.kind === "gb" || p.kind === "embl";
+  const hasModels = flat && p.models.length > 0;
+  const asCase = p.kind === "case" && !G.asPlain;
+  const plain = (flat && !hasModels) || p.kind === "plain" || (p.kind === "case" && G.asPlain);
+  if (hasModels) {
+    const mdl = p.models[G.mrna] || p.models[0];
+    read.textContent = tr("gSeen") + [tr(p.kind === "gb" ? "gRecGb" : "gRecEmbl"), p.acc || p.name, tr("gExonsN")(mdl.exons.length), fmtLen(p.len), mdl.cdsOnly ? tr("gCdsOnly") : ""].filter(Boolean).join(" · ");
+    if (p.models.length > 1) {
+      const l = el("label", "gl", tr("gMrna")); l.htmlFor = "gMr";
+      const s = el("select"); s.id = "gMr";
+      p.models.forEach((m2, i) => { const o = el("option", "", `${m2.name} · ${tr("gExonsN")(m2.exons.length)}`); o.value = String(i); s.appendChild(o); });
+      s.value = String(G.mrna); s.onchange = () => { G.mrna = +s.value; paintPaste(box); };
+      box.append(l, s);
+    }
+  } else if (asCase) {
+    read.textContent = tr("gSeen") + [tr("gRecCase"), p.name, tr("gExonsN")(p.exons.length), fmtLen(p.len)].filter(Boolean).join(" · ");
+    const w = el("div", "gsmall", tr("gCaseWarn")), b = el("button", "pill", tr("gAsPlain")); b.type = "button";
+    b.onclick = () => { G.asPlain = true; paintPaste(box); };
+    box.append(w, b);
+  } else {
+    read.textContent = tr("gSeen") + [tr(flat ? (p.kind === "gb" ? "gRecGb" : "gRecEmbl") : "gRecPlain"), p.acc || p.name, fmtLen(p.len), tr("gNoExon")].filter(Boolean).join(" · ");
+    read.classList.add("warn");
+    if (p.kind === "case") { const b = el("button", "pill", tr("gAsCase")); b.type = "button"; b.onclick = () => { G.asPlain = false; paintPaste(box); }; box.appendChild(b); }
+    const l1 = el("label", "gl", tr("gWhichGene")); l1.htmlFor = "gWg";
+    const row = el("div", "grow"), wg = el("input"), fb = el("button", "pill", tr("gFindIn"));
+    wg.id = "gWg"; wg.value = G.whichGene; wg.placeholder = "Dazl / ENSMUSG…"; fb.type = "button";
+    wg.addEventListener("input", () => { G.whichGene = wg.value; });
+    row.append(wg, fb);
+    const spRow = el("div", "grow"), sl = el("label", "gl", tr("gSpecies")); sl.htmlFor = "gSp2"; sl.style.alignSelf = "center";
+    spRow.append(sl, speciesSelect("gSp2", G.species, v => { G.species = v; saveGenePrefs({ species: v }); }));
+    fb.onclick = () => findPastedInGene();
+    const l2 = el("label", "gl", tr("gManual")); l2.htmlFor = "gMan";
+    const man = el("input"); man.id = "gMan"; man.value = G.manual; man.placeholder = "1-96, 2501-2560";
+    man.addEventListener("input", () => { G.manual = man.value; });
+    box.append(l1, row, spRow, l2, man);
+  }
+  statusLine(box);
+  marksBox(box);
+  const place = el("button", "pill primary gplace", tr("gPlace")); place.type = "button";
+  place.onclick = () => placeGene(() => {
+    const src = p.kind === "gb" ? "genbank" : p.kind === "embl" ? "embl" : p.kind === "case" && !G.asPlain ? "case" : "plain";
+    if (hasModels) return recordData(p, Object.assign({}, p.models[G.mrna] || p.models[0]), src);
+    const ex = asCase ? p.exons : manualExons(G.manual, p.len);
+    return recordData({ name: p.name || (flat ? p.acc : ""), acc: flat ? p.acc : "", len: p.len, seq: p.seq, gene: flat ? p.gene : "" },
+      ex.length ? { id: "seq", name: p.name || tr("gPastedSeq"), start: 1, end: p.len, strand: 1, exons: ex, cds: null, biotype: "" } : null, src);
+  });
+  box.appendChild(place);
+  box.appendChild(el("div", "gsmall", tr("gPastePrivacy")));
+  if (plain) { /* the two ways to give a plain sequence its exons are shown above */ }
+}
+function findPastedInGene() {
+  const G = S.gene, p = G.pasted;
+  const q = parseGeneQuery(G.whichGene);
+  if (!q || ["bad", "unknownUrl", "unsupported"].includes(q.kind)) { G.error = q ? readout(q).text : tr("gBad"); renderGenePanel(); return; }
+  const species = q.species || G.species;
+  runFind(async () => {
+    const rel = ensRelease();
+    const r = await resolveGeneId(q, species);
+    if (r.choices) throw new GeneErr("noGene");
+    const model = await loadGeneModel(r.id);
+    await rel;
+    const tx = pickTx(model.txs, r.tx);
+    await fillRefseq(model.txs, tx, r.refseq ? { tx: r.tx, refseq: r.refseq } : null);
+    const d = ensemblData(model, tx), region = await geneSeq(d);
+    const res = locateMarks(d, region, [{ name: p.name || tr("gPastedSeq"), seq: p.seq }]);
+    if (!res.hits.length) throw Object.assign(new GeneErr("custom"), { message: tr("gNotInGene")(model.g.display_name || r.id) });
+    d.highlights = res.hits;
+    const more = locateMarks(d, region, parseMarks(G.hlText));
+    d.highlights = d.highlights.concat(more.hits);
+    autoScale(d); addGeneToCanvas(d);
+    G.note = [tr("gPlaced")].concat(res.notes, more.notes).join("\n");
+  }, G.whichGene);
+}
+function renderLib(box) {
+  if (S.web) {
+    box.appendChild(el("div", "gcard", tr("gLibWeb")));
+    const a = el("a", "pill primary gplace", tr("cta") || "Pasero"); a.href = "../../download.html?src=figure-gene"; a.target = "_top"; a.rel = "noopener";
+    box.appendChild(a);
+    return;
+  }
+  if (!S.libraryWired) { box.appendChild(el("div", "gcard", tr("gLibSoon"))); return; }
+  if (!S.library.length) { box.appendChild(el("div", "empty", tr("gLibEmpty"))); return; }
+  S.library.forEach(item => {
+    const b = el("button", "gchoice"); b.type = "button";
+    b.append(el("b", "", item.name || ""), document.createTextNode(item.kind ? " · " + item.kind : ""));
+    b.onclick = () => { S.gene.mode = "paste"; S.gene.paste = item.genbank || item.seq || ""; S.gene.pasted = null; renderGenePanel(); };
+    box.appendChild(b);
+  });
+}
+
+/* ---- the properties panel for a selected gene */
+function geneLinks(d) {
+  const out = [];
+  if (d.source === "ensembl") {
+    const t = curTx(d), info = spInfo(d.species), Sp = d.species.charAt(0).toUpperCase() + d.species.slice(1);
+    out.push(["Ensembl", `https://www.ensembl.org/${Sp}/Gene/Summary?g=${encodeURIComponent(d.gene.id)}${t && ensId(t.id) ? ";t=" + encodeURIComponent(t.id) : ""}`]);
+    out.push(["NCBI", t && t.refseq ? `https://www.ncbi.nlm.nih.gov/nuccore/${encodeURIComponent(t.refseq)}`
+      : `https://www.ncbi.nlm.nih.gov/gene/?term=${encodeURIComponent(d.gene.symbol + "[sym] AND " + (info ? info.org : d.species.replace(/_/g, " ")) + "[orgn]")}`]);
+    if (info && String(d.assembly || "").startsWith(info.asm)) {
+      const chr = /^(MT|Mito)$/i.test(d.chr) ? "M" : d.chr;
+      out.push(["UCSC", `https://genome.ucsc.edu/cgi-bin/hgTracks?db=${info.ucsc}&position=${encodeURIComponent("chr" + chr + ":" + d.gene.start + "-" + d.gene.end)}`]);
+    }
+  } else if (d.record && /^[A-Z]{1,2}_?\d{5,}(\.\d+)?$/.test(d.record.acc || "")) {
+    out.push(["NCBI", `https://www.ncbi.nlm.nih.gov/nuccore/${encodeURIComponent(d.record.acc)}`]);
+  }
+  return out;
+}
+function markWhere(d, h) {
+  const m = geneModel(d), [p0, p1] = (() => { const t = m.t; const a = toP(t, h.s), b = toP(t, h.e); return [Math.min(a, b), Math.max(a, b)]; })();
+  const at = p => {
+    if (p < 0) return tr("gUp");
+    if (p >= m.len) return tr("gDown");
+    for (let i = 0; i < m.exons.length; i++) { if (p >= m.exons[i][0] && p < m.exons[i][1]) return tr("gExonN")(i + 1); if (i && p < m.exons[i][0] && p >= m.exons[i - 1][1]) return tr("gIntronN")(i); }
+    return "";
+  };
+  const a = at(p0), b = at(p1);
+  return a === b ? a : `${a} – ${b}`;
+}
+function genePropsHtml(o) {
+  const d = o.geneData, t = curTx(d);
+  let h = `<div class="ph">${escapeHtml(tr("gene"))} · <i>${escapeHtml(geneTitle(d))}</i></div>`;
+  const links = geneLinks(d);
+  h += `<div class="gsrc"><small>${escapeHtml(d.source === "ensembl" ? tr("gSource") : tr("gPastedSrc"))}</small>${escapeHtml(geneSourceLine(d))}</div>`;
+  if (links.length) h += `<div class="glinks">${links.map(([n], i) => `<button data-link="${i}" type="button">${n}</button>`).join("")}</div>`;
+  const ppc = genePxPerCm(), cm = (geneWidth(d) / ppc).toFixed(1);
+  h += row("1 cm =", `<select id="gScale"><option value="auto">${escapeHtml(tr("gAuto"))} (${fmtScale(d.opts.kbPerCm)})</option>${SCALES.map(k => `<option value="${k}">${fmtScale(k)}</option>`).join("")}</select>`);
+  h += `<div class="gw">${escapeHtml(tr("gWidth")(cm, geneIsA4()))}</div>`;
+  if (t.exons.length > 1 || geneModel(d).lo < 0 || geneModel(d).hi > t.end - t.start + 1)
+    h += row(tr("gIntrons"), `<select id="gIntr"><option value="compress">${escapeHtml(tr("gComp"))}</option><option value="real">${escapeHtml(tr("gReal"))}</option></select>`);
+  h += row(tr("gSize"), `<select id="gSz"><option value="s">${escapeHtml(tr("gS"))}</option><option value="m">${escapeHtml(tr("gM"))}</option><option value="l">${escapeHtml(tr("gL"))}</option></select>`);
+  if (d.transcripts.length > 1) h += `<div class="row"><label for="gTx2">${escapeHtml(tr("gTranscript"))}</label></div><select id="gTx2" class="gfull">${d.transcripts.map((x, i) => `<option value="${i}">${escapeHtml(txLabel(x))}</option>`).join("")}</select>`;
+  h += `<div class="ph">${escapeHtml(tr("gShow"))}</div>`;
+  const checks = [["nums", "gNums"], ["utr", "gUtr"], ["ends", "gEnds"], ["tss", "gTss"], ["scale", "gScaleBar"], ["title", "gTitleOpt"], ["src", "gSrcLine"], ["ilen", "gIlen"]];
+  h += checks.filter(([k]) => k !== "utr" || t.cds).map(([k, l]) => row(escapeHtml(tr(l)), `<input type="checkbox" data-opt="${k}" ${d.opts[k] ? "checked" : ""}>`)).join("");
+  h += `<div class="ph">${escapeHtml(tr("gColors"))}</div><div class="btns">${["pasero", "cb", "bw"].map(k => `<button data-pal="${k}" type="button" class="${d.palette === k ? "on" : ""}">${escapeHtml(tr("gPal")[k])}</button>`).join("")}</div>`;
+  h += `<div class="ph" style="margin-top:8px">${escapeHtml(tr("gOwn"))}</div>`;
+  h += row(escapeHtml(tr("gCdsC")), colorIn("gcC", d.colors.cds)) + row(escapeHtml(tr("gUtrC")), colorIn("gcU", d.colors.utr)) + row(escapeHtml(tr("gLineC")), colorIn("gcL", d.colors.line));
+  h += row(escapeHtml(tr("gRemember")), `<input type="checkbox" id="gRem" ${genePrefs().remember === false ? "" : "checked"}>`);
+  h += `<div class="ph">${escapeHtml(tr("gMarks"))}</div>`;
+  (d.highlights || []).forEach((m, i) => {
+    h += `<div class="gmark"><input type="color" data-hl="${i}" value="${toHex(m.color)}" aria-label="${escapeHtml(tr("gColorOf")(m.name))}"><span title="${escapeHtml(m.name)}">${escapeHtml(m.name)} <small>${escapeHtml(markWhere(d, m))}</small></span><button data-rm="${i}" type="button" aria-label="${escapeHtml(tr("gRemove"))}">×</button></div>`;
+  });
+  h += `<div class="gadd"><input id="gAdd" placeholder="${escapeHtml(tr("gAddPh"))}" spellcheck="false" aria-label="${escapeHtml(tr("gMarks"))}"><button id="gAddB" type="button">${escapeHtml(tr("gAdd"))}</button></div><div class="gmsg" id="gMsg"></div>`;
+  return h;
+}
+function bindGeneProps(o0) {
+  let o = o0;
+  const d = () => o.geneData;
+  const rebuild = (quiet, rerender) => {
+    o = replaceGene(o, d(), !rerender);
+    if (!rerender) { const w = $("propsIn").querySelector(".gw"); if (w) w.textContent = tr("gWidth")((geneWidth(d()) / genePxPerCm()).toFixed(1), geneIsA4()); }
+  };
+  const on = (id, ev, fn) => { const e = $(id); if (e) e.addEventListener(ev, fn); };
+  const box = $("propsIn");
+  box.querySelectorAll("button[data-link]").forEach(b => b.addEventListener("click", () => { const l = geneLinks(d())[+b.dataset.link]; if (l) window.open(l[1], "_blank", "noopener"); }));
+  if ($("gScale")) { $("gScale").value = d().opts.autoScale ? "auto" : String(d().opts.kbPerCm); }
+  on("gScale", "change", e => { const v = e.target.value; d().opts.autoScale = v === "auto"; if (v === "auto") autoScale(d()); else d().opts.kbPerCm = +v; rebuild(false, true); });
+  if ($("gIntr")) $("gIntr").value = d().opts.introns;
+  on("gIntr", "change", e => { d().opts.introns = e.target.value; if (d().opts.autoScale) autoScale(d()); rebuild(false, true); });
+  if ($("gSz")) $("gSz").value = d().opts.size;
+  on("gSz", "change", e => { d().opts.size = e.target.value; rebuild(false, true); });
+  if ($("gTx2")) $("gTx2").value = String(d().tx);
+  on("gTx2", "change", async e => {
+    d().tx = +e.target.value;
+    if (d().opts.autoScale) autoScale(d());
+    rebuild(false, true);
+    if (d().source === "ensembl") { const before = curTx(d()).refseq; await fillRefseq(d().transcripts, curTx(d()).id, null); if (curTx(d()).refseq !== before && canvas.getObjects().includes(o)) rebuild(false, true); }
+  });
+  box.querySelectorAll("input[data-opt]").forEach(c => c.addEventListener("change", () => { d().opts[c.dataset.opt] = c.checked; rebuild(false, false); }));
+  box.querySelectorAll("button[data-pal]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.pal, P = PAL[k];
+    d().palette = k; d().colors = { cds: P.cds, utr: P.utr, line: P.line };
+    (d().highlights || []).forEach((m, i) => { m.color = P.hl[i % P.hl.length]; });
+    if (genePrefs().remember !== false) saveGenePrefs({ remember: true, palette: k });
+    rebuild(false, true);
+  }));
+  const own = (id, key) => on(id, "input", e => {
+    d().colors[key] = e.target.value; d().palette = "custom";
+    box.querySelectorAll("button[data-pal]").forEach(b => b.classList.remove("on"));
+    if (genePrefs().remember !== false) saveGenePrefs({ remember: true, palette: "custom", colors: Object.assign({}, d().colors) });
+    rebuild(true, false);
+  });
+  own("gcC", "cds"); own("gcU", "utr"); own("gcL", "line");
+  on("gRem", "change", e => { saveGenePrefs(e.target.checked ? { remember: true, palette: d().palette, colors: Object.assign({}, d().colors) } : { remember: false }); });
+  box.querySelectorAll("input[data-hl]").forEach(c => c.addEventListener("input", () => { d().highlights[+c.dataset.hl].color = c.value; rebuild(true, false); }));
+  box.querySelectorAll("button[data-rm]").forEach(b => b.addEventListener("click", () => { d().highlights.splice(+b.dataset.rm, 1); if (d().opts.autoScale) autoScale(d()); rebuild(false, true); }));
+  const add = async () => {
+    const v = $("gAdd").value.trim(), msg = $("gMsg");
+    if (!v) return;
+    const marks = parseMarks(v);
+    msg.textContent = d().source === "ensembl" && !S.seqCache[`${d().species}:${d().chr}:${Math.max(1, d().gene.start - 5000)}-${d().gene.end + 5000}`] ? tr("gLooking") : "";
+    try {
+      const res = locateMarks(d(), await geneSeq(d()), marks);
+      if (!canvas.getObjects().includes(o)) return;
+      d().highlights = (d().highlights || []).concat(res.hits);
+      if (res.hits.length && d().opts.autoScale) autoScale(d());
+      if (res.hits.length) rebuild(false, true);
+      const m2 = $("gMsg"); if (m2) m2.textContent = res.notes.join("\n");
+    } catch (e) { const m2 = $("gMsg"); if (m2) m2.textContent = geneErrText(e); }
+  };
+  on("gAddB", "click", add);
+  on("gAdd", "keydown", e => { if (e.key === "Enter") { e.preventDefault(); add(); } });
+}
+
 /* ------------------------------------------------------------------ wiring */
 function texts() {
   $("title").placeholder = tr("title");
   document.querySelectorAll("[data-tip]").forEach(b => b.title = tr(b.dataset.tip));
   $("newBtn").textContent = tr("newFig"); $("exportBtn").textContent = tr("export") + " ▾";
+  $("zoomFit").textContent = tr("fitShort"); fullLabel();
   $("ctaBtn").textContent = tr("cta"); $("ctaBtn").title = tr("ctaTip");
   S.templates = (S.allTemplates || {})[S.lang] || [];
   $("search").placeholder = tr("search");
@@ -570,16 +1611,66 @@ $("addArrow").onclick = () => { const c = centre(); const o = makeArrow(c.x - 12
 $("addLine").onclick = () => { const c = centre(); const o = makeArrow(c.x - 120, c.y, c.x + 120, c.y, { head: "none", width: 3 }); canvas.add(o); canvas.setActiveObject(o); };
 $("addRect").onclick = () => { const c = centre(); const o = makeRect(c.x, c.y, 260, 150, {}); canvas.add(o); canvas.setActiveObject(o); };
 $("addEllipse").onclick = () => { const c = centre(); const o = makeEllipse(c.x, c.y, 220, 150, {}); canvas.add(o); canvas.setActiveObject(o); };
-$("zoomIn").onclick = () => setZoom(Math.min(4, S.zoom * 1.2));
-$("zoomOut").onclick = () => setZoom(Math.max(0.1, S.zoom / 1.2));
+$("zoomIn").onclick = () => zoomTo(S.zoom * 1.25);
+$("zoomOut").onclick = () => zoomTo(S.zoom / 1.25);
+$("zoomv").onclick = () => zoomTo(1);
 $("zoomFit").onclick = fitZoom;
-$("size").onchange = e => { const [w, h] = e.target.value.split("x").map(Number); setSize(w, h); };
+$("libToggle").onclick = () => {
+  const hidden = $("main").classList.toggle("nolib");
+  $("libToggle").setAttribute("aria-pressed", String(!hidden));
+  if (S.fit) fitZoom();
+};
+/* Full screen: the whole canvas app (inside the page's frame, which allows it). */
+function fullLabel() { $("fullBtn").textContent = "⛶ " + tr(document.fullscreenElement ? "fullExit" : "full"); }
+if (!document.fullscreenEnabled) $("fullBtn").style.display = "none";
+$("fullBtn").onclick = () => {
+  const done = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  if (done && done.catch) done.catch(() => {});
+};
+document.addEventListener("fullscreenchange", () => { fullLabel(); setTimeout(() => { if (S.fit) fitZoom(); }, 60); });
+$("size").onchange = e => { const [w, h] = e.target.value.split("x").map(Number); setSize(w, h); rebuildAllGenes(); };
 $("newBtn").onclick = e => { if (!canvas.getObjects().length) return newFigure(); showMenu(e.currentTarget, [[tr("newConfirm"), newFigure]]); };
 $("exportBtn").onclick = e => showMenu(e.currentTarget, [[tr("exportPng"), () => exportAs("png")], [tr("exportSvg"), () => exportAs("svg")], [tr("legend"), showLegend]]);
 $("title").addEventListener("change", persist);
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { S.tab = b.dataset.tab; renderTabs(); renderGrid(); });
 $("search").addEventListener("input", e => { S.query = e.target.value; S.limit = 120; renderGrid(); });
 const wrap = $("stage");
+/* Ctrl / ⌘ + wheel (and a trackpad pinch, which browsers send the same way) zooms at the pointer.
+   A plain wheel scrolls the stage as usual. */
+wrap.addEventListener("wheel", e => {
+  if (!(e.ctrlKey || e.metaKey)) return;
+  e.preventDefault();
+  const step = Math.max(-60, Math.min(60, e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY));
+  zoomTo(S.zoom * Math.exp(-step * 0.0035), e.clientX, e.clientY);
+}, { passive: false });
+/* Safari sends pinches as gesture events instead */
+let pinchFrom = 1;
+wrap.addEventListener("gesturestart", e => { e.preventDefault(); pinchFrom = S.zoom; });
+wrap.addEventListener("gesturechange", e => { e.preventDefault(); zoomTo(pinchFrom * e.scale, e.clientX, e.clientY); });
+/* Hold Space and drag (or drag with the middle button) to move around a zoomed-in figure. */
+let panKey = false, panFrom = null;
+function panMode(on) {
+  panKey = on;
+  wrap.classList.toggle("pan", on);
+  canvas.selection = !on; canvas.skipTargetFind = on;
+}
+document.addEventListener("keyup", e => { if (e.code === "Space" && panKey) panMode(false); });
+window.addEventListener("blur", () => { if (panKey) panMode(false); panFrom = null; wrap.classList.remove("panning"); });
+wrap.addEventListener("pointerdown", e => {
+  if (!(panKey || e.button === 1)) return;
+  e.preventDefault(); e.stopPropagation();
+  panFrom = { x: e.clientX, y: e.clientY, left: wrap.scrollLeft, top: wrap.scrollTop };
+  wrap.classList.add("panning");
+  try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+}, true);
+wrap.addEventListener("pointermove", e => {
+  if (!panFrom) return;
+  wrap.scrollLeft = panFrom.left - (e.clientX - panFrom.x);
+  wrap.scrollTop = panFrom.top - (e.clientY - panFrom.y);
+}, true);
+const panEnd = () => { panFrom = null; wrap.classList.remove("panning"); };
+wrap.addEventListener("pointerup", panEnd, true);
+wrap.addEventListener("pointercancel", panEnd, true);
 wrap.addEventListener("dragover", e => e.preventDefault());
 wrap.addEventListener("drop", e => {
   e.preventDefault();
@@ -595,6 +1686,10 @@ document.addEventListener("keydown", e => {
   const inField = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName);
   if (editing || inField) return;
   const mod = e.ctrlKey || e.metaKey;
+  if (e.code === "Space" && !mod) { e.preventDefault(); if (!panKey && !e.repeat) panMode(true); return; }
+  if (mod && (e.key === "=" || e.key === "+")) { e.preventDefault(); zoomTo(S.zoom * 1.25); return; }
+  if (mod && e.key === "-") { e.preventDefault(); zoomTo(S.zoom / 1.25); return; }
+  if (mod && e.key === "0") { e.preventDefault(); fitZoom(); return; }
   if (mod && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); }
   else if (mod && e.key.toLowerCase() === "y") { e.preventDefault(); redo(); }
   else if (mod && (e.key.toLowerCase() === "d" || e.key.toLowerCase() === "c")) { e.preventDefault(); if (e.key.toLowerCase() === "d") duplicate(); else S.clip = true; }
@@ -616,7 +1711,7 @@ canvas.on("mouse:down", opt => {
     m.style.display = "block"; m.style.left = opt.e.clientX + "px"; m.style.top = opt.e.clientY + "px";
   }
 });
-window.addEventListener("resize", () => { if (S.ready) fitZoom(); });
+window.addEventListener("resize", () => { if (S.ready && S.fit) fitZoom(); });
 
 /* ------------------------------------------------------------------ start-up (web) */
 function setLang(lang) {
@@ -627,6 +1722,7 @@ function setLang(lang) {
 }
 async function start() {
   S.watermark = "Made with Pasero · pasero.app";
+  S.web = true;
   await loadCatalogs();
   try { S.allTemplates = await (await fetch("templates.json")).json(); } catch (e) { S.allTemplates = {}; }
   S.lang = ""; setLang(new URLSearchParams(location.search).get("lang") || "en");

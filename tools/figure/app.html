@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://rest.ensembl.org; font-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="robots" content="noindex">
 <title>Pasero figure canvas</title>
 <script src="fabric.min.js"></script>
@@ -26,7 +26,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pill.primary:hover{background:#24372f}
 .pill.ai{background:var(--violet-bg);border-color:var(--violet-line);color:#4b3796}
 .spacer{flex:1}
-#zoomv{font-size:12px;color:var(--soft);min-width:42px;text-align:center}
+/* the stage scrolls inside its box; the zoom bar stays in the box's corner */
+#stageBox{position:relative;min-width:0;min-height:0}
+#stageBox>#stage{position:absolute;inset:0}
+#zoombar{position:absolute;right:16px;bottom:16px;z-index:5;display:flex;align-items:center;gap:2px;padding:4px 6px;border:1px solid var(--violet-line);border-radius:999px;background:#fff;box-shadow:0 2px 10px rgba(20,36,31,.12)}
+#zoombar button{border:0;background:transparent;border-radius:999px;height:32px;min-width:34px;padding:0 10px;font-size:15px;font-weight:700;line-height:1}
+#zoombar button:hover{background:var(--bg)}
+#zoombar button:focus-visible,.tb:focus-visible,.pill:focus-visible{outline:2px solid var(--violet);outline-offset:1px}
+#zoombar #zoomv{font-size:13px;min-width:56px;font-variant-numeric:tabular-nums}
+#zoombar #zoomFit{font-size:13px;font-weight:600}
+#zoombar i{width:1px;height:18px;background:var(--line);margin:0 2px}
+#main.nolib{grid-template-columns:1fr auto}
+#main.nolib #lib{display:none}
+#stage.pan,#stage.pan *{cursor:grab!important}
+#stage.panning,#stage.panning *{cursor:grabbing!important}
 select.small{border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:12px;background:#fff;height:30px}
 #aibar{display:none;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);background:#fbfaff;align-items:flex-start}
 #aibar.open{display:flex}
@@ -57,7 +70,9 @@ select.small{border:1px solid var(--line);border-radius:8px;padding:4px 6px;font
 .empty{grid-column:span 3;color:var(--soft);font-size:12px;padding:12px 4px;line-height:1.5}
 #more{grid-column:span 3}
 #stage{position:relative;overflow:auto;background:var(--bg);min-height:0}
-#stageInner{min-width:100%;min-height:100%;display:flex;align-items:center;justify-content:center;padding:28px}
+/* centred with auto margins, not justify-content: a figure zoomed past the stage must stay reachable on its left and top */
+#stageInner{min-width:100%;min-height:100%;width:max-content;height:max-content;display:flex;padding:28px}
+#canvasWrap{margin:auto}
 #canvasWrap{box-shadow:0 1px 3px rgba(20,36,31,.12),0 10px 30px rgba(20,36,31,.08);background:#fff;line-height:0}
 #props{width:0;overflow:hidden;border-left:1px solid var(--line);background:#fff;transition:width .12s}
 #props.open{width:236px;overflow:auto}
@@ -87,6 +102,44 @@ select.small{border:1px solid var(--line);border-radius:8px;padding:4px 6px;font
 #legendCard p{font-size:12.5px;color:var(--soft);margin:0 0 10px;line-height:1.5}
 #legendCard textarea{width:100%;min-height:92px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;line-height:1.5;resize:vertical}
 #legendCard .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.gp{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;font-size:12.5px;min-width:0}
+.gseg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.gseg button{flex:1 1 0;border:0;border-left:1px solid var(--line);background:#fff;padding:6px 2px;font-size:12px;min-width:0}
+.gseg button:first-child{border-left:0}
+.gseg button.on{background:var(--ink);color:#fff;font-weight:600}
+.gl{color:var(--soft);font-size:12px;line-height:1.4}
+.gp input,.gp select,.gp textarea{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:12.5px;background:#fff;color:var(--ink);min-width:0;width:100%}
+.gp textarea{resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.4}
+.grow{display:flex;gap:6px;align-items:stretch}.grow input,.grow select{flex:1}.grow .pill,.grow label{flex:none;width:auto}
+.gread{font-size:12px;color:#2d5940;background:#e7f0e9;border-radius:8px;padding:6px 8px;line-height:1.45;word-break:break-word}
+.gread.warn{color:#8a3d12;background:#f7ede4}
+.gread:empty,.gstatus:empty{display:none}
+.gstatus{font-size:12px;color:var(--soft);line-height:1.45;white-space:pre-line}
+.gstatus.err{color:#9a3a2a}
+.gcard{border:1px solid var(--line);border-radius:10px;padding:8px 10px;line-height:1.5;word-break:break-word}
+.gcard b{font-weight:600}
+.gsmall{font-size:11.5px;color:var(--soft);line-height:1.45}
+.gchoice{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px 8px;font-size:12px;line-height:1.4}
+.gchoice:hover{background:var(--bg)}
+.gp .pill{height:auto;min-height:32px;padding:6px 12px}
+.gplace{width:100%;min-height:38px;justify-content:center;text-align:center;display:inline-flex;align-items:center;text-decoration:none}
+.btns button.on{background:var(--violet-bg);border-color:var(--violet-line)}
+.gsrc{font-size:12px;line-height:1.45;word-break:break-word}
+.gsrc small{display:block;color:var(--soft);font-size:11.5px}
+.glinks{display:flex;gap:4px;margin:6px 0 4px}
+.glinks button{flex:1 1 0;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 2px;font-size:11.5px}
+.glinks button:hover{background:var(--bg)}
+.gw{font-size:11.5px;color:var(--soft);margin:-2px 0 4px;line-height:1.4}
+select.gfull{width:100%;border:1px solid var(--line);border-radius:6px;padding:3px 4px;font-size:12px;margin-bottom:4px}
+.gmark{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:12px}
+.gmark input[type=color]{width:26px;height:22px;border:1px solid var(--line);border-radius:5px;padding:0;background:#fff;flex:none}
+.gmark span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gmark small{color:var(--soft)}
+.gmark button{border:0;background:transparent;color:var(--soft);font-size:15px;padding:0 4px;line-height:1}
+.gadd{display:flex;gap:4px;margin-top:6px}
+.gadd input{flex:1;min-width:0;border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:12px}
+.gadd button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 8px;font-size:12px}
+.gmsg{font-size:11.5px;color:var(--soft);line-height:1.4;white-space:pre-line;margin-top:4px}
 
 a.pill{display:inline-flex;align-items:center;text-decoration:none}
 html,body{height:100%}
@@ -100,14 +153,17 @@ html,body{height:100%}
   #grid{grid-template-columns:repeat(5,minmax(0,1fr))}
   .tpl,.empty,#more{grid-column:span 5}
   #props.open{position:absolute;right:0;top:0;bottom:0;z-index:6;box-shadow:-8px 0 24px rgba(20,36,31,.12)}
-  #stage{min-height:320px}
+  #stageBox{min-height:320px}
+  #main.nolib{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  #zoombar{right:10px;bottom:10px}
   #title{width:110px}
 }
 </style>
-<script src="/site-analytics.js?v=2"></script><script defer src="/_vercel/insights/script.js"></script></head>
+</head>
 <body>
 <div id="app">
   <div id="top">
+    <button class="tb" id="libToggle" data-tip="libHide" aria-pressed="true">◧</button>
     <input id="title" spellcheck="false">
     <div class="sep"></div>
     <button class="tb" id="undo" data-tip="undo">↶</button>
@@ -119,28 +175,30 @@ html,body{height:100%}
     <button class="tb" id="addRect" data-tip="rect">▭</button>
     <button class="tb" id="addEllipse" data-tip="ellipse">◯</button>
     <div class="sep"></div>
-    <button class="tb" id="zoomOut">−</button><span id="zoomv">100%</span><button class="tb" id="zoomIn">+</button>
-    <button class="tb" id="zoomFit" data-tip="fit">⤢</button>
     <select class="small" id="size"></select>
     <div class="sep"></div>
         <div class="spacer"></div>
+    <button class="pill" id="fullBtn"></button>
     <button class="pill" id="newBtn"></button>
     <button class="pill" id="exportBtn"></button>
     <a class="pill primary" id="ctaBtn" href="../../download.html?src=figure-tool" target="_top" rel="noopener"></a>
   </div>
   <div id="main">
     <div id="lib">
-      <div id="tabs"><button data-tab="icons" class="on"></button><button data-tab="templates"></button></div>
+      <div id="tabs"><button data-tab="icons" class="on"></button><button data-tab="templates"></button><button data-tab="gene"></button></div>
       <input id="search">
       <div id="cats"></div>
       <div id="grid"></div>
     </div>
-    <div id="stage"><div id="stageInner"><div id="canvasWrap"><canvas id="c"></canvas></div></div><div id="toast"></div><div id="busy"></div></div>
+    <div id="stageBox">
+      <div id="stage"><div id="stageInner"><div id="canvasWrap"><canvas id="c"></canvas></div></div><div id="toast"></div><div id="busy"></div></div>
+      <div id="zoombar"><button id="zoomOut" data-tip="zout">−</button><button id="zoomv" data-tip="z100">100%</button><button id="zoomIn" data-tip="zin">+</button><i></i><button id="zoomFit" data-tip="fit"></button></div>
+    </div>
     <div id="props"><div id="propsIn"></div></div>
   </div>
 </div>
 <div id="menu"></div>
 <div id="legendBox"><div id="legendCard"><b id="legendTitle"></b><p id="legendHelp"></p><textarea id="legendText" readonly></textarea><div class="acts"><button class="pill" id="legendClose"></button><button class="pill primary" id="legendCopy"></button></div></div></div>
-<script src="app.js"></script>
+<script src="app.js?v=20261215a"></script>
 </body>
 </html>
