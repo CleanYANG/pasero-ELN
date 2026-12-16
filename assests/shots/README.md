@@ -75,6 +75,7 @@ The full slot catalogue below also lists slots that are defined in `pasero-shots
 | `m-cell-library.png` | 细胞 · 细胞库 / Cells · Library | 一条细胞系记录，含来源和亲本细胞 |
 | `m-cell-track.png` | 细胞 · 培养追踪 / Cells · Culture tracking | 培养时间线：传代、冻存和下次提醒 |
 | `m-plasmid-library.png` | 质粒 · 质粒库 / Plasmids · Library | 一个质粒的序列特征和来源 |
+| `m-plasmid-pcr.png` | 质粒 · PCR / Plasmids · PCR | 产物大小和两条引物的结合位置 |
 | `m-plasmid-restriction.png` | 质粒 · 酶切分析 / Plasmids · Restriction analysis | 切点图、片段和虚拟电泳 |
 | `m-plasmid-digest.png` | 质粒 · 酶切反应设置 / Plasmids · Digest reaction | 样品表、加样量和反应计时 |
 | `m-lit-library.png` | 文献 · 阅读器 / Literature · Reader | 阅读器中打开的论文和阅读进度 |

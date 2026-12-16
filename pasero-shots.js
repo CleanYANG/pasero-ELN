@@ -118,6 +118,8 @@
       show: T('Culture timeline with passages, freezing and the next reminder', '培养时间线：传代、冻存和下次提醒', '継代・凍結・次回リマインダーのタイムライン') },
     'm-plasmid-library': { device: 'phone', screen: T('Plasmids · Library', '质粒 · 质粒库', 'プラスミド · ライブラリ'),
       show: T('A plasmid with its sequence features and source', '一个质粒的序列特征和来源', 'プラスミドの配列フィーチャーと由来') },
+    'm-plasmid-pcr': { device: 'phone', screen: T('Plasmids · PCR', '质粒 · PCR', 'プラスミド · PCR'),
+      show: T('Product size and where the two primers bind on the plasmid', '产物大小，以及两条引物在质粒上的结合位置', '産物サイズと、2 本のプライマーの結合位置') },
     'm-plasmid-restriction': { device: 'phone', screen: T('Plasmids · Restriction analysis', '质粒 · 酶切分析', 'プラスミド · 制限酵素解析'),
       show: T('Cut-site map, fragments and the virtual gel', '切点图、片段和虚拟电泳', '切断部位マップ、断片、仮想電気泳動') },
     'm-plasmid-digest': { device: 'phone', screen: T('Plasmids · Digest reaction', '质粒 · 酶切反应设置', 'プラスミド · 制限酵素反応'),
@@ -188,7 +190,8 @@
     var list = [id + '.' + l + ext];
     if (l !== 'en') list.push(id + '.en' + ext);
     list.push(id + (kind === 'video' ? '.mp4' : '.png'));
-    return list.map(function (f) { return BASE + encodeURIComponent(f).replace(/%2E/g, '.'); });
+    /* 2026-12-16: still images carry a revision, so a replaced capture is fetched again instead of read from the browser cache */
+    return list.map(function (f) { return BASE + encodeURIComponent(f).replace(/%2E/g, '.') + (kind === 'video' ? '' : '?v=20261216'); });
   }
   function posterFor(src) { return src.replace(/\.mp4$/, '.webp'); }
   function realMedia(src, spec, opts) {
