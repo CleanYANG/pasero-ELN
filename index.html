@@ -1,965 +1,392 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Pasero 雀角 — 让科研，自此相连</title>
+<meta name="description" content="Pasero is a lab notebook for molecular and cell biology: notes, plasmids, PCR, digests, cell culture, data analysis and lab meeting slides in one place, kept on your own devices. Play through a researcher's day, or go straight to the features."/>
+<script>/* links written for the old home page (index.html#pricing and the like) go on to where those sections now are */if(location.hash&&location.hash.length>1)location.replace('features.html'+location.hash);</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{--ink:#14241f;--muted:#62756b;--cream:#f4f7f3;--purple:#6ea88d;--pink:#DFD3F7;--mint:#C8B8F0;--yellow:#F1ECFB;--line:#E5DEF4}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--cream);font-family:'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}button,a{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #6545ff;outline-offset:4px}
-.header{height:86px;padding:0 5.1vw;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5;background:var(--cream)}.brand{display:flex;gap:11px;align-items:center;font-size:24px;letter-spacing:-1.2px;font-weight:700;font-family:'Space Grotesk',sans-serif}.brand-mark{height:34px;width:34px;border-radius:11px;background:var(--ink);display:grid;place-items:center;color:#f9e77d;transform:rotate(-8deg)}.brand-mark svg{width:25px;height:25px}.nav{display:flex;align-items:center;gap:37px;font-size:13px;font-weight:700}.nav a{opacity:.78;transition:opacity .2s}.nav a:hover{opacity:1}.actions{display:flex;align-items:center;gap:15px}.lang{border:0;background:transparent;color:#505052;font-size:12px;font-weight:700}.download{border:1px solid var(--ink);background:var(--ink);color:white;border-radius:100px;padding:13px 20px;font-weight:700;font-size:13px;transition:transform .2s}.download:hover{transform:translateY(-3px)}
-.hero{min-height:min(850px,calc(100svh - 86px));position:relative;overflow:hidden;display:grid;grid-template-columns:42% 58%;align-items:center;padding:44px 0 65px 5.1vw;isolation:isolate}.hero:before{content:'';position:absolute;right:-14%;top:1%;height:92%;width:80%;background:radial-gradient(ellipse at 62% 54%,rgba(134,202,162,.16),transparent 59%);z-index:-1}.copy{position:relative;z-index:2;padding:0 12px 0 0;margin-top:-35px}.eyebrow{font-size:11px;letter-spacing:2.3px;text-transform:uppercase;font-weight:700;display:inline-flex;align-items:center;gap:9px;margin-bottom:27px}.eyebrow .dot{width:9px;height:9px;border-radius:50%;background:#8E73CF;box-shadow:0 0 0 5px #E7DDF9}.hero h1{font-family:'Space Grotesk',Arial,sans-serif;font-size:clamp(58px,6.4vw,108px);font-weight:600;letter-spacing:-.088em;line-height:.99;margin:0 0 29px;max-width:700px}.hero h1 em{font-style:normal;position:relative;white-space:nowrap}.hero h1 em:after{content:'';height:12px;background:#DDD0F8;position:absolute;bottom:.05em;left:1%;right:0;z-index:-1;border-radius:100px;transform:rotate(-2deg)}.description{max-width:460px;color:#42544d;line-height:1.66;font-size:clamp(15px,1.15vw,18px);margin:0 0 32px}.cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cta .primary{border:0;background:var(--ink);color:#fff;border-radius:100px;padding:17px 24px;font-size:14px;font-weight:700;box-shadow:5px 5px 0 #DFD3F7;transition:transform .2s,box-shadow .2s}.cta .primary:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 #DFD3F7}.cta .secondary{border:1.5px solid #171919;border-radius:100px;padding:16px 22px;background:transparent;font-size:14px;font-weight:700;transition:background .2s}.cta .secondary:hover{background:white}.trust{margin-top:32px;font-size:11px;color:#717173;display:flex;align-items:center;gap:11px;letter-spacing:.01em}.trust i{height:3px;width:3px;border-radius:50%;background:#a6a1a5}
-.stage{position:relative;height:650px;max-width:1000px;width:100%;isolation:isolate;overflow:visible}.blob{position:absolute;inset:7% -14% 0 -4%;border-radius:38% 60% 49% 42% / 57% 43% 50% 50%;background:radial-gradient(ellipse at 28% 20%,#e6f3e9 0,transparent 42%),radial-gradient(ellipse at 72% 74%,#B5A0E6 0,transparent 50%),radial-gradient(ellipse at 82% 21%,#d9ecdc 0,transparent 48%),#DED5F3;transform:rotate(-9deg);filter:saturate(1.1);z-index:-2;animation:morph 13s ease-in-out infinite alternate}.grain{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.21'/%3E%3C/svg%3E");opacity:.15;mix-blend-mode:multiply;pointer-events:none;z-index:-1}.orbit{position:absolute;width:570px;height:465px;border:1px solid #ffffff70;border-radius:50%;top:93px;left:15%;transform:rotate(-24deg);z-index:-1}.orbit.two{width:720px;height:360px;left:6%;top:155px;transform:rotate(28deg)}.scribble{position:absolute;right:6%;top:4%;transform:rotate(12deg);font-size:16px;font-weight:700;color:#28453a;font-family:'Space Grotesk';letter-spacing:-.6px;z-index:2}.scribble svg{display:block;margin:1px 0 0 55px}.star{position:absolute;right:14%;bottom:15%;font-size:75px;font-weight:700;color:#BEADEB;line-height:1;transform:rotate(20deg);z-index:2}
-.record{position:absolute;top:24%;left:18%;width:min(70%,620px);min-width:475px;background:#fff;border:1px solid #27202722;border-radius:17px;box-shadow:0 28px 70px rgba(54,107,79,.22),0 3px 0 #00000008;transform:rotate(-4deg);overflow:hidden;z-index:2;transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s}.record:hover{transform:rotate(-2deg) translateY(-6px);box-shadow:0 34px 85px rgba(54,107,79,.28)}.record-top{height:35px;border-bottom:1px solid #efedf0;display:flex;align-items:center;gap:6px;padding:0 15px;background:#faf9fc}.traffic{width:8px;height:8px;border-radius:50%;background:#f1b2a7}.traffic:nth-child(2){background:#ffde82}.traffic:nth-child(3){background:#a0e6b6}.top-title{margin:auto;font-size:10px;color:#a1a0a3;letter-spacing:.2px;transform:translateX(-13px)}.record-body{display:grid;grid-template-columns:115px 1fr;min-height:330px}.sidebar{background:#f6f5fa;border-right:1px solid #eeecf0;padding:20px 9px;font-size:10px;color:#9994a1}.mini-logo{font-size:14px;font-weight:700;color:#282133;margin:0 0 22px 10px}.menu-item{padding:9px 10px;border-radius:7px;margin-bottom:3px}.menu-item.selected{background:#E7E0F6;color:#28453a;font-weight:700}.body-main{padding:27px 26px}.breadcrumb{font-size:10px;color:#958da5;margin-bottom:13px}.record h3{font:600 23px/1.1 'Space Grotesk';margin:0 0 9px;letter-spacing:-.8px}.record .sub{font-size:10px;color:#999; margin-bottom:24px}.pills{display:flex;gap:6px;margin-bottom:20px}.pill{font-size:9px;padding:5px 8px;background:#F0EBFB;border-radius:5px;color:#6B5B9F;font-weight:700}.record h4{font-size:10px;margin:0 0 9px}.rows{border-top:1px solid #eeeeee}.rows div{font-size:10px;display:flex;align-items:center;gap:10px;padding:9px 3px;border-bottom:1px solid #f0f0f0;color:#605e65}.check{border:1.4px solid #aaa5b0;height:10px;width:10px;border-radius:3px}.check.on{background:#8E73CF;border-color:#8E73CF}.record-foot{border-top:1px solid #f0edf4;margin-top:20px;padding-top:13px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#a19ba7}.record-foot b{color:#6B5B9F;font-size:10px}.status{display:flex;gap:4px;align-items:center}.status:before{content:'';width:5px;height:5px;background:#7cdb9a;border-radius:50%}
-.node{position:absolute;z-index:3;background:#fffdfb;border:1px solid #fff;box-shadow:0 10px 26px rgba(54,107,79,.18);border-radius:13px;padding:13px 15px;display:flex;align-items:center;gap:10px;min-width:153px;transform:rotate(var(--r,0deg));transition:transform .22s,box-shadow .22s,border .22s;cursor:pointer;text-align:left}.node:hover,.node.active{transform:rotate(0deg) scale(1.07);box-shadow:0 17px 38px rgba(54,107,79,.24);border-color:#1c1b1b}.node-symbol{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;font-size:18px;flex:none}.node strong{display:block;font-size:11px;margin-bottom:4px}.node small{display:block;font-size:9px;color:#8b8790}.cells{top:10%;left:12%;--r:-11deg}.cells .node-symbol{background:#F0EBFB}.plasmids{top:15%;right:0%;--r:9deg}.plasmids .node-symbol{background:#F5F1FD}.reagents{top:60%;left:1%;--r:6deg}.reagents .node-symbol{background:#E7DDF9}.analysis{top:71%;right:2%;--r:-8deg}.analysis .node-symbol{background:#EFE8FC}.results{bottom:2%;left:32%;--r:4deg}.results .node-symbol{background:#E8E0FA}.connections{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible}.connections path{stroke:#8B76C3;stroke-width:1.7;fill:none;stroke-dasharray:5 8;opacity:.46;transition:opacity .2s,stroke-width .2s}.connections path.hot{opacity:1;stroke-width:3;stroke:#6D57AF;stroke-dasharray:none}.visual-label{position:absolute;bottom:8%;left:3%;font-size:10px;font-weight:700;letter-spacing:2.1px;color:#5E4E8F;transform:rotate(-8deg)}
-.transition{border-top:1px solid var(--line);padding:32px 5.1vw 36px;display:flex;justify-content:space-between;align-items:center;gap:24px}.transition .intro{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:#7e9787}.transition strong{font:500 clamp(20px,2.8vw,34px)/1.2 'Space Grotesk';letter-spacing:-1.4px}.transition strong span{color:#8E73CF}.transition .down{width:53px;height:53px;border:1px solid #bdb8bb;border-radius:100%;display:grid;place-items:center;font-size:24px;flex:none}.details{padding:120px 6vw 150px;min-height:500px;background:#15201b;color:#fff}.details .overline{color:#D3C0F5;text-transform:uppercase;letter-spacing:2px;font-size:12px}.details h2{font:500 clamp(40px,5vw,75px)/1.03 'Space Grotesk';max-width:950px;letter-spacing:-3px;margin:28px 0}.details p{color:#c6c2ca;font-size:18px;line-height:1.5;max-width:600px}.details .tags{display:flex;gap:12px;flex-wrap:wrap;margin-top:39px}.details .tags span{padding:13px 19px;border:1px solid #9687B8;border-radius:50px;font-size:13px}
-@keyframes morph{from{border-radius:38% 60% 49% 42% / 57% 43% 50% 50%;transform:rotate(-9deg)}to{border-radius:53% 43% 36% 61% / 49% 55% 50% 55%;transform:rotate(-3deg)}}
-@media(max-width:1120px){.hero{grid-template-columns:42% 58%;padding-left:4vw}.stage{transform:scale(.85);transform-origin:left center}.hero h1{font-size:clamp(53px,6vw,76px)}.nav{gap:19px}.description{font-size:15px}}
-@media(max-width:800px){.header{height:75px;padding:0 6vw}.nav{display:none}.hero{display:flex;flex-direction:column;align-items:stretch;padding:58px 6vw 10px;min-height:unset;overflow:hidden}.copy{margin:0}.hero h1{font-size:clamp(53px,12.5vw,80px)}.description{max-width:530px}.stage{height:550px;width:700px;max-width:none;transform:scale(.8);transform-origin:top left;margin:10px 0 -100px -45px}.blob{inset:7% -7% 0 -4%}.trust{margin-top:28px}.transition{padding:30px 6vw}.transition .intro{display:none}.transition strong{letter-spacing:-.6px}.details{padding:90px 6vw}.details h2{letter-spacing:-2px}}
-@media(max-width:490px){.brand{font-size:20px}.brand-mark{width:30px;height:30px}.lang{display:none}.header .download{padding:11px 16px;font-size:12px}.hero{padding-top:55px}.eyebrow{font-size:9px;letter-spacing:1.5px}.hero h1{font-size:clamp(52px,13.1vw,67px);margin-bottom:23px}.description{font-size:15px;line-height:1.6}.cta .primary,.cta .secondary{padding:14px 17px;font-size:12px}.trust{font-size:10px}.stage{transform:scale(.59);margin-top:18px;margin-bottom:-205px;margin-left:-57px}.transition strong{font-size:20px}.transition .down{height:40px;width:40px}.details{min-height:400px}.details h2{font-size:43px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-/* Desktop Feature Explorer — built as a separate real section */
-.explorer{background:#f5f7f3;padding:116px 5.1vw 124px;border-top:1px solid #dce8df;color:#183729;position:relative;overflow:hidden}
-.explorer:before{content:"";width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,#e7def8 0%,transparent 69%);position:absolute;right:-170px;top:-180px;pointer-events:none}
-.explorer-wrap{max-width:1400px;margin:auto;position:relative}
-.section-kicker{display:flex;gap:12px;align-items:center;text-transform:uppercase;letter-spacing:2px;color:#6c7a70;font-weight:700;font-size:11px;margin-bottom:25px}
-.kicker-line{display:inline-block;height:1px;width:32px;background:#9278c3}
-.explorer-title{font:600 clamp(45px,5.7vw,78px)/1.06 'Space Grotesk',sans-serif;letter-spacing:-.072em;margin:0;max-width:920px}
-.explorer-title em{font-style:normal;color:#8f72c7}
-.explorer-lead{font-size:17px;line-height:1.75;color:#637468;max-width:550px;margin:22px 0 48px}
-.feature-layout{display:grid;grid-template-columns:minmax(235px,30%) minmax(0,1fr);gap:28px;align-items:stretch;min-height:584px}
-.feature-tabs{display:flex;flex-direction:column;gap:3px;border-top:1px solid #d6e3d9}
-.feature-tab{width:100%;display:grid;grid-template-columns:35px 1fr 22px;gap:12px;align-items:center;padding:20px 13px 20px 8px;border:0;border-bottom:1px solid #d6e3d9;background:transparent;text-align:left;color:#526659;cursor:pointer;transition:background .2s,color .2s,padding .2s}
-.feature-tab .number{font:500 11px 'DM Sans';color:#8b9a8e;align-self:start;margin-top:5px}
-.feature-tab strong{font:600 clamp(18px,1.6vw,24px) 'Space Grotesk';letter-spacing:-.045em}
-.feature-tab small{display:block;margin-top:5px;font:400 12px/1.4 'DM Sans';color:#849287;transition:color .2s}
-.feature-tab .arrow{font-size:20px;color:#849287;transform:translateX(-4px);opacity:0;transition:transform .2s,opacity .2s}
-.feature-tab[aria-selected=true]{color:#302548;background:#eae2f7;padding-left:18px;border-radius:11px}
-.feature-tab[aria-selected=true] .number,.feature-tab[aria-selected=true] small{color:#76668f}
-.feature-tab[aria-selected=true] .arrow,.feature-tab:hover .arrow{opacity:1;transform:translateX(0)}
-.feature-tab:hover:not([aria-selected=true]){background:#ebf1eb;color:#254632}
-.feature-showcase{position:relative;background:#e5ede6;border-radius:24px;padding:25px;min-width:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px #d8e5dc}
-.showcase-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px;color:#53705a;font-size:11px;font-weight:700;letter-spacing:1.35px;text-transform:uppercase}
-.top-state{display:flex;align-items:center;gap:8px}.top-state:before{content:"";height:7px;width:7px;border-radius:50%;background:#9878d5}
-.image-stage{height:360px;min-height:360px;position:relative;border-radius:14px;background:#eff3ec;box-shadow:0 20px 44px rgba(30,48,39,.12);overflow:hidden;border:1px solid #dae5dc;display:grid;place-items:center}
-.image-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,#ecf3ea,#e4daef);pointer-events:none}
-.image-stage img,.image-stage video{position:relative;width:100%;height:100%;object-fit:contain;z-index:1}
-.image-stage video{background:#151923;object-fit:contain}
-.image-stage img{object-position:center}
-.stage-loading{position:absolute;z-index:0;font-size:13px;color:#667568;padding:25px;text-align:center}
-.stage-note{position:absolute;z-index:2;bottom:12px;left:12px;background:rgba(255,255,255,.93);border:1px solid #e2e9e1;color:#526255;padding:8px 11px;border-radius:20px;font-size:10px}
-.showcase-bottom{padding:23px 5px 4px;display:flex;align-items:end;justify-content:space-between;gap:20px}
-.panel-index{font-size:11px;font-weight:700;color:#7b6d98;letter-spacing:1.3px;margin-bottom:8px}
-.panel-title{font:600 clamp(25px,2.7vw,38px)/1.15 'Space Grotesk';letter-spacing:-.055em;margin:0 0 10px;color:#183729}
-.panel-desc{font-size:14px;color:#53685a;line-height:1.55;max-width:490px;margin:0}
-.panel-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.panel-tags span{background:rgba(255,255,255,.66);border:1px solid #d7e3da;border-radius:30px;font-size:11px;padding:6px 10px;color:#52685a}
-.feature-link{display:inline-flex;flex:none;align-items:center;gap:11px;background:#263e32;color:#fff;padding:13px 17px;border-radius:99px;font-size:12px;font-weight:700;transition:background .2s,transform .2s}
-.feature-link:hover{background:#7d61b7;transform:translateY(-2px)}
-.explorer-footer{display:flex;align-items:center;justify-content:space-between;margin-top:23px;font-size:12px;color:#7b887f;gap:20px;flex-wrap:wrap}
-.explorer-footer b{color:#4b6353}
-.explorer-footer a{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:960px){.feature-layout{grid-template-columns:1fr}.feature-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:0}.feature-tab{border:1px solid #d6e3d9;border-radius:11px;padding:14px;grid-template-columns:1fr 14px;gap:6px}.feature-tab .number{display:none}.feature-tab strong{font-size:18px}.feature-tab small{font-size:11px}.feature-tab[aria-selected=true]{padding-left:14px}.feature-showcase{min-height:550px}}
-@media(max-width:620px){.explorer{padding:72px 5vw 80px}.explorer-title{font-size:43px}.explorer-lead{font-size:15px;margin-bottom:29px}.feature-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-tab strong{font-size:16px}.feature-tab small{font-size:10px}.feature-showcase{padding:14px;border-radius:17px;min-height:unset}.image-stage{height:245px;min-height:245px}.showcase-bottom{display:block}.panel-title{font-size:29px}.feature-link{margin-top:21px}.stage-note{font-size:9px}.explorer-footer{line-height:1.5}}
-
-/* v3: intentional chapter rhythm */
-.explorer{background:#ffffff;border-top:0;padding-top:130px;padding-bottom:140px;color:#1d2922}
-.explorer:before{display:none}
-.explorer-title{max-width:840px}
-.explorer-lead{color:#6c7570}
-.feature-tabs{border-color:#e5e8e5}
-.feature-tab{border-color:#e5e8e5;color:#435149}
-.feature-tab:hover:not([aria-selected=true]){background:#f6f6f4}
-.feature-tab[aria-selected=true]{background:#eee8f8;color:#382858}
-.feature-showcase{background:#f8f8f7;box-shadow:inset 0 0 0 1px #e9eae7;border-radius:20px}
-.image-stage{background:#fff;border-color:#e8e9e6;box-shadow:0 12px 40px rgba(19,36,28,.07)}
-.image-stage:before{display:none}
-.panel-desc{color:#65716b}.showcase-top{color:#64746a}
-.panel-tags span{background:#fff;border-color:#e8e8e6}
-.mobile-story{position:relative;overflow:hidden;background:#efeaf6;color:#173228;padding:130px max(5.1vw,24px) 145px}
-.mobile-story::before{content:'';pointer-events:none;position:absolute;width:760px;height:760px;border-radius:50%;right:-270px;top:-40px;background:radial-gradient(circle,rgba(169,148,222,.18),transparent 66%)}
-.mobile-story::after{content:'';pointer-events:none;position:absolute;width:560px;height:560px;border-radius:50%;left:-220px;bottom:-140px;background:radial-gradient(circle,rgba(121,176,144,.10),transparent 70%)}
-.mobile-wrap{max-width:1400px;margin:auto;position:relative}
-.mobile-kicker{font-size:12px;letter-spacing:2.1px;color:#7c67a8;font-weight:700;text-transform:uppercase;margin-bottom:28px}
-.mobile-headline{font:600 clamp(58px,7.3vw,110px)/.99 'Space Grotesk',sans-serif;letter-spacing:-.075em;margin:0 0 22px;max-width:980px;color:#173228}
-.mobile-headline em{font-style:normal;color:#7f67b9}
-.mobile-sub{font-size:17px;line-height:1.7;color:#57675f;max-width:640px;margin:0 0 62px}
-.mobile-stage{position:relative;min-height:560px}
-.mobile-trace{position:absolute;inset:0;pointer-events:none;overflow:visible}
-.mobile-trace path{fill:none;stroke:#9a87c8;stroke-width:1.7;stroke-dasharray:7 9;opacity:.7}
-.mobile-trace circle{fill:#7c67a8}
-.mobile-cardless{position:absolute}
-.mobile-cardless .meta{margin-bottom:12px}
-.mobile-cardless .meta b{display:block;font:600 28px 'Space Grotesk';letter-spacing:-.05em;color:#173228;margin-bottom:4px}
-.mobile-cardless .meta span{font-size:13px;color:#5e6b66}
-.phone-float{left:2%;bottom:0;width:min(30vw,290px)}
-.phone-float .media-asset{border-radius:26px;overflow:hidden;box-shadow:0 26px 70px rgba(71,60,99,.15),0 2px 0 rgba(0,0,0,.04);background:#1e1928}
-.phone-float img{display:block;width:100%;height:auto}
-.desktop-float{right:0;top:18px;width:min(61vw,760px)}
-.desktop-float .media-asset{border-radius:20px;overflow:hidden;box-shadow:0 26px 70px rgba(39,50,44,.12),0 2px 0 rgba(0,0,0,.04);background:#ffffff;border:1px solid rgba(23,50,40,.08)}
-.desktop-float img{display:block;width:100%;height:auto}
-.sync-note{position:absolute;left:35.5%;top:48%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;color:#765fb0}
-.sync-note .sync-glyph{font:600 34px/1 'Space Grotesk';letter-spacing:-.08em}
-.sync-note .sync-copy{font-size:11px;letter-spacing:1.3px;line-height:1.6;text-transform:uppercase;color:#7159a9}
-.floating-note{position:absolute;background:rgba(255,255,255,.58);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.58);border-radius:999px;padding:10px 14px;font-size:12px;color:#355347;box-shadow:0 10px 30px rgba(89,81,109,.08)}
-.note-a{left:20%;top:52%}
-.note-b{right:11%;top:8%}
-.note-c{right:5%;bottom:4%}
-.mobile-foot{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:34px}
-.mobile-pills{display:flex;gap:8px;flex-wrap:wrap}
-.mobile-pills span{border:1px solid rgba(23,50,40,.12);background:rgba(255,255,255,.55);border-radius:999px;padding:9px 12px;color:#456255;font-size:12px}
-.mobile-foot a{background:#7f67b9;color:#fff;padding:14px 22px;border-radius:999px;font-weight:700;font-size:13px;box-shadow:5px 5px 0 #dfd3f7}
-.mobile-caveat{font-size:11px;color:#6c6b76;margin-top:21px}
-.transition{background:#fff;border-color:#e8e9e6}
-.details{background:#faf8fc;color:#241f2b}
-.details .overline{color:#7e61b2}
-.details p{color:#665e6b}
-.details .tags span{border-color:#d9d1df}
-@media(max-width:1100px){.mobile-stage{min-height:710px}.phone-float{left:0;width:250px}.desktop-float{width:66vw;right:0}.sync-note{left:37%;top:46%}.note-a{left:16%;top:54%}.note-b{right:8%;top:7%}.note-c{right:3%;bottom:7%}}
-@media(max-width:900px){.mobile-story{padding:95px 6vw 110px}.mobile-sub{margin-bottom:40px}.mobile-stage{min-height:auto;display:grid;gap:30px}.mobile-cardless,.sync-note,.floating-note,.mobile-trace{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none}.phone-float,.desktop-float{width:100%}.phone-float{max-width:320px}.sync-note{justify-content:flex-start;margin:8px 0 2px}.mobile-cardless .meta b{font-size:24px}.mobile-cardless .meta{margin-bottom:10px}.mobile-story::after{display:none}}
-.transition{background:#fff;border-color:#e8e9e6}
-.details{background:#faf8fc;color:#241f2b}
-.details .overline{color:#7e61b2}
-.details p{color:#665e6b}
-.details .tags span{border-color:#d9d1df}
-@media(max-width:900px){.mobile-demo-grid{grid-template-columns:1fr 1fr;gap:15px}.sync-middle{grid-column:1/-1;grid-row:2;padding:12px}.mobile-device{min-height:370px}.mobile-device .media-frame{height:210px}.mobile-story{padding-top:90px;padding-bottom:85px}}
-@media(max-width:560px){.mobile-story{padding:76px 5vw 88px}.mobile-headline{font-size:55px}.mobile-sub{font-size:15px}.mobile-demo-grid{grid-template-columns:1fr}.sync-middle{grid-column:1;grid-row:auto}.mobile-device .media-frame{height:250px}.mobile-device{min-height:unset}.mobile-foot{align-items:stretch}.mobile-foot a{text-align:center}}
-
-/* V5: white editorial Mobile chapter, fewer containers, more whitespace */
-.mobile-white{background:#fff!important;color:#1b3329!important;padding:138px max(5.1vw,24px) 125px!important;overflow:hidden;}
-.mobile-white::before,.mobile-white::after{display:none!important}
-.mobile-white .mobile-kicker{color:#8b78ad!important;margin:0 0 30px;font-size:11px;letter-spacing:.21em}
-.mobile-title-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(245px,.5fr);gap:9vw;align-items:end}
-.mobile-white .mobile-headline{font-size:clamp(55px,7.2vw,106px);line-height:1.02;letter-spacing:-.079em;margin:0;color:#1c3429}
-.mobile-white .mobile-headline em{color:#9c84ce}
-.mobile-side-intro{max-width:285px;padding-bottom:7px}.side-line{display:block;width:37px;height:2px;background:#9c84ce;margin:0 0 23px}.mobile-side-intro p{color:#647368;font-size:16px;line-height:1.65;margin:0 0 23px}.mobile-side-intro a{color:#6f55aa;font-size:13px;font-weight:700;border-bottom:1px solid #bfaee1;padding-bottom:6px}
-.editorial-stage{position:relative;margin-top:94px;min-height:660px;isolation:isolate}
-.editorial-stage:before{content:'';position:absolute;width:43%;height:72%;left:5%;top:10%;border-radius:50%;background:radial-gradient(circle,#eae3f3,transparent 68%);z-index:-1;opacity:.38}
-.editorial-index{position:absolute;top:2%;left:6%;font-size:10px;letter-spacing:2px;font-weight:700;color:#87968c}.editorial-index.desktop-index{top:12%;left:auto;right:30%}
-.editorial-phone{position:absolute;left:8%;top:7%;width:24%;max-width:290px;margin:0;z-index:3}.editorial-phone img{width:100%;display:block;object-fit:contain;filter:drop-shadow(0 24px 28px rgba(51,60,49,.12));border-radius:28px}.phone-shadow{position:absolute;width:70%;height:45px;background:#bacbbd;filter:blur(35px);bottom:9%;left:10%;opacity:.3;z-index:-1}
-.editorial-desktop{position:absolute;right:2%;top:19%;width:63%;margin:0;z-index:2}.editorial-desktop img{width:100%;display:block;border:1px solid #e5e9e6;border-radius:9px;box-shadow:0 26px 52px rgba(38,57,47,.10),0 2px 4px rgba(0,0,0,.03)}
-.editorial-stage figure figcaption{font-weight:700;letter-spacing:-.02em;color:#254539;font-size:14px;margin:16px 0 0}.editorial-stage figure figcaption span{display:block;font-weight:400;letter-spacing:0;color:#8b948c;font-size:12px;margin-top:3px}
-.editorial-thread{position:absolute;left:28%;top:40%;width:47%;z-index:1}.editorial-thread svg{width:100%;height:auto;overflow:visible}.editorial-thread path{fill:none;stroke:#ac99cf;stroke-width:1.6;stroke-dasharray:5 7}.editorial-thread circle{fill:#9d86cf}
-.editorial-sync{position:absolute;left:33.5%;top:63%;display:flex;gap:12px;align-items:flex-start;z-index:3}.sync-round{width:38px;height:38px;border:1px solid #c3b1e4;border-radius:50%;display:grid;place-items:center;color:#8567bd;font-size:24px;background:#fff}.editorial-sync b{display:block;color:#284538;font-size:14px}.editorial-sync small{display:block;color:#839187;font-size:11px;line-height:1.65;margin-top:6px}
-.editorial-annotation{position:absolute;right:0;top:5%;text-align:right;color:#9d86c8;font-size:10px;letter-spacing:2px;line-height:2}.editorial-annotation b{font-size:16px;color:#536d5b;letter-spacing:0;font-weight:500}
-.mobile-bottom{display:grid;grid-template-columns:1fr minmax(250px,.7fr);align-items:start;gap:28px;border-top:1px solid #e9ece9;border-bottom:1px solid #e9ece9;padding:21px 0;margin-top:32px}.mobile-features{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mobile-features button{background:transparent;border:1px solid transparent;color:#728177;padding:10px 12px;border-radius:0;font-weight:600;font-size:13px;transition:color .2s,background .2s,border .2s}.mobile-features button:hover{color:#785aaa}.mobile-features button.is-active{color:#785aaa;border-bottom:2px solid #a18ad0;background:#f8f6fc}.mobile-feature-desc{font-size:13px;line-height:1.55;color:#657569;text-align:right;min-height:48px;padding-top:10px}.mobile-disclaimer{display:flex;justify-content:space-between;gap:30px;margin-top:23px;color:#87958b;font-size:11px;line-height:1.6;letter-spacing:.02em}.mobile-disclaimer span:first-child{color:#6d5e8c;font-weight:700;letter-spacing:.10em}
-.shot-fallback{min-height:320px;background:linear-gradient(130deg,#f7f8f6,#ebe9f3);border:1px dashed #b5abbf;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center;color:#796e85;border-radius:12px;gap:12px}.shot-fallback strong{color:#594b6f;font-size:15px}.shot-fallback small{line-height:1.55;font-size:11px;max-width:280px}.editorial-phone .shot-fallback{min-height:410px}.editorial-desktop .shot-fallback{min-height:340px}
-@media(max-width:1000px){.editorial-stage{min-height:610px}.editorial-phone{width:28%;left:1%}.editorial-desktop{width:69%;right:0;top:22%}.editorial-sync{top:75%;left:31%}.editorial-index.desktop-index{right:19%}.mobile-title-row{gap:25px}}
-@media(max-width:720px){.mobile-white{padding:85px 6vw 90px!important}.mobile-title-row{grid-template-columns:1fr}.mobile-white .mobile-headline{font-size:clamp(48px,11vw,78px)}.mobile-side-intro{max-width:460px;margin-top:24px}.editorial-stage{display:flex;flex-direction:column;align-items:center;gap:22px;min-height:unset;margin-top:45px}.editorial-stage>*{position:static!important}.editorial-stage:before,.editorial-thread,.editorial-annotation,.editorial-index{display:none!important}.editorial-phone{width:70%;max-width:260px}.editorial-desktop{width:100%}.editorial-sync{align-self:center}.mobile-bottom{grid-template-columns:1fr}.mobile-feature-desc{text-align:left}.mobile-disclaimer{flex-direction:column;gap:6px}.editorial-stage figure figcaption{margin-top:10px}}
-
-
-/* v6: sync caption is a separate editorial row, never overlaying screenshots */
-.sync-explain{display:flex;align-items:center;gap:20px;position:relative;border-top:1px solid #e8e9e6;margin:18px 0 0;padding:30px 3px 15px;color:#1c3429}
-.sync-explain-mark{display:grid;place-items:center;width:48px;height:48px;flex:none;border:1px solid #c9b9e6;border-radius:50%;font:500 27px 'Space Grotesk',sans-serif;color:#8469b8}
-.sync-explain-text{min-width:0;flex:1}.sync-explain-text strong{font:600 19px 'Space Grotesk',sans-serif;letter-spacing:-.035em}.sync-explain-text p{margin:6px 0 0;color:#738177;font-size:13px;line-height:1.6}.sync-explain-aside{color:#9b88bb;font-size:10px;font-weight:700;letter-spacing:.17em;white-space:nowrap}
-.mobile-bottom{margin-top:20px}
-@media(max-width:720px){.sync-explain{gap:13px;padding-top:22px;flex-wrap:wrap}.sync-explain-mark{width:42px;height:42px}.sync-explain-aside{width:100%;padding-left:55px;font-size:9px}}
-
-/* Pricing chapter: shared layout, theme tokens switch only */
-.pricing-chapter{--p-bg:#f5f6f3;--p-ink:#193329;--p-muted:#62716a;--p-card:#fff;--p-line:#e0e5df;--p-soft:#e9ece8;--p-active:#e9ddfa;--p-active-ink:#64458f;--p-cta:#1e4937;--p-cta-text:#fff;--p-highlight:#815fc0;--p-info:#eee8f7;background:var(--p-bg);color:var(--p-ink);padding:124px max(5.1vw,24px) 126px;transition:background .2s}
-.pricing-chapter.pricing-dark{--p-bg:#101510;--p-ink:#f1f4ed;--p-muted:#b8c1b7;--p-card:#1a211b;--p-line:#343e34;--p-soft:#262f27;--p-active:#b7a3df;--p-active-ink:#1f182a;--p-cta:#d1bee9;--p-cta-text:#231a30;--p-highlight:#d1bee9;--p-info:#282438}
-.pricing-wrap{max-width:1260px;margin:0 auto}.pricing-intro{display:flex;justify-content:space-between;gap:50px;align-items:end;margin-bottom:50px}.pricing-eyebrow{color:var(--p-highlight);font-weight:700;font-size:12px;letter-spacing:.16em;margin:0 0 19px}.pricing-intro h2{font:600 clamp(52px,5.7vw,88px)/1.02 'Space Grotesk',sans-serif;letter-spacing:-.07em;margin:0 0 22px}.pricing-intro h2 em{font-style:normal;color:var(--p-highlight)}.pricing-intro .lead{color:var(--p-muted);font-size:16px;line-height:1.7;max-width:515px;margin:0}.pricing-note{color:var(--p-muted);font-size:12px;line-height:1.6;text-align:right;max-width:225px}
-.price-controls{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--p-line);gap:12px;margin-bottom:27px;flex-wrap:wrap}.price-tabs{display:flex;align-items:center;gap:36px}.price-tab{background:none;color:var(--p-muted);border:0;padding:13px 0 17px;font-weight:650;font-size:14px;border-bottom:3px solid transparent}.price-tab[aria-selected="true"]{border-color:var(--p-highlight);color:var(--p-ink)}.price-period{color:var(--p-muted);font-size:12px;padding-bottom:12px}.price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.price-grid.is-complete{grid-template-columns:1fr}.plan{background:var(--p-card);border:1px solid var(--p-line);padding:36px 38px 33px;min-height:370px;display:flex;flex-direction:column;position:relative;gap:0}.plan-eyebrow{color:var(--p-muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin:0 0 17px}.plan h3{font:600 29px/1.12 'Space Grotesk';letter-spacing:-.04em;margin:0 0 12px}.plan .price{display:flex;align-items:baseline;gap:9px;margin-bottom:20px}.plan .amount{font:600 clamp(52px,5vw,74px)/1 'Space Grotesk';letter-spacing:-.075em}.plan .period{color:var(--p-muted);font-size:13px}.plan .summary{color:var(--p-muted);font-size:14px;line-height:1.6;max-width:480px;margin:0 0 28px}.plan ul{list-style:none;padding:20px 0 0;margin:auto 0 0;border-top:1px solid var(--p-line);display:grid;gap:12px}.plan li{font-size:13px;line-height:1.4;display:flex;gap:12px;align-items:start}.plan li::before{content:'↗︎';font-weight:700;color:var(--p-highlight)}.plan.featured{border-color:var(--p-highlight)}.plan .choice{position:absolute;right:32px;top:34px;font-size:11px;color:var(--p-highlight);font-weight:700;letter-spacing:.04em}.complete-split{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.complete-split .plan{min-height:370px}.complete-note{padding:26px 0}.complete-note .tag{font-size:12px;color:var(--p-highlight);letter-spacing:.12em;font-weight:700}.complete-note h3{font:600 clamp(30px,3.8vw,52px)/1.08 'Space Grotesk';letter-spacing:-.05em;margin:18px 0}.complete-note p{color:var(--p-muted);font-size:16px;line-height:1.7;max-width:390px}.complete-note a{display:inline-block;color:var(--p-cta-text);background:var(--p-cta);padding:15px 25px;text-decoration:none;border-radius:40px;font-weight:700;font-size:13px;margin-top:20px}.pricing-foot{display:flex;gap:20px;justify-content:space-between;align-items:center;margin-top:24px;color:var(--p-muted);font-size:11px;line-height:1.7}.pricing-foot a{color:var(--p-highlight);font-weight:700}
-@media(max-width:780px){.pricing-chapter{padding:82px 6vw 90px}.pricing-intro{display:block}.pricing-note{text-align:left;margin-top:20px}.price-grid,.complete-split{grid-template-columns:1fr}.plan{min-height:340px;padding:28px}.price-tabs{gap:19px}.price-tab{font-size:12px}.complete-note{padding:5px 0 20px}.pricing-foot{align-items:start;flex-direction:column}}
-
-.pricing-diff{margin:20px 0 26px;padding:16px 20px;border:1px solid var(--p-line);background:var(--p-soft);display:flex;justify-content:space-between;gap:18px;align-items:center}
-.pricing-diff strong{font-size:13px;color:var(--p-ink)}
-.pricing-diff p{font-size:12px;margin:5px 0 0;line-height:1.6;color:var(--p-muted)}
-.compare-wrap{border-top:1px solid var(--p-line);margin-top:28px}
-.compare-toggle{border:0;width:100%;background:none;color:var(--p-ink);padding:22px 0;display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer}
-.compare-toggle strong{font-size:17px}
-.compare-toggle small{display:block;color:var(--p-muted);font-size:12px;margin-top:5px;font-weight:400}
-.compare-toggle .plus{font-size:26px;color:var(--p-highlight);font-weight:300;transition:transform .2s}
-.compare-toggle[aria-expanded=true] .plus{transform:rotate(45deg)}
-.compare-body{display:none;padding-bottom:20px}
-.compare-body.open{display:block}
-.compare-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 15px}
-.compare-head h3{font-size:17px;margin:0}
-.compare-head span{font-size:12px;color:var(--p-muted)}
-.compare-category{border-top:1px solid var(--p-line)}
-.compare-cat-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:var(--p-ink);padding:16px 4px;text-align:left;font-weight:700;cursor:pointer}
-.compare-cat-toggle .indicator{color:var(--p-highlight)}
-.compare-cat-content{display:none}
-.compare-cat-content.open{display:block}
-.compare-table{width:100%;border-collapse:collapse;table-layout:fixed}
-.compare-table th{text-align:left;color:var(--p-muted);font-size:11px;font-weight:650;padding:12px 14px;background:var(--p-soft)}
-.compare-table th:not(:first-child){text-align:center}
-.compare-table th:first-child{width:54%}
-.compare-table td{padding:13px 14px;border-bottom:1px solid var(--p-line);color:var(--p-ink);font-size:13px;line-height:1.4}
-.compare-table td:not(:first-child){text-align:center;font-size:12px;color:var(--p-muted)}
-.compare-table td.yes{color:#ccf0d2;font-weight:700}
-.compare-table td.pro{color:var(--p-highlight);font-weight:700}
-.compare-table td.no{opacity:.5}
-.compare-caveat{color:var(--p-muted);font-size:12px;line-height:1.8;margin-top:17px}
-@media(max-width:640px){.pricing-diff{align-items:flex-start;flex-direction:column}.compare-table th:first-child{width:48%}.compare-table td,.compare-table th{padding:12px 6px;font-size:11px}.compare-head{align-items:flex-start;flex-direction:column}}
-
-.mobile-caveat-line{max-width:1100px;margin:30px 0 0;color:#89948d;font-size:12px;line-height:1.6}
-.brand-story{background:#f4f7f3;color:#14241f;padding:118px max(5.1vw,24px) 42px;position:relative}
-.story-shell{max-width:1350px;margin:0 auto}.story-topline{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #dfe7e1;padding-bottom:20px;font-size:11px;letter-spacing:1.9px;font-weight:650;color:#6a786f}.story-heading{margin:100px 0 90px;max-width:1050px}.story-kicker,.story-overline{font-size:11px;letter-spacing:2px;color:#7b6aa3;font-weight:700}.story-heading h2{font:600 clamp(50px,6.1vw,100px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-.075em;margin:25px 0 28px}.story-heading h2 em{font-style:normal;color:#8466bd}.story-summary{max-width:560px;font-size:18px;color:#56665d;line-height:1.6}.story-editorial{display:grid;grid-template-columns: .92fr 1fr;gap:9%;align-items:center;padding-bottom:80px}.story-bird{margin:0;min-height:385px;background:#fff;border:1px solid #e1e9e3;border-radius:22px;box-shadow:0 14px 34px rgba(36,65,46,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}.story-bird img{width:min(58%,330px);height:auto;object-fit:contain}.story-bird figcaption{position:absolute;left:26px;bottom:22px;color:#8a978f;font-size:12px;letter-spacing:1.1px}.story-excerpt{max-width:510px}.story-excerpt h3{font:500 clamp(35px,4vw,64px)/1.05 'Space Grotesk';letter-spacing:-.06em;margin:24px 0}.story-excerpt h3 em{font-style:normal;color:#8466bd}.story-excerpt p{font-size:15px;color:#4f6156;line-height:1.65}.story-read{padding:15px 0;margin-top:12px;border:0;border-bottom:1px solid #6f58a8;background:transparent;color:#6f58a8;font-weight:700;font-size:14px;display:flex;gap:35px;align-items:center}.story-read span{font-size:20px;transition:transform .25s}.story-read[aria-expanded=true] span{transform:rotate(180deg)}.story-expanded{border-top:1px solid #dfe7e1;padding:36px 0 60px}.story-expanded[hidden],.story-full[hidden]{display:none}.story-language{display:flex;align-items:center;justify-content:space-between;color:#6a786f;font-size:11px;letter-spacing:1.6px;margin-bottom:45px}.story-language button{border:1px solid #d6e0d9;border-radius:999px;background:transparent;color:#4f6156;padding:8px 13px;cursor:pointer}.story-language button.selected{background:#14241f;color:#fff;border-color:#14241f}.story-full{display:grid;gap:70px}.story-full article{display:grid;grid-template-columns: .38fr 1fr;gap:7%;border-bottom:1px solid #dfe7e1;padding-bottom:65px}.story-full article>h3{margin:0;font:600 24px/1.2 'Space Grotesk';letter-spacing:-.05em}.story-full article>p{grid-column:2}.story-full p{font-size:16px;color:#4f6156;line-height:1.9;margin:0 0 17px}.story-founder figure{grid-column:1;grid-row:1;margin:0}.story-founder figure img{width:100%;max-width:340px;max-height:450px;object-fit:cover;display:block;border-radius:18px}.story-founder div{grid-column:2}.story-founder h3{font:600 25px 'Space Grotesk';margin:0 0 25px}.story-end{border-top:1px solid #dfe7e1;display:flex;gap:25px;align-items:center;justify-content:space-between;padding:26px 0;font-size:12px;color:#6a786f}.story-end a{color:#6f58a8;font-weight:650}
-@media(max-width:760px){.brand-story{padding-top:78px}.story-heading{margin:60px 0}.story-heading h2{font-size:clamp(47px,10vw,74px)}.story-editorial{grid-template-columns:1fr;gap:37px}.story-bird{min-height:280px}.story-full article{display:block;padding-bottom:42px}.story-full article>h3{margin:0 0 25px}.story-founder figure{margin-bottom:30px}.story-end{flex-wrap:wrap}}
-
-/* Hero diagram aligns with the six Desktop feature categories. */
-.stage .node.cells{top:9%;left:6%}.stage .node.plasmids{top:11%;right:-1%}.stage .node.reagents{top:46%;left:0%}.stage .node.analysis{top:47%;right:0%}.stage .node.results{bottom:5%;left:10%}.stage .node.presentations{position:absolute;bottom:4%;right:0%;--r:-4deg}.stage .node.presentations .node-symbol{background:#ebe4f8}.stage .node{min-width:145px}.stage .node small{white-space:nowrap}
-@media(max-width:750px){.stage .node{min-width:108px;padding:9px 10px}.stage .node small{white-space:normal}}
-
-/* Readability adjustment 2026-10-23 — preserve approved layout */
-@media(min-width:801px){.header{height:94px}.brand{font-size:29px;gap:14px}.brand-mark{height:43px;width:43px}.brand-mark svg{width:32px;height:32px}.nav{font-size:16px;gap:34px}.header .download{font-size:15px;padding:14px 23px}.header .lang{font-size:14px}}
-.pricing-chapter .pricing-intro .lead{font-size:18px}
-.pricing-chapter .pricing-note{font-size:14px;line-height:1.65}
-.pricing-chapter .price-tab{font-size:17px}
-.pricing-chapter .price-period{font-size:14px}
-.pricing-chapter .plan h3{font-size:32px}
-.pricing-chapter .plan .summary{font-size:16px}
-.pricing-chapter .plan li{font-size:16px;line-height:1.58}
-.pricing-chapter .plan .period{font-size:15px}
-.pricing-diff strong{font-size:16px}.pricing-diff p{font-size:15px}
-.compare-toggle strong{font-size:21px}.compare-toggle small{font-size:15px}
-.compare-head h3{font-size:21px}.compare-head span{font-size:14px}
-.compare-cat-toggle{font-size:17px;padding:19px 5px}
-.compare-table th{font-size:14px;padding:16px 18px}
-.compare-table td{font-size:16px;line-height:1.55;padding:17px 18px}
-.compare-table td:not(:first-child){font-size:15px}
-.compare-caveat{font-size:14px;line-height:1.7}
-@media(max-width:800px){.header .brand{font-size:23px}.header .brand-mark{height:37px;width:37px}.header .brand-mark svg{width:28px;height:28px}.compare-table th{font-size:12px;padding:12px 8px}.compare-table td{font-size:13px;padding:13px 8px}.compare-table td:not(:first-child){font-size:12px}.pricing-chapter .plan li{font-size:15px}}
-.header .brand-logo{display:block;width:45px;height:45px;object-fit:contain;flex:none}@media(max-width:800px){.header .brand-logo{width:38px;height:38px}}.header .brand-logo{width:194px!important;height:auto!important;max-height:65px!important;object-fit:contain!important;display:block!important}.header .brand{gap:0!important}@media(max-width:800px){.header .brand-logo{width:145px!important;height:auto!important}}
-/* October 23: wordmark-only nav, larger illustrated labels and better chapter hierarchy */
-.header .brand{font-family:'Space Grotesk',sans-serif;font-size:30px!important;font-weight:700;letter-spacing:-1.35px;white-space:nowrap}
-.header .brand-logo{display:none!important}
-.record .mini-logo img{display:block;width:105px;max-height:50px;object-fit:contain;object-position:left center}
-.stage .node{min-width:170px;padding:15px 16px;gap:12px}
-.stage .node strong{font-size:15px;line-height:1.2;margin-bottom:5px}
-.stage .node small{font-size:12px;line-height:1.35}
-.stage .node-symbol{width:39px;height:39px;font-size:21px}
-.stage .record .menu-item{font-size:11px}
-.hero h1{font-size:clamp(52px,5.5vw,90px)}
-.section-kicker,.mobile-kicker,.pricing-eyebrow{font-size:15px!important;letter-spacing:1.7px}
-.explorer-title{font-size:clamp(49px,5.1vw,70px)}
-/* Match the desktop Mobile chapter headline to chapter 02. */
-@media(min-width:801px){html[lang="en"] #mobile-story .mobile-headline{font-size:clamp(49px,5.1vw,70px)}}
-.mobile-headline{font-size:clamp(51px,6.2vw,91px)}
-.pricing-intro h2{font-size:clamp(48px,5.1vw,74px)}
-@media(max-width:800px){.header .brand{font-size:25px!important}.stage .node{min-width:146px;padding:12px}.stage .node strong{font-size:13px}.stage .node small{font-size:11px}.section-kicker,.mobile-kicker,.pricing-eyebrow{font-size:13px!important}.hero h1{font-size:clamp(49px,11vw,68px)}}
-
-/* Chapter numbering and Hero illustration refinements */
-.hero .eyebrow,.explorer .section-kicker,.mobile-story .mobile-kicker,.pricing-chapter .pricing-eyebrow,.brand-story .story-topline,.story .story-topline{font-size:19px!important;letter-spacing:1.35px!important;line-height:1.4}
-.hero .eyebrow{margin-bottom:24px}
-.stage .stage-brand{position:absolute;top:-1%;left:2%;width:185px;z-index:4;filter:drop-shadow(0 5px 12px rgba(32,38,42,.08))}
-.stage .stage-brand img{display:block;width:100%;height:auto;object-fit:contain}
-.stage .scribble{top:0!important;right:4%!important;transform:rotate(3deg)!important;z-index:5;font-size:19px!important;line-height:1.35;text-align:left;white-space:nowrap}
-.stage .scribble svg{margin-left:50px}
-.stage .node.cells{top:19%!important;left:4%!important}
-.stage .node.plasmids{top:20%!important;right:-2%!important}
-@media(max-width:800px){.hero .eyebrow,.explorer .section-kicker,.mobile-story .mobile-kicker,.pricing-chapter .pricing-eyebrow,.brand-story .story-topline,.story .story-topline{font-size:15px!important}.stage .stage-brand{width:160px}.stage .scribble{font-size:17px!important}}
-
-/* Hero transparent sparrow and visible Mobile discovery link */
-.hero .copy .hero-bird-logo{display:block;width:125px;height:125px;object-fit:contain;object-position:left center;margin:0 0 10px 0;filter:drop-shadow(0 8px 14px rgba(47,28,101,.09))}
-.stage .stage-brand{display:none!important}
-.sync-title-row{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
-.sync-discover-link{display:inline-flex;align-items:center;gap:9px;font:700 20px/1.35 'Space Grotesk',sans-serif!important;letter-spacing:-.025em;color:#7152b4!important;text-decoration:none;border-bottom:2px solid #a58bd4;padding-bottom:3px;transition:color .2s}
-.sync-discover-link:hover{color:#402d83!important}
-@media(max-width:800px){.hero .copy .hero-bird-logo{width:94px;height:94px;margin-bottom:6px}.sync-title-row{gap:14px}.sync-discover-link{font-size:17px!important}}
-.hero .copy .hero-bird-logo{width:285px!important;height:auto!important;max-height:130px!important;object-fit:contain!important;object-position:left center!important}@media(max-width:800px){.hero .copy .hero-bird-logo{width:215px!important;max-height:100px!important}}.header{justify-content:flex-end!important}.header .nav{margin-left:auto}
-/* Hero brand spacing refinement */
-@media(min-width:801px){
- .hero .copy .hero-bird-logo{width:345px!important;max-height:165px!important;margin: -28px 0 43px -22px!important}
+/* Layout: the game is the whole page under a slim header; on GG the scene blurs and a large card with the real screenshot pops up. Pixel art only inside the canvas. */
+:root{
+  --cream:#f4f7f3; --paper:#ffffff; --ink:#14241f; --green:#2d5940; --green-soft:#e7f0e9;
+  --lav:#6f58a0; --lav2:#8466bd; --lav-soft:#efe9f7; --muted:#5b6b62; --line:#d9e2dc; --dot:#b7c6bd;
+  --display:"Space Grotesk","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --body:"DM Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  color-scheme:light;
 }
-@media(max-width:800px){
- .hero .copy .hero-bird-logo{width:255px!important;max-height:120px!important;margin:-10px 0 30px -12px!important}
-}
-
-/* Mobile-first visual repair: artwork, feature explorer, and conversion-critical pricing */
-@media(max-width:700px){
- html,body{overflow-x:hidden}
- .hero{padding:35px 5vw 20px!important;min-height:auto!important}
- .hero .copy{margin-top:0!important}
- .hero .copy .hero-bird-logo{width:min(240px,62vw)!important;max-height:100px!important;margin:0 0 16px -7px!important}
- .hero h1{font-size:clamp(39px,10.4vw,58px)!important;letter-spacing:-.068em!important;margin-bottom:16px!important}
- .hero .description{font-size:14px;line-height:1.55;margin-bottom:20px}
- .hero .trust{margin-top:17px}
- .hero .stage{height:650px!important;width:700px!important;max-width:none!important;transform:scale(min(0.52, calc((100vw - 25px) / 700)))!important;transform-origin:top left!important;margin:12px 0 -290px -15px!important}
- .hero .node{appearance:none;-webkit-appearance:none;background:#fffdfb!important;color:#26382c!important}
- .hero .node-symbol{font-family:Arial,'Segoe UI Symbol',sans-serif!important;font-variant-emoji:text!important;background:#ede6fa!important;color:#73549e!important}
- .hero .star,.hero .visual-label{font-family:'Space Grotesk',Arial,sans-serif!important}
- .scribble svg{display:block}
- .transition .down{font-family:Arial,sans-serif!important}
- .explorer{padding:65px 5vw 75px!important}
- .explorer-title{font-size:clamp(33px,8.2vw,48px)!important;line-height:1.08}
- .explorer-lead{font-size:14px;margin:13px 0 22px}
- .feature-layout{display:block!important;min-height:0!important}
- .feature-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:8px!important;scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:12px;-webkit-overflow-scrolling:touch}
- .feature-tab{flex:0 0 auto!important;width:148px!important;min-height:72px!important;display:block!important;padding:12px!important;border:1px solid #dce5dd!important;border-radius:10px!important;scroll-snap-align:start}
- .feature-tab strong{font-size:16px!important;display:block}
- .feature-tab small{font-size:11px!important}
- .feature-tab .number,.feature-tab .arrow{display:none!important}
- .feature-tab[aria-selected=true]{padding-left:12px!important}
- .feature-showcase{min-height:0!important;padding:12px!important;border-radius:14px!important}
- .showcase-top{font-size:10px;margin-bottom:11px}
- .image-stage{height:clamp(180px,56vw,260px)!important;min-height:0!important}
- .showcase-bottom{padding:16px 3px 4px}
- .panel-title{font-size:27px!important}
- .panel-desc{font-size:13px}
- .panel-tags span{font-size:10px}
- .pricing-chapter{padding:65px 4vw 75px!important}
- .pricing-intro{margin-bottom:25px!important;display:block!important}
- .pricing-intro h2{font-size:clamp(37px,9vw,52px)!important;margin-bottom:14px}
- .pricing-intro .lead{font-size:14px!important}
- .pricing-note{max-width:none!important;text-align:left!important;font-size:11px!important}
- .price-tabs{gap:17px!important}
- .price-tab{font-size:14px!important;padding:10px 0 12px}
- .price-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:9px!important}
- .price-grid.is-complete{grid-template-columns:1fr!important}
- .plan{min-width:0!important;min-height:0!important;padding:18px 12px 17px!important}
- .plan .choice{position:static!important;order:0;margin:0 0 6px;font-size:9px!important}
- .plan-eyebrow{font-size:10px!important;letter-spacing:.05em;margin-bottom:11px}
- .plan h3{font-size:22px!important;line-height:1.16;margin-bottom:12px}
- .plan .amount{font-size:clamp(35px,9vw,48px)!important}
- .plan .price{gap:4px!important;margin-bottom:13px!important;flex-wrap:wrap}
- .plan .period{font-size:10px!important}
- .plan .summary{font-size:12px!important;line-height:1.45;margin-bottom:15px!important}
- .plan ul{padding-top:13px;gap:10px}
- .plan li{font-size:12px!important;line-height:1.4;gap:5px!important}
- .pricing-diff{margin-top:15px}
- .pricing-diff strong{font-size:14px}
- .pricing-diff p{font-size:12px}
- .compare-toggle strong{font-size:17px}
- .compare-table th{font-size:12px!important}
- .compare-table td{font-size:12px!important;line-height:1.45}
- .compare-table td:not(:first-child){font-size:12px!important}
- .complete-split{display:block!important}
- .complete-note{padding:20px 0!important}
-}
-@media(max-width:380px){
- .hero .stage{transform:scale(.44)!important;margin-bottom:-350px!important}
- .price-tab{font-size:12px!important}
- .plan{padding:14px 9px!important}
- .plan h3{font-size:19px!important}
- .plan li{font-size:11px!important}
- .plan .amount{font-size:34px!important}
-}
-
-/* Mobile: authentic Desktop Hero; screenshots and navigation respect narrow screens */
-.hero-real-desktop{display:none}
-@media(max-width:800px){
- .header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:0 3vw!important;height:64px!important}
- .header .nav{display:flex!important;align-items:center!important;gap:clamp(7px,2.4vw,17px)!important;margin:0!important;white-space:nowrap!important;font-size:clamp(11px,2.9vw,14px)!important}
- .header .actions{display:flex!important;gap:8px!important;flex-shrink:0!important}
- .header .actions .lang{display:none!important}
- .header .download{font-size:clamp(11px,2.8vw,13px)!important;padding:10px 12px!important;white-space:nowrap}
- .hero .stage{position:relative!important;display:block!important;width:100%!important;max-width:100%!important;height:clamp(215px,66vw,390px)!important;margin:16px auto 8px!important;transform:none!important;overflow:hidden!important}
- .hero .stage .blob{inset:4% 1% 1% 1%!important;filter:saturate(.9)!important}
- .hero .stage .grain{opacity:.09!important}
- .hero .stage .orbit{width:95%!important;height:79%!important;top:10%!important;left:3%!important}
- .hero .stage .orbit.two{width:90%!important;height:70%!important;top:19%!important;left:5%!important}
- .hero .stage .record,.hero .stage .node,.hero .stage .scribble,.hero .stage .star,.hero .stage .visual-label,.hero .stage .connections,.hero .stage .stage-brand{display:none!important}
- .hero-real-desktop{position:absolute;inset:8% 5% 10%;z-index:3;display:flex;justify-content:center;align-items:center}
- .hero-real-desktop img{width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 11px 28px rgba(17,32,22,.2);background:#fff}
- .explorer .feature-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:9px!important;scroll-snap-type:x mandatory;padding:0 0 13px}
- .explorer .feature-tab{display:flex!important;flex:0 0 auto!important;width:clamp(138px,39vw,184px)!important;height:78px!important;text-align:left!important;scroll-snap-align:start}
- .explorer .feature-showcase{width:100%;max-width:100%}
- .explorer .image-stage{height:clamp(195px,60vw,320px)!important}
- .mobile-story .editorial-stage{display:flex!important;flex-direction:column!important;min-height:0!important;gap:12px!important;align-items:center!important}
- .mobile-story .editorial-desktop,.mobile-story .desktop-index,.mobile-story .editorial-thread,.mobile-story .editorial-annotation{display:none!important}
- .mobile-story .editorial-phone{position:relative!important;inset:auto!important;transform:none!important;width:min(80%,330px)!important;margin:0 auto!important}
- .mobile-story .editorial-phone img{width:100%!important;height:auto!important;max-height:440px!important;object-fit:contain!important}
- .mobile-story .editorial-index{position:static!important;align-self:flex-start}
-}
-@media(max-width:390px){
- .header{padding:0 2.5vw!important;gap:4px!important}
- .header .nav{gap:7px!important;font-size:10px!important}
- .header .download{font-size:10px!important;padding:9px 9px!important}
- .hero .stage{height:235px!important}
-}
-
-
-/* October 25 responsive refinement: orderly hero cards, breakpoint-specific chapters */
-/* Hero screenshot and outer graphic remain on both desktop and mobile. */
-.hero .stage{isolation:isolate}
-.hero .stage .hero-real-desktop{display:none!important}
-/* Restore the original organic screenshot-and-chip composition from the approved site. */
-.hero .stage .record{display:block!important;top:28%;left:12%;width:76%;min-width:0;max-width:640px;height:auto;border-radius:14px;background:#fff;box-shadow:0 26px 66px rgba(36,65,46,.22);transform:rotate(-2deg);overflow:hidden;z-index:2}
-.hero .stage .record:hover{transform:rotate(-1deg) translateY(-4px)}
-.hero .stage .real-desktop-shot{display:block;width:100%;height:auto;object-fit:contain;filter:none}
-.hero .stage .real-caption{padding:10px 14px;font:600 12px/1.45 'DM Sans',Arial,sans-serif;color:#5c4b86;background:#fff}
-.hero .stage .node{display:flex;min-width:155px}
-.hero .stage .node-symbol{font:700 12px/1 'Space Grotesk',sans-serif;color:#5e4a84;background:#eee7fa}
-.hero .stage .node.dashboard{top:5%;left:1%}
-.hero .stage .node.cells{top:18%;left:0}
-.hero .stage .node.analysis{top:8%;right:1%}
-.hero .stage .node.plasmids{top:29%;right:-2%}
-.hero .stage .node.reagents{top:49%;left:0}
-.hero .stage .node.results{bottom:9%;left:10%}
-.hero .stage .node.presentations{bottom:7%;right:0}
-
-/* Restore the original desktop two-column feature explorer, with vertical tabs on the left. */
-@media(min-width:801px){
- #desktop-explorer .feature-layout{display:grid!important;grid-template-columns:minmax(235px,30%) minmax(0,1fr)!important;align-items:stretch!important;gap:28px!important;min-height:584px!important}
- #desktop-explorer .feature-tabs{display:flex!important;flex-direction:column!important;gap:3px!important;overflow:visible!important;border-top:1px solid #d6e3d9!important}
- #desktop-explorer .feature-tab{width:100%!important;min-height:0!important;display:grid!important;grid-template-columns:35px minmax(0,1fr) 22px!important;align-items:center!important;gap:12px!important;border:0!important;border-bottom:1px solid #d6e3d9!important;border-radius:0!important;padding:20px 13px 20px 8px!important;text-align:left!important}
- #desktop-explorer .feature-tab[aria-selected=true]{border-radius:11px!important;padding-left:18px!important}
- #desktop-explorer .feature-tab .number{display:block!important}
- #desktop-explorer .feature-tab .arrow{display:block!important}
- #desktop-explorer .feature-tab strong{font-size:clamp(18px,1.6vw,24px)!important}
- #desktop-explorer .feature-tab small{font-size:12px!important}
- #desktop-explorer .feature-showcase{width:100%;min-height:0}
- #desktop-explorer .image-stage{height:clamp(285px,35vw,490px);min-height:0}
-}
-/* Desktop third chapter: original juxtaposition with an explicit two-way sync symbol. */
-@media(min-width:801px){
- #mobile-story .editorial-stage{display:block!important;position:relative!important;min-height:660px!important;margin-top:94px!important;overflow:visible!important}
- #mobile-story .editorial-phone{position:absolute!important;left:8%!important;top:7%!important;width:24%!important;max-width:290px!important;margin:0!important}
- #mobile-story .editorial-desktop{display:block!important;position:absolute!important;right:2%!important;top:19%!important;width:63%!important;margin:0!important}
- #mobile-story .editorial-thread{display:block!important}
- #mobile-story .editorial-annotation{display:block!important}
- #mobile-story .desktop-index{display:block!important}
- #mobile-story .editorial-index:not(.desktop-index){display:block!important}
-}
-#mobile-story .editorial-sync-arrow{position:absolute;z-index:5;left:32.5%;top:58%;transform:translate(-50%,-50%);display:grid;place-items:center;width:52px;height:52px;border:1px solid #c8b8e2;border-radius:50%;color:#8163b6;background:rgba(255,255,255,.96);box-shadow:0 9px 30px rgba(72,57,106,.09)}
-/* Phone/tablet: horizontal scrollable tabs, screenshot beneath the tabs. */
-@media(max-width:800px){
- #desktop-explorer .feature-layout{display:flex!important;flex-direction:column!important;gap:9px!important;min-height:0!important}
- #desktop-explorer .feature-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:8px!important;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:0 0 12px!important;border-top:0!important}
- #desktop-explorer .feature-tab{display:block!important;width:clamp(135px,39vw,180px)!important;min-height:73px!important;flex:0 0 auto!important;padding:12px!important;border:1px solid #dce5dd!important;border-radius:11px!important;scroll-snap-align:start}
- #desktop-explorer .feature-tab strong{font-size:16px!important}
- #desktop-explorer .feature-tab small{display:block!important;font-size:11px!important}
- #desktop-explorer .feature-tab .number,#desktop-explorer .feature-tab .arrow{display:none!important}
- #desktop-explorer .feature-showcase{width:100%}
- #desktop-explorer .image-stage{height:clamp(180px,56vw,300px)!important;min-height:0!important}
- .hero .stage{position:relative!important;display:block!important;width:100%!important;max-width:100%!important;height:clamp(300px,88vw,405px)!important;transform:none!important;margin:12px auto 4px!important;overflow:hidden!important}
- .hero .stage .blob{inset:4% 1% 1% 1%!important}
- .hero .stage .record{display:block!important;top:27%!important;left:5%!important;width:90%!important;max-width:none!important;transform:none!important;box-shadow:0 12px 26px rgba(35,66,45,.15)}
- .hero .stage .node{display:flex!important;width:24%!important;min-width:0!important;padding:7px 5px!important;gap:0!important;border-radius:8px!important;box-shadow:0 3px 12px rgba(51,83,63,.12)!important;transform:none!important;justify-content:center}
- .hero .stage .node-symbol{display:none!important}
- .hero .stage .node strong{font-size:clamp(9px,2.75vw,12px)!important;line-height:1.2;text-align:center;letter-spacing:-.03em}
- .hero .stage .node small{display:none!important}
- .hero .stage .node.dashboard{top:4%!important;left:1%!important;width:30%!important}
- .hero .stage .node.cells{top:4%!important;left:35%!important;width:30%!important}
- .hero .stage .node.analysis{top:4%!important;right:1%!important;width:30%!important}
- .hero .stage .node.plasmids{bottom:3%!important;left:0!important}
- .hero .stage .node.reagents{bottom:3%!important;left:25.3%!important}
- .hero .stage .node.results{bottom:3%!important;left:50.6%!important}
- .hero .stage .node.presentations{bottom:3%!important;right:0!important}
- .hero .stage .real-caption{font-size:9px;padding:5px 8px}
- .hero .stage .connections{display:block!important;z-index:1;opacity:.30}
- .hero .stage .scribble{display:none!important}
- .hero .stage .star{display:none!important}
- .hero .stage .visual-label{display:none!important}
- #mobile-story .editorial-stage{display:flex!important;flex-direction:column!important;min-height:0!important;gap:12px!important;align-items:center!important;margin-top:34px!important}
- #mobile-story .editorial-desktop,#mobile-story .desktop-index,#mobile-story .editorial-thread,#mobile-story .editorial-annotation,#mobile-story .editorial-sync-arrow{display:none!important}
- #mobile-story .editorial-phone{display:block!important;position:relative!important;inset:auto!important;transform:none!important;width:min(78%,300px)!important;max-width:300px!important;margin:0 auto!important}
- #mobile-story .editorial-phone img{width:100%!important;height:auto!important;max-height:440px!important;object-fit:contain!important}
-}
-@media(max-width:390px){
- .hero .stage{height:clamp(292px,92vw,342px)!important}
- .hero .stage .node{padding:6px 2px!important}
- .hero .stage .node strong{font-size:10px!important}
-}
-
-/* Mobile-only precision fix: render CTA/story arrows as vectors, and guarantee horizontal feature tiles. */
-.responsive-arrow-svg{display:none}
-@media(max-width:800px){
- .hero .cta a.secondary{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important}
- .hero .cta a.secondary .responsive-arrow-glyph,
- #story-read .responsive-arrow-glyph{display:none!important}
- .hero .cta a.secondary .responsive-arrow-svg,
- #story-read .responsive-arrow-svg{display:block!important;width:18px!important;height:18px!important;flex:none!important}
- #story-read .responsive-arrow-svg{transition:transform .25s}
- #story-read[aria-expanded="true"] .responsive-arrow-svg{transform:rotate(180deg)}
-}
-
-/* The seven feature tabs determine the height of the desktop preview. */
-@media(min-width:801px){
- #desktop-explorer .feature-layout{display:grid!important;grid-template-columns:clamp(210px,19vw,260px) minmax(0,1fr)!important;gap:20px!important;align-items:stretch!important;min-height:0!important}
- #desktop-explorer #feature-tabs.feature-tabs{display:flex!important;flex-direction:column!important;gap:4px!important;width:100%!important;min-width:0!important}
- #desktop-explorer #feature-tabs.feature-tabs .feature-tab{display:grid!important;grid-template-columns:20px minmax(0,1fr) 14px!important;gap:7px!important;align-items:center!important;width:100%!important;min-height:76px!important;padding:11px 9px!important;flex:1 0 auto}
- #desktop-explorer #feature-tabs.feature-tabs .feature-tab[aria-selected="true"]{padding:11px 9px!important}
- #desktop-explorer #feature-tabs.feature-tabs .feature-tab strong{font-size:18px!important;line-height:1.2!important;text-wrap:balance}
- #desktop-explorer #feature-tabs.feature-tabs .feature-tab small{font-size:11.5px!important;line-height:1.35!important;margin-top:4px!important;text-wrap:pretty}
- #desktop-explorer #feature-tabs.feature-tabs .feature-tab .number{font-size:11px!important}
- #desktop-explorer #feature-tabs.feature-tabs .feature-tab .arrow{font-size:16px!important}
- #desktop-explorer #feature-panel.feature-showcase{contain:size;display:grid!important;grid-template-rows:auto minmax(0,1fr) auto;padding:15px!important;min-height:0!important}
- #desktop-explorer #feature-media.image-stage{width:100%!important;height:100%!important;min-height:0!important}
- #desktop-explorer .showcase-top{margin-bottom:12px!important;font-size:10px!important}
- #desktop-explorer .showcase-bottom{display:block!important;padding:14px 3px 3px!important}
- #desktop-explorer .panel-index{font-size:10px!important;margin-bottom:5px!important}
- #desktop-explorer #panel-title{font-size:clamp(16px,1.4vw,20px)!important;line-height:1.35!important;margin-bottom:6px!important;text-wrap:balance}
- #desktop-explorer #panel-desc{font-size:13px!important;line-height:1.5!important;max-width:none!important;text-wrap:pretty}
- #desktop-explorer .panel-tags{gap:5px!important;margin-top:10px!important}
- #desktop-explorer .panel-tags span{font-size:10px!important;padding:4px 8px!important;white-space:nowrap}
-}
-/* One scrollable row leaves room for the product preview on phones. */
-@media(max-width:800px){
- #desktop-explorer{padding-left:4vw!important;padding-right:4vw!important}
- #desktop-explorer .feature-layout{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important;width:100%!important;min-height:0!important}
- #desktop-explorer #feature-tabs.feature-tabs{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:7px!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:auto!important;overscroll-behavior-x:contain;border-top:0!important;padding:2px 2px 8px!important;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
- #desktop-explorer #feature-tabs.feature-tabs .feature-tab{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;flex:0 0 auto!important;width:max-content!important;min-width:110px!important;max-width:none!important;height:auto!important;min-height:62px!important;margin:0!important;padding:10px 12px!important;white-space:nowrap!important;overflow-wrap:normal!important;border:1px solid #dce5dd!important;border-radius:10px!important;scroll-snap-align:start}
- #desktop-explorer #feature-tabs.feature-tabs .feature-tab[aria-selected="true"]{padding:10px 12px!important;border-color:#b9a7d5!important;background:#eee8f8!important}
- #desktop-explorer #feature-tabs.feature-tabs .feature-tab strong{font-size:15px!important;line-height:1.2!important;white-space:nowrap}
- #desktop-explorer #feature-tabs.feature-tabs .feature-tab small{display:block!important;font-size:10px!important;line-height:1.3!important;margin-top:2px!important;white-space:nowrap}
- #desktop-explorer #feature-tabs.feature-tabs .feature-tab .number,
- #desktop-explorer #feature-tabs.feature-tabs .feature-tab .arrow{display:none!important}
- #desktop-explorer #feature-panel.feature-showcase{display:block!important;contain:none;width:100%!important;max-width:100%!important;min-width:0!important;min-height:0!important;padding:8px!important;border-radius:14px!important}
- #desktop-explorer .showcase-top{padding:4px 4px 0!important;margin-bottom:8px!important;font-size:9px!important;letter-spacing:.04em!important}
- #desktop-explorer #feature-media.image-stage{width:100%!important;height:clamp(210px,62vw,420px)!important;min-height:0!important;border-radius:9px!important;background:#fff!important}
- #desktop-explorer #feature-media.image-stage img,
- #desktop-explorer #feature-media.image-stage video{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
- #desktop-explorer .showcase-bottom{display:block!important;padding:11px 5px 5px!important}
- #desktop-explorer .panel-index{font-size:9px!important;margin-bottom:4px!important}
- #desktop-explorer #panel-title{font-size:16px!important;line-height:1.35!important;margin-bottom:5px!important;text-wrap:balance}
- #desktop-explorer #panel-desc{font-size:11px!important;line-height:1.5!important;max-width:none!important;text-wrap:pretty}
- #desktop-explorer .panel-tags{gap:4px!important;margin-top:8px!important}
- #desktop-explorer .panel-tags span{font-size:9px!important;padding:3px 7px!important;white-space:nowrap}
-}
-
-/* Real media tabs reuse the site's green palette and the feature-name size. */
-#desktop-explorer #panel-tags.feature-subtabs{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px!important;margin-top:10px!important;min-width:0}
-#desktop-explorer .feature-subtab{appearance:none;display:inline-flex;align-items:center;justify-content:center;flex:0 1 auto;max-width:100%;min-height:40px;padding:7px 11px;border:1px solid #93b29c;border-radius:8px;background:#e7f0e9;color:#28513a;font:600 18px/1.25 'DM Sans','Noto Sans SC',sans-serif;text-align:center;text-wrap:balance;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
-#desktop-explorer .feature-subtab:hover{background:#d6e7da;border-color:#668e72}
-#desktop-explorer .feature-subtab[aria-selected="true"]{background:#2d5940;border-color:#2d5940;color:#fff;box-shadow:0 2px 6px #244f3320}
-#desktop-explorer .feature-subtab:focus-visible{outline:3px solid #74a486;outline-offset:3px}
-/* Show the actual assistant conversation and search result without the empty header. */
-#desktop-explorer #feature-media .feature-focus-image{display:block;width:100%;height:100%;min-height:0}
-@media(min-width:801px){
- #desktop-explorer #feature-panel.feature-showcase{grid-template-rows:auto minmax(180px,1fr) auto}
-}
-@media(max-width:800px){
- #desktop-explorer #panel-tags.feature-subtabs{flex-wrap:nowrap;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 7px;gap:7px!important;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
- #desktop-explorer .feature-subtab{flex:0 0 auto;max-width:none;min-height:40px;font-size:15px;line-height:1.3;padding:8px 11px;white-space:nowrap;scroll-snap-align:start}
-}
-
-/* 2026-10-25: phone-only header readability and crisp Mobile screenshot border. */
-@media(max-width:800px){
- .header .nav{
-  display:flex!important;
-  font-size:clamp(13.5px,3.85vw,16px)!important;
-  gap:clamp(7px,1.8vw,12px)!important;
-  line-height:1.2!important;
-  letter-spacing:-.015em!important;
- }
- .header .nav a{opacity:.95!important;white-space:nowrap!important}
- #mobile-story .editorial-phone img{
-  box-sizing:border-box!important;
-  border:1px solid #4f7860!important;
-  border-radius:16px!important;
-  box-shadow:none!important;
-  filter:none!important;
- }
- #mobile-story .editorial-phone .phone-shadow{display:none!important}
-}
-@media(max-width:360px){
- .header .nav{font-size:13px!important;gap:6px!important}
-}
-
-/* Match the content gap before and after the workspace chapter. */
-#desktop-explorer.explorer{padding-bottom:var(--workspace-tail-space,65px)!important}
-#mobile-story.mobile-white{padding-top:130px!important}
-@media(max-width:800px){
- #desktop-explorer.explorer{padding-bottom:var(--workspace-tail-space,24px)!important}
- #mobile-story.mobile-white{padding-top:65px!important}
-}
-
-/* Desktop feature section footer: improve readability without affecting phones. */
-@media(min-width:801px){
- #desktop-explorer .explorer-footer{font-size:24px;line-height:1.5}
- #desktop-explorer .explorer-footer b{font-size:24px;font-weight:700}
-}
-
-/* Keep the full Japanese feature summary on one line on desktop. */
-@media(min-width:801px){
- html[lang="ja"] #desktop-explorer .explorer-footer,
- html[lang="ja"] #desktop-explorer .explorer-footer b{
-  font-size:clamp(11px,1.35vw,18px)!important;
- }
- html[lang="ja"] #desktop-explorer .explorer-footer>span{white-space:nowrap}
-}
-
-/* Make language switching accessible on phones without changing the nav font sizing. */
-@media(max-width:800px){
- .header .actions .lang{
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  flex:none!important;
-  font-size:12px!important;
-  line-height:1.1!important;
-  min-width:32px;
-  padding:5px 3px!important;
-  border:1px solid #bdcfc2!important;
-  border-radius:12px;
-  color:#31503a!important;
-  background:transparent!important;
-  white-space:nowrap;
- }
- .header .actions{gap:5px!important}
-}
-@media(max-width:360px){.header .actions .lang{font-size:11px!important;min-width:29px;padding:4px 2px!important}}
-html[lang="zh-CN"] .hero h1,html[lang="zh-CN"] .explorer-title,html[lang="zh-CN"] .mobile-headline{
- letter-spacing:-.035em!important;
- line-height:1.15!important;
-}
-
-/* Shared artwork geometry: both zh-CN and en use exactly these positions.
-   The real screenshot remains the visual anchor; chips hug its edges instead
-   of occupying two detached symmetrical rows. */
-.hero .stage .node{
- position:absolute!important;display:flex!important;align-items:center!important;
- width:auto!important;min-width:145px!important;max-width:29%!important;
- top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
- padding:10px 12px!important;gap:9px!important;border-radius:12px!important;
- white-space:normal!important;border:1px solid #ffffffee!important;
- box-shadow:0 8px 25px rgba(47,76,57,.15)!important;
- transform:rotate(var(--r,0deg))!important;
- transition:transform .22s,box-shadow .22s,border-color .22s!important;
-}
-.hero .stage .node:hover,.hero .stage .node.active{
- transform:rotate(0deg) translateY(-3px)!important;
- box-shadow:0 13px 29px rgba(47,76,57,.21)!important;
- border-color:#b4a0d5!important;
-}
-.hero .stage .node .node-symbol{
- display:grid!important;width:28px!important;height:28px!important;flex:none!important;
- font:700 11px/1 'Space Grotesk',sans-serif!important;
-}
-.hero .stage .node strong{font:700 clamp(11px,1vw,14px)/1.25 'Space Grotesk','Noto Sans SC',sans-serif!important;white-space:normal!important}
-.hero .stage .node small{display:block!important;font:400 10px/1.35 'DM Sans','Noto Sans SC',sans-serif!important;white-space:normal!important}
-.hero .stage .node.dashboard{top:10%!important;left:5%!important;right:auto!important;bottom:auto!important;--r:-5deg}
-.hero .stage .node.cells{top:19%!important;left:0%!important;right:auto!important;bottom:auto!important;--r:-2deg}
-.hero .stage .node.analysis{top:12%!important;right:3%!important;left:auto!important;bottom:auto!important;--r:5deg}
-.hero .stage .node.plasmids{top:36%!important;right:0%!important;left:auto!important;bottom:auto!important;--r:3deg}
-.hero .stage .node.reagents{top:54%!important;left:0%!important;right:auto!important;bottom:auto!important;--r:4deg}
-.hero .stage .node.results{bottom:7%!important;left:11%!important;top:auto!important;right:auto!important;--r:-4deg}
-.hero .stage .node.presentations{bottom:8%!important;right:1%!important;top:auto!important;left:auto!important;--r:4deg}
-.hero .stage .record{top:26%!important;left:12%!important;width:76%!important;max-width:640px!important}
-.hero .stage .scribble{top:1%!important;right:5%!important;left:auto!important;transform:rotate(3deg)!important;font-size:16px!important;z-index:4}
-.hero .stage .scribble svg{width:70px!important;height:auto!important;margin-left:45px!important}
-.hero .stage .connections{display:block!important;opacity:.46!important}
-@media(max-width:800px){
- .hero .stage .record{top:30%!important;left:6%!important;width:88%!important;max-width:none!important}
- .hero .stage .node{
-   min-width:0!important;width:auto!important;max-width:31%!important;
-   padding:7px 8px!important;gap:0!important;border-radius:9px!important;
- }
- .hero .stage .node .node-symbol{display:none!important}
- .hero .stage .node strong{font:700 clamp(9px,2.55vw,12px)/1.2 'Space Grotesk','Noto Sans SC',sans-serif!important}
- .hero .stage .node small{display:none!important}
- .hero .stage .node.dashboard{top:5%!important;left:1%!important;right:auto!important;bottom:auto!important;--r:-5deg}
- .hero .stage .node.cells{top:14%!important;right:1%!important;left:auto!important;bottom:auto!important;--r:3deg}
- .hero .stage .node.analysis{top:42%!important;right:0%!important;left:auto!important;bottom:auto!important;--r:4deg}
- .hero .stage .node.plasmids{top:35%!important;left:0%!important;right:auto!important;bottom:auto!important;--r:-3deg}
- .hero .stage .node.reagents{top:auto!important;bottom:29%!important;left:0%!important;right:auto!important;--r:4deg}
- .hero .stage .node.results{bottom:4%!important;left:7%!important;right:auto!important;top:auto!important;--r:-3deg}
- .hero .stage .node.presentations{bottom:6%!important;right:1%!important;left:auto!important;top:auto!important;--r:3deg}
- .hero .stage .scribble{display:none!important}
- .hero .stage .connections{opacity:.25!important}
-}
+:root[lang="ja"]{--display:"Space Grotesk","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo","Noto Sans JP","Noto Sans CJK JP",sans-serif;--body:"DM Sans","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo","Noto Sans JP","Noto Sans CJK JP",sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{background:var(--cream)}
+body{background:var(--cream);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--lav2);outline-offset:3px;border-radius:8px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.bar{flex:none;background:var(--cream);border-bottom:1px solid var(--line);z-index:5}
+header.bar .gut{display:flex;align-items:center;gap:10px;padding-block:10px}
+.logo{font:700 22px var(--display);letter-spacing:-1px}
+.spacer{flex:1}
+.skip{color:var(--muted);font-size:13px;white-space:nowrap}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--paper)}
+.lang button{border:0;background:none;padding:5px 9px;white-space:nowrap;font-size:12.5px;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.snd{flex:none;width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:99px;background:var(--paper);color:var(--ink);padding:0}
+.snd svg{width:17px;height:17px;display:block}
+.snd .off{display:none}.snd[aria-pressed="false"]{color:var(--muted)}.snd[aria-pressed="false"] .on{display:none}.snd[aria-pressed="false"] .off{display:inline}
+.dl{background:var(--ink);color:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap}
+.frame{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--cream);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;transition:filter .25s}
+.frame.blur canvas{filter:blur(7px) saturate(.8)}
+.top{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.hud{align-self:stretch;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-block:10px;font-size:13px;color:var(--muted);pointer-events:none}
+.hud b{font:700 clamp(20px,2.6vw,30px)/1.2 var(--display);letter-spacing:-.5px;color:var(--ink);display:block;text-wrap:balance}
+.hud .intro{font:600 clamp(18px,2.2vw,24px)/1.35 var(--body);color:var(--lav);margin-top:4px;text-wrap:balance}
+.now{margin-top:clamp(8px,3vh,30px);padding-inline:16px;text-align:center;max-width:760px}
+.now[hidden]{display:none}
+.now small{display:block;font:600 clamp(14px,1.6vw,17px)/1.35 var(--display);color:var(--lav);margin-bottom:4px;text-wrap:balance}
+.now span{display:block;font:700 clamp(23px,3.6vw,40px)/1.15 var(--display);letter-spacing:-.6px;color:var(--ink);text-wrap:balance}
+.now.pop span{animation:pop .38s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.now.pop span{animation:none}}
+.hud #score{white-space:nowrap;padding-top:6px}
+.banner{margin-top:10px;width:min(520px,calc(100% - 32px));background:var(--paper);border:1.5px solid var(--ink);border-radius:12px;padding:8px 12px;font-size:13.5px;line-height:1.4;pointer-events:none}
+.banner[hidden]{display:none}
+.banner b{font:600 14px var(--display);display:block}
+.banner .p{color:var(--lav)}
+.stages{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:6px;margin:0;padding-block:0 12px;list-style:none;pointer-events:none}
+.stages li{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.25}
+.stages i{display:block;height:8px;border:1.5px solid var(--ink);background:var(--paper);margin-bottom:4px;position:relative;overflow:hidden}
+.stages i::after{content:"";position:absolute;inset:0;width:var(--p,0%);background:var(--green)}
+.stages li.pas i::after{background:var(--lav2)}
+.stages li.cur{color:var(--ink);font-weight:500}
+.over{position:absolute;inset:0;display:grid;place-items:center;padding:14px;background:rgba(244,247,243,.55);overflow:auto}
+.over[hidden]{display:none}
+.card{background:var(--paper);border:1.5px solid var(--ink);border-radius:18px;padding:18px;width:min(980px,100%);max-height:100%;overflow:auto;display:grid;gap:12px;box-shadow:0 30px 60px -30px rgba(20,36,31,.45)}
+.card.s{width:min(440px,100%);text-align:center;justify-items:center}
+h1{font:700 27px/1.18 var(--display);letter-spacing:-.8px;margin:0;text-wrap:balance}
+h1 span{color:var(--lav)}
+.ggrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.gg{font:700 44px/1 var(--display);letter-spacing:-2px}
+.line{font:600 17px/1.35 var(--display);text-wrap:balance;flex:1;min-width:200px}
+.cap{font:500 15.5px/1.5 var(--body)}
+.cap small{display:block;font:600 13px var(--display);color:var(--lav);margin-bottom:2px}
+.sub{font-size:13px;color:var(--muted)}
+.shotbox{border:1px solid var(--line);border-radius:12px;overflow:auto;background:var(--cream);max-height:56vh;cursor:zoom-in}
+.shotbox img{display:block;width:100%;height:auto;max-width:none}
+.shotbox.zoom{cursor:zoom-out}
+.shotbox.zoom img{width:220%}
+.shotbox img+img{margin-top:10px;border-top:1px solid var(--line)}
+.shotbox img.m{width:min(340px,100%);margin-left:auto;margin-right:auto}
+.shotbox.zoom img.m{width:min(640px,100%)}
+.todo{padding:34px 12px;text-align:center;color:var(--muted);font-size:13.5px}
+.tip{font-size:12px;color:var(--muted);margin-top:-6px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.card.s .btns{justify-content:center}
+.btn{display:inline-block;border-radius:99px;padding:10px 18px;font-size:14px;font-weight:500;background:var(--ink);color:#fff;border:1px solid var(--ink);text-decoration:none}
+.btn.o{background:var(--paper);color:var(--ink)} .btn.l{background:var(--lav);border-color:var(--lav)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.role{border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);padding:14px 8px 12px;display:grid;gap:6px;justify-items:center;align-content:start;font:600 18px/1.2 var(--display);color:var(--ink);cursor:pointer}
+.role:hover,.role:focus-visible{background:var(--gsoft)}
+.role img{width:66px;height:72px;image-rendering:pixelated;image-rendering:crisp-edges}
+.role small{font:400 12.5px/1.4 var(--body);color:var(--muted);text-wrap:balance}
+.who{display:flex;align-items:center;gap:8px;font:600 14px var(--display);color:var(--lav)}
+.who img{width:33px;height:36px;image-rendering:pixelated;image-rendering:crisp-edges}
+.linkbtn{border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:4px 8px;cursor:pointer}
+.labnote{font-size:13.5px;margin:0;color:var(--lav)}
+.fin ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.fin ol li{display:grid;grid-template-columns:minmax(86px,150px) 1fr;gap:10px;font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.fin ol b{font-weight:500} .fin ol span{color:var(--lav)}
+.fshots{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.fshot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--cream);aspect-ratio:16/10;padding:0;display:grid;place-items:center;cursor:zoom-in}
+.fshot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.fshot.soon{cursor:default;border-style:dashed;padding:6px;font:400 12px/1.35 var(--body);color:var(--muted);text-align:center;align-content:center;gap:2px}
+.fshot.soon b{font-weight:500;color:var(--ink);display:block}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(20,36,31,.86);display:grid;place-items:center;padding:12px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px;background:#fff}
+.fin h2{font:600 22px/1.25 var(--display);letter-spacing:-.4px;margin:0}
+.loopline{font-size:14px;margin:0}
+.trust{padding:12px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:grid;gap:4px}
+@media (max-width:520px){.skip{display:none}.gg{font-size:36px}.card{padding:14px}}
 </style>
-<link rel="stylesheet" href="pasero-language.css?v=20261026-ja2"><link rel="stylesheet" href="pasero-editorial-2026.css?v=7"><link rel="stylesheet" href="pasero-mobile-nav-2026.css?v=4"><link rel="stylesheet" href="pricing-2026.css?v=3"><link rel="stylesheet" href="pasero-ux-2026.css?v=5"><link rel="stylesheet" href="pasero-flow-2026.css?v=2"><link rel="stylesheet" href="pasero-hero-2026.css?v=5"><link rel="stylesheet" href="pasero-highlights.css?v=2"><link rel="stylesheet" href="pasero-zh-type.css?v=4"><script src="source-tag.js?v=1"></script><style id="nav-no-overlap">/* With larger text (Chrome on iPhone follows the system text size) the menu moves to its own row instead of sliding under the language and Download buttons */
-@media(max-width:800px){
- .header .hx-brand,.header .actions{flex:none!important}
- .header .nav{flex:1 1 auto!important;min-width:0!important}
- .header.nav-wrap{flex-wrap:wrap!important;height:auto!important;min-height:64px;padding-top:10px!important;padding-bottom:10px!important;row-gap:8px!important}
- .header.nav-wrap .nav{order:3;flex:1 1 100%!important;justify-content:space-between!important;flex-wrap:wrap!important;row-gap:6px!important}
- .header.nav-wrap .actions{margin-left:auto!important}
-}</style><script>(function(){function fit(){var h=document.querySelector('.header'),n=h&&h.querySelector('.nav');if(!n)return;h.classList.remove('nav-wrap');var last=n.lastElementChild,a=h.querySelector('.actions');if(!last||!a)return;if(n.scrollWidth>n.clientWidth+1||last.getBoundingClientRect().right>a.getBoundingClientRect().left-2)h.classList.add('nav-wrap')}
-document.addEventListener('DOMContentLoaded',fit);addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('pasero:language',fit);document.addEventListener('pasero:language',fit);setTimeout(fit,600)})();</script><script src="/site-analytics.js?v=2"></script><script defer src="/_vercel/insights/script.js"></script></head>
+
+</head>
 <body>
-<header class="header"><a class="hx-brand" href="index.html" aria-label="Pasero"><img class="hx-brand-full" src="assests/pasero-wordmark.png" alt="Pasero"><img class="hx-brand-mark" src="assests/pasero-mark.png" alt="" aria-hidden="true"></a><nav class="nav" aria-label="Main"><a href="#desktop-explorer">Desktop</a><a href="#mobile-story">Mobile</a><a href="#pricing">Pricing</a><a href="tools/index.html">Tools</a></nav><div class="actions"><div class="pasero-lang-picker" data-pasero-lang-picker><button type="button" class="pasero-lang-trigger" aria-label="Choose site language" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9"></path></svg></button><div class="pasero-lang-options" role="menu" hidden><button type="button" role="menuitemradio" data-pasero-lang-option="en" aria-checked="true">English</button><button type="button" role="menuitemradio" data-pasero-lang-option="zh" aria-checked="false">简体中文</button><button type="button" role="menuitemradio" data-pasero-lang-option="ja" aria-checked="false">日本語</button></div></div><a class="download" href="download.html">Download ↗︎</a></div></header>
-<main><section class="hx" aria-label="Pasero hero">
- <div class="hx-copy">
-  <p class="hx-eyebrow" data-en="Made for molecular biology" data-zh="专为分子生物学研究而设计" data-ja="分子生物学の研究のために">Made for molecular biology</p>
-  <h1 data-en="Your research,<br><em>finally connected.</em>" data-zh="打通科研的，<em>任督二脉</em>" data-ja="研究の流れを、&lt;br&gt;&lt;em&gt;ひとつにつなぐ&lt;/em&gt;">Your research,<br><em>finally connected.</em></h1>
-  <p class="hx-lead" data-en="Drop in a table and get a publication-ready figure in one click. Pick your results and get lab-meeting slides. Notes, primers and lab resources live here too." data-zh="拖进一张表，一键出图；勾选结果，生成组会 PPT。" data-ja="表を入れるだけで、論文品質の図をワンクリック。結果を選ぶだけで、ラボミーティングのスライドに。実験ノート、プライマー設計、リソース管理もここに。">Drop in a table and get a publication-ready figure in one click. Pick your results and get lab-meeting slides. Notes, primers and lab resources live here too.</p>
-  <div class="hx-cta"><a class="hx-primary" href="download.html"><span data-en="Download Pasero" data-zh="下载 Pasero" data-ja="Pasero をダウンロード">Download Pasero</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="hx-secondary" href="#time-savers"><span data-en="See how it works" data-zh="了解工作流程" data-ja="ワークフローを見る">See how it works</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
-  <ul class="hx-trust"><li data-en="Free features need no account" data-zh="免费功能无需账号" data-ja="無料機能はアカウント不要">Free features need no account</li><li data-en="Local-first" data-zh="本地优先" data-ja="データはローカルに">Local-first</li><li data-en="Desktop + mobile" data-zh="桌面端与移动端" data-ja="デスクトップとモバイル">Desktop + mobile</li></ul>
- </div>
- <figure class="hx-figure">
-  <div class="hx-paper" aria-hidden="true"></div>
-  <div class="hx-board">
-   <div class="hx-shot hx-shot-desktop" data-shot="d-hero-loop"></div>
-   <div class="hx-shot hx-shot-phone" data-shot="m-home"></div>
-   <!-- Pen notes around the hero loop (figure clip, then lab-meeting deck clip). Paths use the
-        video's own 1000 x 625 space; note positions in pasero-hero-2026.css use the same space. -->
-   <svg class="hx-ink" viewBox="0 0 1000 625" aria-hidden="true">
-    <g class="ink ink-a1"><path pathLength="1" d="M168 -34c34 4 60 24 70 64"/><path pathLength="1" d="M222 22l16 9 5-18"/></g>
-    <g class="ink ink-a2"><path pathLength="1" d="M706 668c-28-4-52-24-62-64"/><path pathLength="1" d="M632 620l12-17 13 13"/></g>
-   </svg>
-   <span class="hx-note hx-note-1" data-en="one click, one figure" data-zh="一键出图" data-ja="ワンクリックで図">one click, one figure</span>
-   <span class="hx-note hx-note-2" data-en="slides laid out for you" data-zh="组会 PPT 自动排好" data-ja="スライドも自動で">slides laid out for you</span>
+<header class="bar"><div class="gut">
+  <a class="logo" href="features.html" style="color:inherit;text-decoration:none">Pasero</a><span class="spacer"></span>
+  <a class="skip" id="skip" href="features.html"></a>
+  <button class="snd" id="snd" type="button" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8H3z" fill="currentColor"/><path class="on" d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10"/><path class="off" d="M13.2 7.8l4 4.4M17.2 7.8l-4 4.4"/></svg></button>
+  <div class="lang" role="group" aria-label="Language"><button id="lang-zh" aria-pressed="true">中</button><button id="lang-en" aria-pressed="false">EN</button><button id="lang-ja" aria-pressed="false" aria-label="日本語">日</button></div>
+  <a class="dl" id="dl" href="download.html">下载</a>
+</div></header>
+<div class="frame" id="frame">
+  <canvas id="cv" aria-label="Game"></canvas>
+  <div class="top">
+    <div class="hud gut"><div><b id="stname"></b><div class="intro" id="stintro"></div></div><span id="score"></span></div>
+    <div class="now" id="now" hidden><small id="nowk"></small><span id="nowt"></span></div>
+    <div class="banner" id="banner" hidden></div>
   </div>
-  <figcaption class="hx-question"><svg viewBox="0 0 90 60" aria-hidden="true"><path pathLength="1" d="M6 52C18 30 40 14 78 8m0 0-12-3m12 3-7 10"/></svg><span data-en="Lab meeting tomorrow, slides not ready?" data-zh="明天组会，PPT 还没做？" data-ja="明日はラボミーティング、資料まだ？">Lab meeting tomorrow, slides not ready?</span></figcaption>
- </figure>
-</section>
+  <ul class="stages gut" id="stages"></ul>
+  <div class="over" id="over"><div class="card" id="overbox"></div></div>
+</div>
 
-<section id="time-savers" class="ts" aria-label="The two biggest time savers in Pasero">
- <div class="ts-wrap">
-  <div class="section-kicker"><span data-en="02 / TWO BIG TIME SAVERS" data-zh="02 / 最省时间的两件事" data-ja="02 / いちばん時間が浮く 2 つ">02 / TWO BIG TIME SAVERS</span><span class="kicker-line"></span><span data-en="DESKTOP" data-zh="桌面端" data-ja="デスクトップ">DESKTOP</span></div>
-  <h2 class="ts-title" data-en="The two jobs that eat your week,<br><em>done in a click.</em>" data-zh="最花时间的两件事，<em>一键搞定</em>" data-ja="いちばん時間のかかる 2 つを、&lt;em&gt;ワンクリックで&lt;/em&gt;">The two jobs that eat your week,<br><em>done in a click.</em></h2>
-  <p class="ts-lead" data-en="Turning raw numbers into a figure, and turning results into lab-meeting slides. Pasero does both from what you already recorded." data-zh="数据成图，结果成稿，都从你已有的记录开始。" data-ja="データを図にすること、結果をラボミーティングのスライドにすること。Pasero は記録済みの内容からその両方を仕上げます。">Turning raw numbers into a figure, and turning results into lab-meeting slides. Pasero does both from what you already recorded.</p>
-  <div class="ts-grid">
-   <article class="ts-card">
-    <div class="ts-media" data-shot="d-analysis-oneclick"></div>
-    <div class="ts-body">
-     <p class="ts-step" data-en="Data analysis" data-zh="数据分析" data-ja="データ解析">Data analysis</p>
-     <h3 data-en="Publication-ready figures in one click" data-zh="一键出发表级图表" data-ja="ワンクリックで論文品質の図">Publication-ready figures in one click</h3>
-     <p data-en="Paste or upload a table. Pasero suggests a fitting chart, runs the statistics and lays it out in journal style." data-zh="粘贴或上传表格，自动选图、统计、排版。" data-ja="表を貼り付けるか読み込むだけ。Pasero が合うグラフを提案し、統計をかけ、論文の体裁に整えます。">Paste or upload a table. Pasero suggests a fitting chart, runs the statistics and lays it out in journal style.</p>
-     <ul>
-      <li data-en="Bar, box, correlation, survival curves and more" data-zh="柱状、箱型、相关、生存曲线" data-ja="棒グラフ、箱ひげ図、相関、生存曲線など">Bar, box, correlation, survival curves and more</li>
-      <li data-en="Statistical tests and p values on the figure" data-zh="统计检验，p 值直接标在图上" data-ja="統計検定と p 値を図に表示">Statistical tests and p values on the figure</li>
-      <li data-en="Export as PDF, SVG or 600 dpi TIFF" data-zh="导出 PDF、SVG、600 dpi TIFF" data-ja="PDF、SVG、600 dpi TIFF で書き出し">Export as PDF, SVG or 600 dpi TIFF</li>
-     </ul>
-    </div>
-   </article>
-   <article class="ts-card">
-    <div class="ts-media" data-shot="d-pres-meeting"></div>
-    <div class="ts-body">
-     <p class="ts-step" data-en="Presentations" data-zh="研究汇报" data-ja="発表資料">Presentations</p>
-     <h3 data-en="Lab-meeting slides from your results" data-zh="用记录的结果，一键生成组会 PPT" data-ja="記録した結果から、ラボミーティングのスライドを">Lab-meeting slides from your results</h3>
-     <p data-en="Pick the notes you want to report. Pasero puts each result on a slide with its figure and adds a summary." data-zh="选好要汇报的笔记，结果和图自动排进幻灯片。" data-ja="報告したいノートを選ぶだけ。Pasero が結果ごとに図付きのスライドを作り、最後にまとめを加えます。">Pick the notes you want to report. Pasero puts each result on a slide with its figure and adds a summary.</p>
-     <ul>
-      <li data-en="Three layouts: progress report, results first, compact" data-zh="三种版式，按需选择" data-ja="3 つのレイアウト：進捗報告、結果優先、コンパクト">Three layouts: progress report, results first, compact</li>
-      <li data-en="Built by rules from your own notes, no AI credits used" data-zh="按规则生成，不耗 AI 额度" data-ja="自分のノートからルールで作成、AI クレジットは不要">Built by rules from your own notes, no AI credits used</li>
-      <li data-en="Edit every slide, then download a PPTX" data-zh="每页可改，下载 PPTX" data-ja="すべてのスライドを編集して PPTX でダウンロード">Edit every slide, then download a PPTX</li>
-     </ul>
-    </div>
-   </article>
-  </div>
-  <div class="ts-cta"><a class="hx-primary" href="download.html"><span data-en="Download Pasero free" data-zh="免费下载 Pasero" data-ja="Pasero を無料でダウンロード">Download Pasero free</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span class="ts-note" data-en="Plotting and statistics are free. Vector figure export and lab-meeting decks: 5 free each, unlimited with Pro." data-zh="出图与统计免费；矢量导出和组会 PPT 各免费 5 次。" data-ja="グラフ作成と統計は無料。ベクター図の書き出しとラボミーティング資料は各 5 回まで無料、Pro は無制限。">Plotting and statistics are free. Vector figure export and lab-meeting decks: 5 free each, unlimited with Pro.</span></div>
- </div>
-</section>
-
-<section id="desktop-explorer" class="explorer" aria-label="Pasero Desktop feature explorer">
- <div class="explorer-wrap">
-  <div class="section-kicker"><span data-en="03 / THE WORKSPACE" data-zh="03 / 工作空间" data-ja="03 / ワークスペース">03 / THE WORKSPACE</span><span class="kicker-line"></span><span>DESKTOP</span></div>
-  <h2 class="explorer-title" data-en="Your research essentials,<br><em>all in one place.</em>" data-zh="研究所需，<em>汇聚一处</em>" data-ja="研究に必要なものを、&lt;br&gt;&lt;em&gt;ひとつの場所に&lt;/em&gt;">Your research essentials,<br><em>all in one place.</em></h2>
-  <p class="explorer-lead" data-en="Record experiments, work with sequences, analyze data, prepare presentations, and track resources." data-zh="记录实验、处理序列、分析数据、整理汇报，追踪资源" data-ja="実験の記録、配列の編集、データ解析、発表資料の作成、リソースの追跡まで。">Record experiments, work with sequences, analyze data, prepare presentations, and track resources.</p>
-  <div class="feature-layout">
-   <div class="feature-tabs" id="feature-tabs" role="tablist" aria-label="Desktop features"></div>
-   <div class="feature-showcase" id="feature-panel" role="tabpanel" aria-live="polite">
-    <div class="showcase-top"><span data-en="PASERO / DESKTOP" data-zh="PASERO 雀角 / 桌面端" data-ja="PASERO 雀角 / デスクトップ">PASERO / DESKTOP</span><span class="top-state" id="feature-status">01 · NOTES</span></div>
-    <div class="image-stage" id="feature-media"><div class="stage-loading">Loading feature…</div></div>
-    <div class="showcase-bottom"><div><div class="panel-index" id="panel-index">FEATURE 01 / 07</div><h3 class="panel-title" id="panel-title">Notes</h3><p class="panel-desc" id="panel-desc"></p><div class="panel-tags" id="panel-tags"></div><ul class="panel-points" id="panel-points"></ul></div></div>
-   </div>
-  </div>
-  <div class="feature-carousel" id="feature-carousel"></div>
-  <div class="explorer-footer"><span><b data-en="Seven features. One workspace. Core tools work offline." data-zh="七大功能，一个空间，核心功能离线可用" data-ja="7つの機能を、ひとつの場所に。主要な機能はオフラインで使えます。">Seven features. One workspace. Core tools work offline.</b> <span data-en="Explore each tool and find your research flow." data-zh="走近每项工具，找到适合自己的科研节奏" data-ja="それぞれのツールから、自分に合う研究の進め方を見つけましょう。">Explore each tool and find your research flow.</span></span></div>
- </div>
-</section>
-<section class="mobile-story mobile-white" id="mobile-story" aria-label="Pasero Mobile and desktop workflow">
-<div class="mobile-wrap">
-  <div class="mobile-kicker" data-en="04 &nbsp;/&nbsp; PASERO MOBILE" data-zh="04 / PASERO 移动端" data-ja="04 / PASERO モバイル">04 &nbsp;/&nbsp; PASERO MOBILE</div>
-  <div class="mobile-title-row"><h2 class="mobile-headline" data-en="At your bench.<br><em>Back at your desk.</em>" data-zh="从实验台，<em>到电脑旁</em>" data-ja="実験台から、&lt;br&gt;&lt;em&gt;デスクへ&lt;/em&gt;">At your bench.<br><em>Back at your desk.</em></h2><div class="mobile-side-intro"><span class="side-line"></span><p data-en="Capture what happens at the bench. Pick up the same research on your desktop." data-zh="在实验台用手机记录，回到电脑前接着整理。扫码配对，同一局域网内手动同步" data-ja="実験台でスマホに記録し、デスクで続きを。QR コードでペアリングし、同じネットワーク内で手動同期。">Capture what happens at the bench. Pick up the same research on your desktop.</p></div></div>
-  <div class="editorial-stage">
-    <div class="editorial-index" data-en="01 &nbsp; / &nbsp; ON THE BENCH" data-zh="01 / 实验台上" data-ja="01 / 実験台で">01 &nbsp; / &nbsp; ON THE BENCH</div>
-    <figure class="editorial-phone">
-      <div class="phone-shadow"></div>
-      <div class="story-shot" data-shot="m-home"></div>
-      <figcaption>Pasero Mobile <span>Quick note · Materials · Cell Track</span></figcaption>
-    </figure>
-    <div class="editorial-thread" aria-hidden="true"><svg viewBox="0 0 600 220"><path d="M4 174C130 174 136 30 283 70S464 142 596 20"/><circle cx="283" cy="70" r="5"/><circle cx="596" cy="20" r="5"/></svg></div>
-
-    <div class="editorial-sync-arrow" aria-hidden="true"><svg viewBox="0 0 52 52" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 19h34l-8-7M44 33H10l8 7"/></svg></div>
-    <div class="editorial-index desktop-index" data-en="02 &nbsp; / &nbsp; AT YOUR DESK" data-zh="02 / 回到桌面" data-ja="02 / デスクで">02 &nbsp; / &nbsp; AT YOUR DESK</div>
-    <figure class="editorial-desktop">
-      <div class="story-shot" data-shot="d-home"></div>
-      <figcaption>Pasero Desktop <span>Review · Analyze · Report</span></figcaption>
-    </figure>
-    <div class="editorial-annotation">SAME EXPERIMENT <span>↗︎</span><br><b>Different moments.</b></div>
-  </div>
-  <div class="sync-explain" aria-label="Local network synchronization">
-    <span class="sync-explain-mark" aria-hidden="true">↔︎</span>
-    <div class="sync-explain-text"><div class="sync-title-row"><strong>One research flow.</strong><a class="sync-discover-link" href="mobile.html">Discover Pasero Mobile <span aria-hidden="true">↗︎</span></a></div><p>Pair by QR code. Sync manually over your local network.</p></div>
-    <span class="sync-explain-aside">LOCAL-FIRST / TWO-WAY SYNC</span>
-  </div>
-  <p class="mobile-caveat-line">Manual two-way synchronization on the same local network — not cloud sync.</p>
-</div></section>
-<section class="px-pricing" id="pricing" aria-label="Pasero pricing" data-pricing-2026>
- <div class="px-wrap" data-copy>
-  <div class="px-intro">
-   <div><p class="px-chapter" data-en="05 / PRICING" data-zh="05 / 价格方案" data-ja="05 / 料金プラン">05 / PRICING</p>
-   <h2 data-en="Start free.<br><em>Stay connected.</em>" data-zh="免费体验，按需升级，<em>老板不是黄鹤，绝对不会跑路！</em>" data-ja="無料で始めて、必要に応じてアップグレード。&lt;br&gt;&lt;em&gt;作り手も、ずっとここに。&lt;/em&gt;">Start free.<br><em>Stay connected.</em></h2></div>
-   <p class="px-beta" data-px-beta></p>
-   <p class="px-lead" data-px-lead></p>
-  </div>
-  <div class="px-controls">
-   <div class="px-seg" role="group" data-px-billing><button type="button" data-value="early" aria-pressed="true">Early bird</button><button type="button" data-value="regular" aria-pressed="false">Regular</button></div>
-   <div class="px-seg" role="group" data-px-currency><button type="button" data-value="USD" aria-pressed="true">USD</button><button type="button" data-value="JPY" aria-pressed="false">JPY</button><button type="button" data-value="CNY" aria-pressed="false">CNY</button></div>
-  </div>
-  <div class="px-plans" data-px-plans aria-live="polite"></div>
-  <div class="px-ai" data-px-ai aria-live="polite"></div>
-  <div class="px-compare-head">
-   <h3 data-px-compare-title>Free and Pro, side by side</h3>
-   <div class="px-tabs" role="tablist"><button type="button" role="tab" id="px-tab-desktop" data-px-tab="desktop" aria-selected="true">Desktop</button><button type="button" role="tab" id="px-tab-mobile" data-px-tab="mobile" aria-selected="false">Mobile</button></div>
-  </div>
-  <button type="button" class="px-diff" role="switch" aria-checked="true" data-px-diff><span class="px-diff-track" aria-hidden="true"></span><span data-px-diff-label>Only features that differ</span></button>
-  <table class="px-table" data-px-table role="tabpanel"></table>
-  <p class="px-hidden-note" data-px-hidden-note></p>
-  <ol class="px-notes" data-px-notes></ol>
- </div>
-</section>
-<section class="brand-story" id="story" aria-label="The story behind Pasero">
-  <div class="story-shell">
-    <div class="story-topline"><span data-en="06 / THE STORY" data-zh="06 / 品牌故事" data-ja="06 / PASERO のストーリー">06 / THE STORY</span><span>PASERO — 雀角</span></div>
-    <div class="story-heading"><p class="story-kicker">SMALL BUT MIGHTY</p><h2 data-en="Made for research.<br><em>Made by a researcher.</em>" data-zh="为科研而生，<em>由科研人创造</em>" data-ja="研究のために、&lt;br&gt;&lt;em&gt;研究者がつくりました&lt;/em&gt;">Made for research.<br><em>Made by a researcher.</em></h2><p class="story-summary">A smaller, more connected workspace — built from the everyday frustrations of research.</p></div>
-    <div class="story-editorial">
-      <figure class="story-bird"><img src="assests/logo-mark-clean.png" alt="Original Pasero sparrow mark" loading="lazy"><figcaption>Pasero / 雀角</figcaption></figure>
-      <div class="story-excerpt"><span class="story-overline">A NOTE FROM THE CREATOR</span><h3 data-en="Less switching.<br>More discovering.<br><em>Maybe more sleep.</em>" data-zh="少一点切换，多一点发现，<em>或许还能多睡一会儿</em>" data-ja="切り替える手間を減らして、&lt;br&gt;発見を増やす。&lt;br&gt;&lt;em&gt;睡眠時間も、少し増えるかも。&lt;/em&gt;">Less switching.<br>More discovering.<br><em>Maybe more sleep.</em></h3><p>Behind the name is a simple reason for making Pasero.</p><button class="story-read" id="story-read" type="button" aria-expanded="false" aria-controls="story-expanded">Read the story <span class="responsive-arrow-glyph" aria-hidden="true">↘</span><svg class="responsive-arrow-svg" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5L19 19M9 19h10V9"/></svg></button></div>
-    </div>
-    <div class="story-expanded" id="story-expanded" hidden>
-      <div class="story-language"><span>THE ORIGINAL STORY</span><div role="group" aria-label="Story language"><button type="button" class="selected" data-story-lang="en" aria-pressed="true">EN</button><button type="button" data-story-lang="zh" aria-pressed="false">中文</button><button type="button" data-story-lang="ja" aria-pressed="false">日本語</button></div></div>
-      <div class="story-full" data-story-content="en">
-        <article><h3>What is Pasero</h3><p>Most researchers use only a small part of Excel, Word, GraphPad Prism, and specialized molecular biology software—but still pay for the whole package and keep moving between apps</p><p>Pasero brings the tools you actually use into one lightweight workspace</p><p>Pasero means “sparrow” in Esperanto. Its Chinese name, 雀角, comes from <cite>The Book of Songs</cite>—and sounds like 缺觉, sleep-deprived</p></article>
-        <article class="story-founder"><figure><img src="assests/author-hong-yang.jpg" alt="Original Pasero creator photograph" loading="lazy"></figure><div><h3>Behind Pasero</h3><p>I’m Hong Yang—born and raised in Zunyi, Guizhou, and chronically short on sleep. I’m currently doing my best to overcome sleep deprivation and finish my PhD</p><p>I built Pasero to reduce the time we spend switching between apps—and save a little more time for sleep. After all, we Guizhou people come from green mountains and clear waters. Beautiful places raise beautiful people, and beautiful people need their sleep</p><p>If you are sleep-deprived too, welcome to Pasero / 雀角</p></div></article>
-      </div>
-      <div class="story-full" data-story-content="zh" hidden>
-        <article><h3>What is Pasero</h3><p>在研究中，我们会使用 Excel、Word、GraphPad Prism 和各种分子生物学软件。高频使用的功能只有几个，却仍要为整套软件付费，还要不断来回切换</p><p>所以我做了 Pasero（雀角），把真正会用到的工具放进同一个轻巧的工作空间</p><p>Pasero 在世界语中意为“麻雀”。“雀角”出自《诗经·召南·行露》：“谁谓雀无角？何以穿我屋？”当然，它也像“缺觉”——科研人熟悉的灵魂状态</p></article>
-        <article class="story-founder"><figure><img src="assests/author-hong-yang.jpg" alt="Original Pasero creator photograph" loading="lazy"></figure><div><h3>Behind Pasero</h3><p>在下杨红，长期缺觉</p><p>土生土长贵州省遵义市人，现在正努力克服缺觉，完成博士学业</p><p>我做 Pasero，是想降低在软件之间切换的频率，省出时间来睡觉。因为我们贵州人，青山绿水出丽人</p><p>如果你也缺觉，欢迎使用 Pasero / 雀角</p></div></article>
-      </div>
-      <div class="story-full" data-story-content="ja" hidden>
-        <article><h3>Pasero とは</h3><p>研究では、Excel、Word、GraphPad Prism、そしてさまざまな分子生物学ソフトを使います。よく使う機能はほんの一部なのに、ソフト一式の料金を払い、アプリの間を何度も行き来しなければなりません。</p><p>そこでつくったのが Pasero（雀角）です。本当に使うツールを、ひとつの軽やかなワークスペースにまとめました。</p><p>Pasero はエスペラント語で「スズメ」。「雀角」は<cite>『詩経』の「召南・行露」</cite>にある「誰がスズメに角がないと言うのか。どうして私の屋根に穴を開けるのか」という一節に由来します。中国語では「缺觉」（寝不足）にも似た響き。研究者にはおなじみの状態です。</p></article>
-        <article class="story-founder"><figure><img src="assests/author-hong-yang.jpg" alt="Pasero の開発者の写真" loading="lazy"></figure><div><h3>Pasero が生まれた理由</h3><p>どうも、楊紅（Hong Yang）です。いつも寝不足です。</p><p>中国・貴州省遵義市で生まれ育ちました。今は寝不足と戦いながら、博士号の取得を目指しています。</p><p>Pasero をつくったのは、アプリを切り替える回数を減らし、そのぶん眠る時間を増やしたかったから。私たち貴州人は「美しい山と水が、美しい人を育てる」と言いますから。</p><p>あなたも寝不足なら、Pasero / 雀角へようこそ。</p></div></article>
-      </div>
-    </div>
-    <div class="story-end"><span>Small but mighty.</span><span>Be simple, be real, keep cool.</span><a href="privacy.html" data-en="Privacy policy" data-zh="隐私政策" data-ja="プライバシーポリシー">Privacy policy</a><span class="site-social" style="display:inline-flex;gap:16px;align-items:center"><a href="https://www.instagram.com/paseroeln/" target="_blank" rel="noopener" aria-label="Pasero on Instagram (@paseroeln)">Instagram</a><a href="https://x.com/paseroeln" target="_blank" rel="noopener" aria-label="Pasero on X (@paseroeln)">X</a></span><a href="#top">Back to top ↑</a></div>
-  </div>
-</section></main>
-<script src="pasero-shots.js?v=6"></script><script src="pasero-carousel.js?v=1"></script>
 <script>
-
-
-/* All previews below reference existing assets in the public Pasero website. */
-const ASSETS='https://cleanyang.github.io/pasero-ELN/assests/';
-const SITE='https://cleanyang.github.io/pasero-ELN/';
-const T=(en,zh,ja)=>[en,zh,ja];
-const PRO=T('Pro','Pro','Pro'),FIVE=T('5 free','免费 5 次','無料 5 回'),PAYG=T('Pay per use','按次计费','従量課金');
-/* Desktop features. Each view names the screenshot slot it shows (see pasero-shots.js). */
-const features=[
- {id:'analysis',label:T('Data Analysis','数据分析','データ解析'),badge:T('Most used','最常用','よく使う'),summary:T('Statistics & charts','统计与图表','統計・グラフ'),
-  title:T('Import data and get a publication-ready figure in one click: bar, box, correlation, survival and more.','导入数据，一键出图','データを取り込むだけで、論文品質の図をワンクリック。棒グラフ、箱ひげ図、相関、生存曲線など。'),
-  desc:T('Analyze general assay, qPCR, and Western blot data, and save charts and statistical results alongside your notes.','从常规实验数据到 qPCR、Western blot 定量分析，图表与统计结果均可随笔记保存','一般的なアッセイから qPCR、Western blot の定量解析まで。グラフと統計結果を実験ノートに保存できます。'),
-  points:[T('Statistical tests and curve fitting are free','统计检验与曲线拟合免费','統計検定とカーブフィッティングは無料'),T('qPCR and Western blot quantification with Pro','qPCR、WB 定量为 Pro 功能','qPCR とウェスタンブロット定量は Pro'),T('Charts and statistics save into your notes','图表与统计随笔记保存','グラフと統計結果をノートに保存')],
-  views:[{id:'oneclick',label:T('One-click figures','一键出图','ワンクリックで図'),shot:'d-analysis-oneclick'}]},
- {id:'presentations',label:T('Presentations','研究汇报','発表資料'),badge:T('Most used','最常用','よく使う'),summary:T('Results to PPTX','从结果到 PPTX','実験結果から PPTX へ'),
-  title:T('Turn your recorded results into lab meeting slides with ease.','用记录的结果，直接做组会汇报','記録した実験結果をもとに、ラボミーティングの資料づくりを手軽に。'),
-  desc:T('Bring together results saved in your experiment notes to create downloadable research presentations.','调取实验笔记中已记录的结果，整理成可下载的研究汇报幻灯片','実験ノートに保存した結果を集めて、ダウンロードできる発表スライドを作成します。'),
-  points:[T('Pick saved results and download a PPTX','选好结果，下载 PPTX','保存した結果を選んで PPTX をダウンロード'),T('5 decks free, unlimited with Pro','免费 5 次，Pro 不限次数','無料は 5 回、Pro は無制限'),T('Pasero AI drafts journal club talks and posters, billed per use','Pasero AI 起草文献汇报与海报，按次计费','Pasero AI が抄読会資料やポスターを下書き（従量課金）')],
-  views:[{id:'slides',label:T('Lab meeting slides','组会汇报','ラボミーティング'),shot:'d-pres-meeting',flag:FIVE},{id:'journal',label:T('Journal club','文献汇报','論文抄読会'),shot:'d-pres-journal',flag:PAYG},{id:'poster',label:T('Poster','海报','ポスター'),shot:'d-pres-poster',flag:PAYG}]},
- {id:'notes',label:T('Notes','实验记录','実験ノート'),summary:T('Experiments & results','实验与结果','実験・結果'),
-  title:T('Start a note four ways: blank, from a protocol, as a restriction digest or as a cell experiment.','四种方式，开始一条记录','白紙、プロトコルテンプレート、制限酵素処理、細胞実験。4 つの方法でノートを始められます。'),
-  desc:T('Track the plasmids, cells, reagents and notes each experiment used. Data analyses, primer designs and Sanger results save into the same note.','追踪每个实验用到的质粒、细胞、试剂和笔记；数据处理、引物设计、Sanger 测序结果也能保存进同一篇笔记','実験ごとに使ったプラスミド・細胞・試薬・ノートを追跡。データ解析、プライマー設計、Sanger の結果も同じノートに保存できます。'),
-  points:[T('Text or table records, with images','文本或表格记录，可附图片','文章または表で記録し、画像も添付'),T('Track every plasmid, cell and reagent you used','追踪用到的每个质粒、细胞和试剂','使ったプラスミド・細胞・試薬をすべて追跡'),T('Export to Word or PDF','导出 Word 或 PDF','Word や PDF に書き出し')],
-  views:[{id:'new',label:T('Four ways to start','四种新建方式','4 つの作成方法'),shot:'d-notes-new'},{id:'cells',label:T('Cell experiment','细胞实验','細胞実験'),shot:'d-notes-cells'},{id:'digest',label:T('Restriction digest','酶切反应','制限酵素処理'),shot:'d-notes-digest'},{id:'resources',label:T('Resource tracking','资源追踪','リソース追跡'),shot:'d-notes-resources'}]},
- {id:'plasmids',label:T('Plasmids','质粒工具','プラスミド'),summary:T('Sequences & molecular tools','序列与分子工具','配列・分子生物学ツール'),
-  title:T('Edit sequences, design primers, compare sequences, and plan restriction digests—all in Plasmids.','序列、引物、比对、酶切，一处完成','配列の編集、プライマー設計、配列比較、制限酵素処理をプラスミド画面で。'),
-  desc:T('Manage plasmids and primers, and set up restriction digests.','管理质粒以及引物，设置酶切反应','プラスミドとプライマーを管理し、制限酵素処理の条件を設定できます。'),
-  points:[T('GenBank import, auto-annotation and map export','GenBank 导入与自动注释','GenBank 取り込み、自動アノテーション、マップ出力'),T('272 enzymes with gel preview and buffer advice','272 种酶，电泳预览与缓冲液推荐','272 種類の酵素、泳動プレビューとバッファー提案'),T('Basic primer design is free; advanced primer design with Pro','基础引物免费，高级引物为 Pro','基本のプライマー設計は無料、高度な設計は Pro')],
-  views:[{id:'library',label:T('Library','质粒库','ライブラリ'),shot:'d-plasmid-library'},{id:'map',label:T('Map and sequence','图谱与序列','マップと配列'),shot:'d-plasmid-map'},{id:'primer',label:T('Primer design','引物设计','プライマー設計'),shot:'d-plasmid-primer'},{id:'sanger',label:T('Sanger alignment','Sanger 比对','サンガー配列比較'),shot:'d-plasmid-sanger',flag:FIVE},{id:'trace',label:T('Where it was used','使用记录','使用履歴'),shot:'d-plasmid-trace'}]},
- {id:'resources',label:T('Database','数据库','データベース'),summary:T('Cells, reagents & protocols','细胞、试剂与 Protocol','細胞・試薬・プロトコル'),
-  title:T('Know what you used—and where.','用过什么、用在哪里，都有迹可循','何を、どこで使ったか。あとからたどれる。'),
-  desc:T('Keep records of your experimental materials and protocols, and trace where they were used.','让实验材料与操作流程各有记录，也能追溯它们出现在何处','実験材料とプロトコルを記録し、どの実験で使ったかまで追跡できます。'),
-  points:[T('Protocol, reagent and cell libraries','方案、试剂和细胞库','プロトコル・試薬・細胞ライブラリ'),T('Passages, freezing, vial counts and passage reminders','传代、冻存与传代提醒','継代、凍結、ストック本数、継代リマインダー'),T('See every experiment a resource was used in','查看资源用在了哪些实验','リソースを使った実験をすべて確認')],
-  views:[{id:'libraries',label:T('Libraries','方案、试剂与细胞库','ライブラリ'),shot:'d-db-libraries'},{id:'culture',label:T('Cell culture tracking','细胞培养追踪','細胞培養トラッキング'),shot:'d-db-culture',flag:T('5 free to start','免费新建 5 次','新規 5 回まで無料')}]},
- {id:'literature',label:T('Literature','文献管理','文献管理'),summary:T('Search, read & annotate','检索、阅读与批注','検索・閲覧・注釈'),
-  title:T('Organize your papers. Read in single-page or two-page view.','管理文献，单页双页随心读','文献をまとめて管理。1ページ表示でも、見開き表示でも。'),
-  desc:T('Find papers, manage PDFs, and record annotations, keeping important literature connected to your research.','检索论文、管理 PDF、记录批注，让重要文献始终留在研究脉络里','論文の検索、PDF の管理、注釈の記録に対応。大切な文献を研究の流れの中に残せます。'),
-  points:[T('Single-page or two-page PDF reading with notes','单页或双页阅读 PDF，可做标注','1 ページ・見開きで PDF を読み、注釈を残す'),T('Term lookup and citation styles','术语解释与引用格式','用語解説と引用形式'),T('Open-access PDFs when available','可获取开放获取 PDF','オープンアクセス PDF を取得')],
-  views:[{id:'library',label:T('Reader','阅读器','リーダー'),shot:'d-lit-library'}]},
- {id:'research-assistant',label:T('Research Assistant','研究助手','研究アシスタント'),summary:T('Connected lab tools','跨模块实验工具','実験ツールを横断して活用'),
-  title:T('A not-so-smart but resourceful local workhorse for finding and writing notes, looking up protocols, calculating GC content, and more.','会查笔记、会算 GC 的本地助手','ノートの検索・書き込み、プロトコル検索、GC含量の計算などをこなす、すごく賢くはないけれど気の利くローカルの作業アシスタント'),
-  desc:T('Ask in natural language to find and organize notes, process sequences, look up protocols and run lab calculations. Confirm changes before they are saved.','用自然语言查找与整理实验记录、处理序列、查询 Protocol、完成实验计算，写入或修改记录前由你确认','いつもの言葉で実験ノートの検索・整理、配列の処理、プロトコルの検索、実験計算を。記録の追加や変更は、あなたが確認してから保存します。'),
-  points:[T('Ask in plain language to find and organize notes','用自然语言查找与整理笔记','いつもの言葉でノートを検索・整理'),T('Look up genes, proteins, terms, cell lines and reagents','检索基因、蛋白、术语、细胞系、试剂','遺伝子・タンパク質・用語・細胞株・試薬を検索'),T('Nothing is saved until you confirm','写入前都由你确认','保存する前に必ず確認')],
-  views:[{id:'notes',label:T('Find and write notes','查找与写入笔记','ノートの検索と書き込み'),shot:'d-ra-notes'},{id:'search',label:T('Public lookup','公共数据库检索','公開データベース検索'),shot:'d-ra-search'}]}
+const SPR={"stu":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAYCAYAAAD+vg1LAAABbElEQVR42mNkIAA+38j6j02cV2MaIz59jMQY+P7VAwZBMQUUeZgYLgsYSXElLoDNcCZchr5/9QDDAFxi2BzCxMDAwPAfCpAl0L1OjBiyOSzIBv7/////l5vZKBp51Kdi9T66OnRzWBgYGBhW9VxnYGBgYAgr0SRoILo8sgXI5jAi21Z7aiUDx1xRBnLAj+TXDM1m4ZAUwcjIyAJjMDAwMNScXPGfgYGBIaXKkiRD57QdZ0A2ByNVlPMfQtGg46LJoOOiiWEQNnF0vUwMNAKM6Gl4Yl8wVoUT9iUxMDAwMBQ4zcMqn1+0FiWjMGLLHIRSBK6kh2wwEzEFi6iqAlY2KYUS3OXoQERF/r+IijyGOK5yhWDpRijnkVS6Ycump66cY2BgYGAw0zFCaEZKtwRLN2yGkqOGiRxDV/Vch5cLxDgADrBF0snLZ/+fvHwWa6QS7eI3dx4yEusIXGoZKQljQhGIN0iweRWXOF0KIQCg4fuqJ8G49gAAAABJRU5ErkJggg==",22,24],"pi":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAYCAYAAAD+vg1LAAABYElEQVR42r2Vv04CQRDGv73cIxxGtDiQo/APFiRY40uY4ANYUFtSopU1j4CJL6GVjQmFJ1oACg0S5B2GQtfs7u3ezUnilN/e/PabyeycQEbEkyHZ9FrlUKTlCQ5wvlxgZ2tbO5ea6wKRx6UrbHDPBZ0vFwmAS7MZ8QCAfkI9MEvnaCrHV4FERC/vr1ri0d6BtXzzO5PjA8DdzRsA4OxyPxNonqsXJDhqCfFkSHlD9tjWUvwVasKdU6FGoVpCoVpi62zwJuGnHX6NpppLqak627E5RuolLqAtx+MsFrWfrt5mLSXndARRSEEUZk4De7tlvbxc2+23vFaTOvUeuoO2pkstvn0Qucet1moSAHQHbXTqvQRU/Ybt2JYg4aZ7AFbnVnAQhVRslDXtuX8PADg+P9X0z6cPXJzsAgCu+48i9YGsxjNRbJRZf5HVeCauRlP6Bgvey1PDdLpRyNnl6v+yhNYAc1LkbDFsgwAAAABJRU5ErkJggg==",22,24]};
+const SHOTS={"m_pl_all": {"en": ["game/m_pl_all.en.jpg?v=1", 1200, 643, 0], "zh": ["game/m_pl_all.zh.jpg?v=1", 1200, 643, 0]}, "m_pl_zhou": {"en": ["game/m_pl_zhou.en.jpg?v=1", 1200, 509, 0], "zh": ["game/m_pl_zhou.zh.jpg?v=1", 1200, 509, 0]}, "m_mat": {"en": ["game/m_mat.en.jpg?v=1", 1200, 413, 0], "zh": ["game/m_mat.zh.jpg?v=1", 1200, 413, 0]}, "m_act": {"en": ["game/m_act.en.jpg?v=1", 1200, 499, 0], "zh": ["game/m_act.zh.jpg?v=1", 1200, 499, 0]}, "m_cons": {"en": ["game/m_cons.en.jpg?v=1", 1200, 432, 0], "zh": ["game/m_cons.zh.jpg?v=1", 1200, 432, 0]}, "m_budget": {"en": ["game/m_budget.en.jpg?v=1", 1200, 691, 0], "zh": ["game/m_budget.zh.jpg?v=1", 1200, 691, 0]}, "m_view": {"en": ["game/m_view.en.jpg?v=1", 1200, 646, 0], "zh": ["game/m_view.zh.jpg?v=1", 1200, 646, 0]}, "m_rec": {"en": ["game/m_rec.en.jpg?v=1", 1200, 691, 0], "zh": ["game/m_rec.zh.jpg?v=1", 1200, 691, 0]}, "s1": {"en": ["game/s1.en.jpg?v=1", 1200, 527, 0], "zh": ["game/s1.zh.jpg?v=1", 1200, 542, 0]}, "pcr1": {"en": ["game/pcr1.en.jpg?v=1", 1200, 675, 0], "zh": ["game/pcr1.zh.jpg?v=1", 1200, 669, 0]}, "pcr2": {"en": ["game/pcr2.en.jpg?v=1", 1200, 766, 0], "zh": ["game/pcr2.zh.jpg?v=1", 1200, 710, 0]}, "pcrm": {"en": ["game/pcrm.en.jpg?v=1", 640, 1308, 1], "zh": ["game/pcrm.zh.jpg?v=1", 640, 1334, 1]}, "gel1": {"en": ["game/gel1.en.jpg?v=1", 1200, 735, 0], "zh": ["game/gel1.zh.jpg?v=1", 1200, 716, 0]}, "gel2": {"en": ["game/gel2.en.jpg?v=1", 1200, 846, 0], "zh": ["game/gel2.zh.jpg?v=1", 1200, 808, 0]}, "gelm": {"en": ["game/gelm.en.jpg?v=1", 640, 1232, 1], "zh": ["game/gelm.zh.jpg?v=1", 640, 1230, 1]}, "cells": {"en": ["game/cells.en.jpg?v=1", 1200, 586, 0], "zh": ["game/cells.zh.jpg?v=1", 1200, 368, 0]}, "track": {"en": ["game/track.en.jpg?v=1", 640, 749, 1], "zh": ["game/track.zh.jpg?v=1", 640, 564, 1]}, "tf1": {"en": ["game/tf1.en.jpg?v=1", 1200, 775, 0], "zh": ["game/tf1.zh.jpg?v=1", 1200, 719, 0]}, "tfm": {"en": ["game/tfm.en.jpg?v=1", 640, 1315, 1], "zh": ["game/tfm.zh.jpg?v=1", 640, 1329, 1]}, "st1": {"en": ["game/st1.en.jpg?v=1", 1200, 653, 0], "zh": ["game/st1.zh.jpg?v=1", 1200, 672, 0]}, "st2": {"en": ["game/st2.en.jpg?v=1", 1200, 796, 0], "zh": ["game/st2.zh.jpg?v=1", 1200, 795, 0]}, "st3": {"en": ["game/st3.en.jpg?v=1", 1200, 917, 0], "zh": ["game/st3.zh.jpg?v=1", 1200, 766, 0]}, "dash": {"en": ["game/dash.en.jpg?v=1", 1200, 811, 0], "zh": ["game/dash.zh.jpg?v=1", 1200, 773, 0]}, "mdata": {"en": ["game/mdata.en.jpg?v=1", 640, 1284, 1]}, "bench": {"en": ["game/bench.en.jpg?v=1", 640, 1284, 1], "zh": ["game/bench.zh.jpg?v=1", 640, 1308, 1]}, "sl1": {"en": ["game/sl1.en.jpg?v=1", 1200, 744, 0], "zh": ["game/sl1.zh.jpg?v=1", 1200, 906, 0]}, "sl2": {"en": ["game/sl2.en.jpg?v=1", 1200, 864, 0], "zh": ["game/sl2.zh.jpg?v=1", 1200, 820, 0]}, "lit": {"en": ["game/lit.en.jpg?v=1", 860, 538, 0]}};const SH=k=>{const e=SHOTS[k];return e?(e[lang==='zh'?'zh':'en']||e.en):null};const KEYS=s=>(s.shot?(Array.isArray(s.shot)?s.shot:[s.shot]):[]).filter(k=>SH(k));
+const C={cream:'#f4f7f3',paper:'#ffffff',ink:'#14241f',green:'#2d5940',gsoft:'#e7f0e9',lav:'#8466bd',lsoft:'#efe9f7',dot:'#b7c6bd',mint:'#bfe0d2',yel:'#f3d86a',line:'#d9e2dc'};
+/* Japanese text, looked up by the Chinese text it stands for */
+const JA={"截图是真实的 Pasero 界面；导师路线里的人名、材料和金额是模拟数据。": "スクリーンショットは実際の Pasero の画面です（一部は英語版）。PI ルートの人名・材料・金額はサンプルデータです。", "往下滑还有截图，点一下可以放大": "下にスクロールすると続きがあります。タップで拡大。","做组会 PPT": "ラボミーティングのスライド", "现在你要做组会 PPT！": "さあ、ラボミーティングのスライドを作ろう！", "明天组会，PPT 还是空的，图也没画。": "ミーティングは明日。スライドは空っぽ、図もまだ。", "Pasero 不仅可以整理你的实验结果，还能提供 icon 让你作图。": "Pasero は実験結果をスライドにまとめるだけでなく、図を描くためのアイコンも用意しています。","哈哈，<br>又一个分子生物学搬砖人<br><span>进入了 Pasero 实验室。</span>":"ははは、また一人、<br>分子生物学の実験戦士が<br><span>Pasero ラボに参上。</span>","开始闯关":"スタート","再来一次":"もう一回","让 Pasero 帮我跳这一段":"この区間は Pasero に任せる","空格 / ↑ / 点画面：跳。紫色的东西从头顶飞过，别跳。":"スペース / ↑ / 画面タップでジャンプ。頭上を飛ぶ紫のものは、跳ばずにやり過ごす。","有声音。手机开着静音键时听不到。":"音が出ます。スマホがマナーモードだと聞こえません。","先选个身份：":"まず、あなたは？","‹ 换个身份":"‹ 立場を選び直す","碰到障碍物后，Pasero 会告诉你怎么解决这个问题。":"障害物にぶつかると、Pasero ならどう解決するかを見せます。","Pasero 怎么解决":"Pasero ならこうする","这张截图还没补":"スクリーンショットは準備中","下载":"ダウンロード","不想玩，直接看全部功能 ›":"遊ばずに全機能を見る ›","点截图可以放大":"スクリーンショットをタップで拡大","演示版。截图是真实的 Pasero 界面。":"デモ版です。スクリーンショットは実際の Pasero の画面（英語版）です。","截图待补":"スクリーンショット準備中","声音：开。点一下关掉":"サウンド：オン。タップでオフ","声音：关。点一下打开":"サウンド：オフ。タップでオン","过关！":"ステージクリア！","Pasero 的做法：":"Pasero のやり方：","其实这几关，Pasero 都能替你跳过去。":"実は、どのステージも Pasero が代わりに跳んでくれます。","下载 Pasero":"Pasero をダウンロード","再玩一遍":"もう一度遊ぶ","数据留在你自己的设备上。":"データは自分のデバイスに残ります。","由一位做实验的研究者开发。":"実験の現場にいる研究者が開発しています。","免费开始。Windows · Mac · 手机":"無料で始められます。Windows · Mac · スマホ","找质粒":"プラスミド探し","先把质粒找出来。":"まずはプラスミドを探し出そう。","问本地助手 Sheedy，一秒找到。":"ローカルアシスタントの Sheedy に聞けば、一瞬で見つかる。","一堆笔记":"ノートの山","现在你要翻找笔记！":"さあ、ノートをひっくり返して探そう！","找笔记有时候就像找对象：池子很大，目标难寻，哈哈。":"ノート探しは恋人探しに似ている。候補は山ほど、本命は見つからない。ははは。","直接问内置的本地助手 Sheedy，一秒找到你的那个 TA。我说的是质粒。":"内蔵のローカルアシスタント Sheedy に聞くだけ。運命の相手が一瞬で見つかります。プラスミドの話ですよ。","哪个冰箱":"どの冷蔵庫？","现在你要找对冰箱！":"さあ、正しい冷蔵庫を当てよう！","−20、−80 还是 4 ℃？在哪一层？":"−20、−80、それとも 4 ℃？ 何段目？","一堆冻存盒":"凍結ボックスの山","现在你要翻冻存盒！":"さあ、凍結ボックスを漁ろう！","做了 1 年分子实验的你，盒子就有十几个。质粒装在哪一个里呢？":"分子実験を 1 年続けたら、ボックスはもう十数個。あのプラスミドはどれに入っている？","盒子里找一管":"箱の中の 1 本","现在你要从盒子里挑出那一管！":"さあ、箱の中からあの 1 本を選び出そう！","找到盒子了，里面是十几个样品。老眼昏花。":"箱は見つかった。中にはサンプルが十数本。目がかすむ。","PCR 和酶切":"PCR と制限酵素処理","那就拿找到的质粒做 PCR 和酶切，来吧！":"見つけたプラスミドで PCR と制限酵素処理だ。さあ行こう！","点质粒或在笔记里加卡片，PCR 和酶切的用量、程序、条带都已就绪。":"プラスミドをタップするか、ノートにカードを追加。PCR と制限酵素処理の分量、プログラム、バンドまで準備済み。","配 PCR":"PCR を組む","现在你要配 PCR！":"さあ、PCR を組もう！","引物又放哪了？扩增程序是什么？模板加多少？产物多大？":"プライマーはどこに置いた？ 増幅プログラムは？ テンプレートはどれだけ入れる？ 産物のサイズは？","在笔记的关联资源里点质粒、选好引物，或者直接在笔记里加一张 PCR 卡片：产物大小、引物、master mix、扩增程序都已就绪。在实验台旁也可以设置反应。":"ノートの関連リソースでプラスミドをタップしてプライマーを選ぶか、ノートに PCR カードを追加するだけ。産物サイズ、プライマー、マスターミックス、増幅プログラムまで準備済み。実験台の横でも反応を設定できます。","酶切验证":"制限酵素で確認","现在你要酶切验证！":"さあ、制限酵素処理で確認しよう！","为了验证酶切、查看笔记，你要打开一堆软件。":"切断の確認とノートの確認のために、ソフトをいくつも開くはめに。","在选好的质粒上直接打开酶切反应，或者在笔记里加一张酶切卡片：master mix、buffer 推荐、电泳条带示例都在面板上。实验台旁照样操作。":"選んだプラスミドからそのまま制限酵素反応を開くか、ノートに制限酵素カードを追加。マスターミックス、おすすめのバッファー、泳動バンドの例がパネルに並びます。実験台の横でも同じように使えます。","细胞实验":"細胞実験","质粒验证好了，接下来做细胞实验！":"プラスミドは確認できた。次は細胞実験！","细胞在哪、养到第几天、转染用多少，Sheedy 和手机都知道。":"細胞はどこか、培養何日目か、トランスフェクションの量は。Sheedy とスマホが全部知っている。","细胞在哪":"細胞はどこ？","现在你要去液氮罐里找细胞！":"さあ、液体窒素タンクから細胞を探そう！","液氮罐第几层第几盒？手已经冻麻了。":"タンクの何段目の何番ボックス？ 手はもうかじかんでいる。","Sheedy 一开口，就知道有没有。":"Sheedy に聞けば、あるかないかすぐ分かる。","养细胞":"細胞を育てる","现在你要养细胞！":"さあ、細胞を育てよう！","今天第几天了？该传代还是换液？":"今日は何日目？ 継代か、培地交換か？","手机上的 Pasero 自动追踪培养周期，提醒传代，记录细胞密度。":"スマホの Pasero が培養の周期を自動で追跡し、継代を知らせ、細胞密度を記録します。","转染":"トランスフェクション","现在你要转染！":"さあ、トランスフェクションだ！","质粒用多少？细胞用多少？哪个转染试剂？哈哈，又要去翻笔记本了吧。":"プラスミドはどれだけ？ 細胞は？ どのトランスフェクション試薬？ ははは、またノートをめくる羽目に。","Sheedy 再次登场，帮你找出转染笔记；经典转染试剂，Pasero 直接算好用量。":"ここでも Sheedy が登場。トランスフェクションのノートを探し出します。定番の試薬なら、Pasero が分量まで計算済み。","处理数据":"データ処理","收集细胞，处理数据！":"細胞を回収して、データ処理！","出手就是出版级图表，统计方法帮你选。":"最初から論文品質の図。統計手法も選んでくれる。","选统计":"統計を選ぶ","现在你要选统计方法、画图！":"さあ、統計手法を選んで図を描こう！","t 检验还是 ANOVA？p = 0.051。":"t 検定？ それとも ANOVA？ p = 0.051。","出手就是出版级图表：常见数据自动识别，推荐统计方法，算好 P 值，SD / SE 不再用错。":"最初から論文品質の図：よくあるデータは自動で認識し、統計手法をおすすめ。P 値も計算済みで、SD と SE をもう取り違えません。","组会汇报":"ラボミーティング","做了这么多实验，该你汇报了。开组会了！":"これだけ実験したら、次は発表の番。ラボミーティングだ！","材料追踪在桌面端，手机上随时查，或者问 Sheedy。":"材料の追跡はデスクトップで。スマホでいつでも確認、または Sheedy に聞く。","老板提问":"ボスの質問","现在老板开始提问了！":"さあ、ボスの質問タイムだ！","老板问你用的哪个质粒、什么引物、之前怎么做的。又要去翻笔记了吧，哈哈哈，手心都冒汗了。":"どのプラスミド？ プライマーは？ 前はどうやった？ とボスが聞く。またノートをめくる羽目に。ははは、手のひらに汗が。","桌面端就有材料追踪；打开手机快速查看，或者问问 Sheedy。":"デスクトップに材料の追跡があります。スマホでさっと確認するか、Sheedy に聞いてください。","一堆文献":"論文の山","现在你要啃文献！":"さあ、論文を読み込もう！","下载了 40 篇，读了 2 篇的摘要。":"40 本ダウンロードして、読んだのは 2 本のアブストだけ。","在 Pasero 里读文献、搜索、记阅读笔记。":"Pasero の中で論文を読み、検索し、読書ノートを残せます。","检查库存":"在庫チェック","先看看实验室里还有什么。":"まず、研究室に何が残っているか見てみよう。","成员的质粒、细胞、试剂、引物、方案都汇到你的库里，谁用了什么一行看清。":"メンバーのプラスミド、細胞、試薬、プライマー、プロトコルがあなたのライブラリに集まる。誰が何を使ったかは 1 行で分かる。","查找毕业生质粒给新进研究室的本科生":"新しく入った学部生のために、卒業生のプラスミドを探す","你发了一封邮件给已经毕业两年的博士生。":"2 年前に修了した博士課程の卒業生に、メールを 1 通送った。","煎熬等待邮件中。":"返信待ち。じりじりする。","不用等邮件：成员共享过的质粒都在你的库里，每一条都写着来自谁、哪天同步的。":"メールを待つ必要はありません。メンバーが共有したプラスミドはすべてあなたのライブラリにあり、誰から・いつ同期したかが 1 件ずつ書いてあります。","毕业生回你了":"卒業生から返信が来た","现在该你去翻找毕业生留下的样品了！":"今度はあなたが、卒業生の残したサンプルを漁る番！","样品太多了，有些记号也是模糊的。":"サンプルが多すぎる。ラベルの字もところどころ消えかけている。","在质粒页按成员筛选，这位毕业生共享过的质粒都列在那儿；材料追踪里写着放在哪。需要的可以复制一份成你自己的。":"プラスミドのページをメンバーで絞り込めば、その卒業生が共有したプラスミドが並びます。保管場所は材料の追跡に書いてあります。必要なものは自分用にコピーできます。","你找到了质粒，让本科生拿去做细胞实验":"プラスミドが見つかり、学部生に細胞実験を任せた","细胞培养基没有了！也没人提前说一声！":"培地がない！ 誰も前もって言ってくれなかった！","最后一瓶是谁用完的？没人说得清。":"最後の 1 本を使い切ったのは誰？ 誰にも分からない。","材料追踪：培养基这一行写着谁用过、大约用了多少、最近一次什么时候用。用量是估算，写明了请核对。":"材料の追跡：培地の行に、誰が使ったか、だいたいどれだけ使ったか、最後に使ったのはいつかが書いてあります。使用量は推定で、確認が必要なことも明記しています。","学生进度":"学生の進み具合","库存清楚了，看看学生们这个月做了什么。":"在庫は把握できた。今月、学生たちは何をしていた？","Pasero 自动检验数据，给出合理统计方式。":"Pasero がデータを自動でチェックし、適切な統計手法を提案します。","本科生三周了还没做完细胞实验":"学部生の細胞実験が 3 週間たっても終わらない","你脸一黑，又要去追进度了，可是你想当个好人呐！":"顔が曇る。また進捗を催促しないと。優しい先生でいたいのに！","原来本科生做了，只是忘记跟你汇报了。":"実は学部生はやっていた。報告を忘れていただけ。","成员动态：选这位成员和月份，这个月做了哪些实验、各做了几天都列着，不用开口催。":"メンバーの動き：そのメンバーと月を選ぶと、今月どの実験を何日やったかが並びます。催促しなくて済みます。","跟本科生一起 debug":"学部生と一緒にデバッグ","新生把统计方法选错了，也忘记了转染时的细胞汇合度。":"新入生は統計手法を間違え、トランスフェクション時のコンフルエンシーも忘れていた。","汇合度当时没记，现在谁也想不起来了。":"コンフルエンシーは当時記録していない。今となっては誰も思い出せない。","出图时 Pasero 先检验数据，再推荐合适的统计方法；转染时的汇合度记在细胞记录里，回头能查到。":"図を作るとき、Pasero はまずデータをチェックし、適切な統計手法をおすすめします。トランスフェクション時のコンフルエンシーは細胞の記録に残るので、あとから確認できます。","补耗材":"消耗品の補充","进度看完了。枪头还够吗？":"進み具合は確認した。チップは足りている？","耗材还剩多少、大概哪天用完、上次什么价，都记着。":"消耗品の残り、だいたいいつ切れるか、前回の価格まで記録されている。","枪头没了":"チップ切れ","现在你要数还剩几盒枪头！":"さあ、チップがあと何箱あるか数えよう！","周五晚上，1000 µL 的枪头用完了。":"金曜の夜、1000 µL のチップが尽きた。","耗材页：现在还有多少、一包一般用多久、估计哪天用完。估不出来就写「估不出」，不乱猜。":"消耗品のページ：今の残り、1 パックがふつうどれだけもつか、いつ頃なくなるかの見込み。見積もれないときは「見積もれない」と書き、当てずっぽうは言いません。","下单":"発注","现在你要下单补货！":"さあ、発注して補充しよう！","上次买的是哪个货号？多少钱来着？":"前回買ったのはどの型番？ いくらだったっけ？","记一笔购买：同一个货号自动对上库里的条目，带出上次的价格。到货时填个位置，直接进库。":"購入を記録：同じ型番ならライブラリの項目に自動で結びつき、前回の価格が出てきます。届いたら保管場所を入れるだけで在庫に入ります。","看经费":"研究費の確認","东西买了。课题还剩多少钱？":"発注は済んだ。この課題の予算はあといくら？","每个课题的预算、已花、已下单未到、还剩，原件都在。":"課題ごとの予算、使用済み、発注済み未着、残額。原本もそろっている。","找订单":"注文書を探す","现在你要翻订单和单据！":"さあ、注文書と伝票を探そう！","那份订单在邮箱、U 盘，还是聊天记录里？":"あの注文書はメール？ USB メモリ？ それともチャットの履歴？","每笔购买都能附上原件（PDF 或图片），原样存在你的电脑上，不联网。":"購入ごとに原本（PDF または画像）を添付できます。そのままあなたのパソコンに保存され、ネットには出ません。","还剩多少":"残りはいくら","现在你要算课题还剩多少钱！":"さあ、課題の残額を計算しよう！","表格里的「还剩」和你心里的「还剩」，不是同一个数。":"表の「残額」と、頭の中の「残額」は、同じ数字ではない。","每个课题：预算、已花、已下单未到、还剩。没填金额的不当成 0，单独数出来。这是实验室自己的台账，正式数字以学校财务为准。":"課題ごとに、予算、使用済み、発注済み未着、残額。金額が未入力のものは 0 として数えず、別に数えます。これは研究室の手元の台帳で、正式な数字は大学の経理が基準です。","我是学生":"学生です","找质粒、做实验、处理数据、组会汇报":"プラスミド探し、実験、データ処理、ラボミーティング","学生的一天":"学生の一日","今天你的目标：找到质粒，做 PCR 和细胞实验，处理数据，然后组会汇报！点击开始闯关！":"今日の目標：プラスミドを見つけ、PCR と細胞実験をして、データを処理し、ラボミーティングで発表！ スタートを押して始めよう！","找质粒 → PCR 和酶切 → 转染细胞 → 处理数据 → 组会。每一步都接着上一步。":"プラスミド探し → PCR と制限酵素処理 → トランスフェクション → データ処理 → ラボミーティング。どの一歩も、前の一歩につながっている。","我是导师":"PI です","查库存、跟进学生进度、管耗材和经费":"在庫の確認、学生の進み具合、消耗品と研究費の管理","导师的一天":"PI の一日","今天你的目标：检查库存，跟进学生的实验进度，补耗材，再看看课题还剩多少钱！点击开始闯关！":"今日の目標：在庫を確認し、学生の実験の進み具合を追い、消耗品を補充して、課題の予算があといくらか確かめる！ スタートを押して始めよう！","成员共享 → 库存 → 学生进度 → 耗材 → 经费。账和数据都留在你的电脑上。":"メンバーの共有 → 在庫 → 学生の進み具合 → 消耗品 → 研究費。台帳もデータも、あなたのパソコンに残ります。","实验室版（试用）和普通版是同一个安装包，装好后在「设置 › 实验室版（试用）」里打开。":"研究室版（試用）は通常版と同じインストーラーです。インストール後、「設定 › 研究室版（試用）」でオンにしてください。"};
+let lang=(()=>{try{const v=localStorage.getItem('coolab-language');if(v==='zh'||v==='ja'||v==='en')return v}catch(e){}for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'])){const x=String(l||'').toLowerCase();if(x.startsWith('zh'))return 'zh';if(x.startsWith('ja'))return 'ja';if(x.startsWith('en'))return 'en'}return 'en'})();const keepLang=()=>{try{localStorage.setItem('coolab-language',lang)}catch(e){}};const L=x=>Array.isArray(x)?(lang==='zh'?x[0]:lang==='ja'?(JA[x[0]]||x[1]):x[1]):x;
+const T={
+  h1:[`哈哈，<br>又一个分子生物学搬砖人<br><span>进入了 Pasero 实验室。</span>`,`Another molecular biology grunt<br><span>walks into the Pasero lab.</span>`],
+  start:['开始闯关','Start'],again:['再来一次','Try again'],help:['让 Pasero 帮我跳这一段','Let Pasero take this part'],
+  hint:['空格 / ↑ / 点画面：跳。紫色的东西从头顶飞过，别跳。','Space / ↑ / tap: jump. Purple things fly overhead. Do not jump.'],
+  sndhint:['有声音。手机开着静音键时听不到。','It has sound. A phone on silent stays silent.'],
+  pick:['先选个身份：','First, who are you?'],back:['‹ 换个身份','‹ Pick the other role'],rule:['碰到障碍物后，Pasero 会告诉你怎么解决这个问题。','When you hit something, Pasero shows you how it solves that problem.'],inp:['Pasero 怎么解决','How Pasero solves it'],todo:['这张截图还没补','Screenshot to be added'],  dl:['下载','Download'],skip:['不想玩，直接看全部功能 ›','Not playing? See every feature ›'],zoomtip:['点截图可以放大','Tap the screenshot to enlarge'],zoomtip2:['往下滑还有截图，点一下可以放大','Scroll for more screenshots. Tap to enlarge.'],
+  demo:['截图是真实的 Pasero 界面；导师路线里的人名、材料和金额是模拟数据。','Screenshots are the real Pasero app; the names, materials and amounts in the PI route are sample data.'],
+  stage:n=>lang==='zh'?`第 ${n} 关`:lang==='ja'?`ステージ ${n}`:`Stage ${n}`,
+  jumpn:(i,name)=>lang==='zh'?`第 ${i} 跳 · ${name}`:lang==='ja'?`ジャンプ ${i} · ${name}`:`Jump ${i} · ${name}`,
+  shotsoon:['截图待补','Screenshot to come'],
+  sndOn:['声音：开。点一下关掉','Sound on. Tap to turn off'],sndOff:['声音：关。点一下打开','Sound off. Tap to turn on'],
+  score:(m,g)=>lang==='zh'?`${m} m · GG ${g} 次`:lang==='ja'?`${m} m · GG ${g} 回`:`${m} m · ${g} GG`,
+  cleared:['过关！','Cleared!'],pasero:['Pasero 的做法：','With Pasero: '],
+  fin:n=>lang==='zh'?(n?`通关。你 GG 了 ${n} 次。`:'通关，一次没倒。厉害。'):lang==='ja'?(n?`クリア。GG は ${n} 回でした。`:'クリア、一度も倒れず。お見事。'):(n?`Done. You hit GG ${n} time${n>1?'s':''}.`:'Done, without a single GG. Impressive.'),
+  fin2:['其实这几关，Pasero 都能替你跳过去。','Pasero can jump every one of them for you.'],
+  get:['下载 Pasero','Download Pasero'],replay:['再玩一遍','Play again'],
+  t1:['数据留在你自己的设备上。','Your data stays on your device.'],t2:['由一位做实验的研究者开发。','Made by a researcher who runs experiments.'],t3:['免费开始。Windows · Mac · 手机','Free to start. Windows · Mac · phone'],
+};
+const ST_STU=[
+ {n:['找质粒','Find the plasmid'],intro:['先把质粒找出来。','First, find the plasmid.'],sum:['问本地助手 Sheedy，一秒找到。','Ask Sheedy, the local assistant. Found in a second.'],segs:[
+  {n:['一堆笔记','Tons of notes'],now:['现在你要翻找笔记！','Now dig through your notes!'],pool:['book','books','papers'],gg:[['找笔记有时候就像找对象：池子很大，目标难寻，哈哈。','Finding a note is like dating: big pool, hard to find the one. Haha.']],shot:'s1',cap:['直接问内置的本地助手 Sheedy，一秒找到你的那个 TA。我说的是质粒。','Ask Sheedy, the built-in local assistant, and find The One in a second. The plasmid, I mean.']},
+  {n:['哪个冰箱','Which freezer'],now:['现在你要找对冰箱！','Now find the right freezer!'],pool:['fridge','box'],gap:1.25,gg:[['−20、−80 还是 4 ℃？在哪一层？','−20, −80 or 4 °C? Which shelf?']],shot:'s1',cap:['直接问内置的本地助手 Sheedy，一秒找到你的那个 TA。我说的是质粒。','Ask Sheedy, the built-in local assistant, and find The One in a second. The plasmid, I mean.']},
+  {n:['一堆冻存盒','Stacks of freezer boxes'],now:['现在你要翻冻存盒！','Now go through the freezer boxes!'],pool:['box','boxes','box'],gg:[['做了 1 年分子实验的你，盒子就有十几个。质粒装在哪一个里呢？','One year of cloning and you own a dozen boxes. Which one holds the plasmid?']],shot:'s1',cap:['直接问内置的本地助手 Sheedy，一秒找到你的那个 TA。我说的是质粒。','Ask Sheedy, the built-in local assistant, and find The One in a second. The plasmid, I mean.']},
+  {n:['盒子里找一管','One tube in the box'],now:['现在你要从盒子里挑出那一管！','Now pick that one tube out of the box!'],pool:['tube','tubes','rack'],gg:[['找到盒子了，里面是十几个样品。老眼昏花。','Found the box. A dozen samples inside. Your eyes give up.']],shot:'s1',cap:['直接问内置的本地助手 Sheedy，一秒找到你的那个 TA。我说的是质粒。','Ask Sheedy, the built-in local assistant, and find The One in a second. The plasmid, I mean.']}]},
+ {n:['PCR 和酶切','PCR and digest'],intro:['那就拿找到的质粒做 PCR 和酶切，来吧！','Now take that plasmid to PCR and a digest. Let\'s go!'],sum:['点质粒或在笔记里加卡片，PCR 和酶切的用量、程序、条带都已就绪。','From the plasmid or a card in your note: amounts, program and bands are ready.'],segs:[
+  {n:['配 PCR','Set up PCR'],now:['现在你要配 PCR！','Now set up the PCR!'],pool:['strip','tubes','cycler'],fly:.12,flyType:'tip',gg:[['引物又放哪了？扩增程序是什么？模板加多少？产物多大？','Where are the primers? What program? How much template? How big is the product?']],shot:['pcr1','pcr2','pcrm'],cap:['在笔记的关联资源里点质粒、选好引物，或者直接在笔记里加一张 PCR 卡片：产物大小、引物、master mix、扩增程序都已就绪。在实验台旁也可以设置反应。','Tap the plasmid in your note\'s linked resources and pick primers, or add a PCR card to the note: product size, primers, master mix and program are ready. You can set it up at the bench too.']},
+  {n:['酶切验证','Check by digest'],now:['现在你要酶切验证！','Now check it with a digest!'],pool:['gel','gel2','tube'],fly:.12,flyType:'tip',gg:[['为了验证酶切、查看笔记，你要打开一堆软件。','To check a digest and read your notes, you open a pile of apps.']],shot:['gel1','gel2','gelm'],cap:['在选好的质粒上直接打开酶切反应，或者在笔记里加一张酶切卡片：master mix、buffer 推荐、电泳条带示例都在面板上。实验台旁照样操作。','Open a digest right from the plasmid, or add a digest card to the note: master mix, buffer advice and the expected gel are on one panel. Works at the bench too.']}]},
+ {n:['细胞实验','Cell experiments'],intro:['质粒验证好了，接下来做细胞实验！','The plasmid checks out. On to the cells!'],sum:['细胞在哪、养到第几天、转染用多少，Sheedy 和手机都知道。','Where the cells are, what day it is, how much to transfect: Sheedy and your phone know.'],segs:[
+  {n:['细胞在哪','Where are the cells'],now:['现在你要去液氮罐里找细胞！','Now find the cells in the liquid nitrogen tank!'],pool:['tank','box'],gap:1.2,gg:[['液氮罐第几层第几盒？手已经冻麻了。','Which rack, which box? Your hand is already numb.']],shot:'cells',cap:['Sheedy 一开口，就知道有没有。','Ask Sheedy and you know whether you have them.']},
+  {n:['养细胞','Culture'],now:['现在你要养细胞！','Now keep the cells growing!'],pool:['dish','dishes','flask'],gg:[['今天第几天了？该传代还是换液？','What day is it? Passage, or just feed?']],shot:'track',cap:['手机上的 Pasero 自动追踪培养周期，提醒传代，记录细胞密度。','Pasero on your phone tracks each culture, reminds you to passage and records confluency.']},
+  {n:['转染','Transfection'],now:['现在你要转染！','Now transfect!'],pool:['dish','tube','dishes'],fly:.3,flyType:'ring',gg:[['质粒用多少？细胞用多少？哪个转染试剂？哈哈，又要去翻笔记本了吧。','How much plasmid? How many cells? Which reagent? Haha, back to the notebook.']],shot:['tf1','tfm'],cap:['Sheedy 再次登场，帮你找出转染笔记；经典转染试剂，Pasero 直接算好用量。','Sheedy again: it finds your transfection note. For the classic reagents, Pasero works out the amounts.']}]},
+ {n:['处理数据','Handle the data'],intro:['收集细胞，处理数据！','Harvest the cells and handle the data!'],sum:['出手就是出版级图表，统计方法帮你选。','Publication-grade figures, with the test picked for you.'],segs:[
+  {n:['选统计','Pick the test'],now:['现在你要选统计方法、画图！','Now pick the test and draw the figure!'],pool:['bars','bar','bars'],fly:.2,flyType:'pval',gg:[['t 检验还是 ANOVA？p = 0.051。','t-test or ANOVA? p = 0.051.']],shot:['st1','st2','st3'],cap:['出手就是出版级图表：常见数据自动识别，推荐统计方法，算好 P 值，SD / SE 不再用错。','Publication-grade figures from the start: common data recognised, a test recommended, P values computed, no more mixing up SD and SE.']}]},
+ {n:['组会汇报','Lab meeting'],intro:['做了这么多实验，该你汇报了。开组会了！','All those experiments. Your turn to present. Lab meeting!'],sum:['材料追踪在桌面端，手机上随时查，或者问 Sheedy。','Material tracking on the desktop, a quick look on your phone, or ask Sheedy.'],segs:[
+  {n:['老板提问','The PI asks'],now:['现在老板开始提问了！','Now the PI starts asking!'],pool:['book','chart','books'],fly:.2,flyType:'mail',gg:[['老板问你用的哪个质粒、什么引物、之前怎么做的。又要去翻笔记了吧，哈哈哈，手心都冒汗了。','The PI asks which plasmid, which primers, how you did it before. Back to the notebook, haha. Sweaty palms.']],shot:['dash','mdata','bench'],cap:['桌面端就有材料追踪；打开手机快速查看，或者问问 Sheedy。','Material tracking is on the desktop. Check on your phone, or just ask Sheedy.']},
+  {n:['做组会 PPT','Lab meeting slides'],now:['现在你要做组会 PPT！','Now build the lab meeting slides!'],pool:['chart','papers','bars'],fly:.25,flyType:'mail',gg:[['明天组会，PPT 还是空的，图也没画。','Lab meeting is tomorrow. The slides are empty and the figure is not drawn.']],shot:['sl1','sl2'],cap:['Pasero 不仅可以整理你的实验结果，还能提供 icon 让你作图。','Pasero not only organises your results into slides, it also gives you icons to draw your figures.']}]},
 ];
-const tabs=document.getElementById('feature-tabs'),media=document.getElementById('feature-media'),viewTabs=document.getElementById('panel-tags'),pointList=document.getElementById('panel-points');let selected=0,selectedView=0;
-function setFeatureText(el,en,zh,ja){
- el.setAttribute('data-en',en);el.setAttribute('data-zh',zh);
- if(ja!==undefined)el.setAttribute('data-ja',ja);else el.removeAttribute('data-ja');
- el.textContent=window.PaseroI18n?window.PaseroI18n.translate(en,zh,ja):en;
-}
-features.forEach((f,i)=>{
- const btn=document.createElement('button');btn.type='button';btn.className='feature-tab';btn.id='ft-'+f.id;btn.role='tab';btn.setAttribute('aria-controls','feature-panel');
- btn.innerHTML=`<span class="number">${String(i+1).padStart(2,'0')}</span><span><strong></strong>${f.badge?'<span class="tab-badge"></span>':''}<small></small><ul class="tab-points"></ul></span><span class="arrow" aria-hidden="true">↗︎</span>`;
- setFeatureText(btn.querySelector('strong'),...f.label);
- setFeatureText(btn.querySelector('small'),...f.summary);
- if(f.badge)setFeatureText(btn.querySelector('.tab-badge'),...f.badge);
- // The key points live with the selected feature in this list, so the stage keeps a clean caption.
- btn.querySelector('.tab-points').replaceChildren(...f.points.map(p=>{const li=document.createElement('li');setFeatureText(li,...p);return li}));
- btn.addEventListener('click',()=>setFeature(i,true));
- btn.addEventListener('keydown',e=>{
-  if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();setFeature((i+1)%features.length,true);tabs.children[selected].focus()}
-  else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();setFeature((i+features.length-1)%features.length,true);tabs.children[selected].focus()}
- });tabs.appendChild(btn);
-});
-function setFeatureView(index){
- const f=features[selected];selectedView=index;
- [...viewTabs.children].forEach((el,n)=>{const on=n===index;el.setAttribute('aria-selected',String(on));el.tabIndex=on?0:-1});
- const active=viewTabs.children[index];media.setAttribute('role','tabpanel');media.setAttribute('aria-labelledby',active.id);
- window.PaseroShots.fill(media,f.views[index].shot);
-}
-function renderFeatureViewTabs(f){
- viewTabs.replaceChildren();viewTabs.classList.add('feature-subtabs');
- viewTabs.setAttribute('role','tablist');viewTabs.setAttribute('aria-labelledby','feature-status');viewTabs.setAttribute('aria-orientation','horizontal');
- f.views.forEach((view,index)=>{
-  const btn=document.createElement('button');btn.type='button';btn.className='feature-subtab';btn.id='fv-'+f.id+'-'+view.id;btn.role='tab';btn.setAttribute('aria-controls','feature-media');
-  const label=document.createElement('span');setFeatureText(label,...view.label);btn.appendChild(label);
-  if(view.flag){const flag=document.createElement('span');flag.className='feature-flag';setFeatureText(flag,...view.flag);btn.appendChild(flag)}
-  btn.addEventListener('click',()=>setFeatureView(index));
-  btn.addEventListener('keydown',event=>{
-   let target=index;const n=f.views.length;
-   if(event.key==='ArrowRight')target=(index+1)%n;
-   else if(event.key==='ArrowLeft')target=(index+n-1)%n;
-   else if(event.key==='Home')target=0;
-   else if(event.key==='End')target=n-1;
-   else return;
-   event.preventDefault();setFeatureView(target);viewTabs.children[target].focus();
-  });viewTabs.appendChild(btn);
- });setFeatureView(0);
-}
-function setFeature(i){
- selected=i;selectedView=0;const f=features[i];
- [...tabs.children].forEach((el,n)=>{const on=n===i;el.setAttribute('aria-selected',String(on));el.tabIndex=on?0:-1});
- document.getElementById('feature-panel').setAttribute('aria-labelledby','ft-'+f.id);
- const number=String(i+1).padStart(2,'0'),total=String(features.length).padStart(2,'0');
- setFeatureText(document.getElementById('feature-status'),`${number} · ${f.label[0].toUpperCase()}`,`${number} · ${f.label[1]}`,`${number} · ${f.label[2]}`);
- setFeatureText(document.getElementById('panel-index'),`FEATURE ${number} / ${total}`,`功能 ${number} / ${total}`,`機能 ${number} / ${total}`);
- setFeatureText(document.getElementById('panel-title'),...f.title);
- setFeatureText(document.getElementById('panel-desc'),...f.desc);
- pointList.replaceChildren(...f.points.map(p=>{const li=document.createElement('li');setFeatureText(li,...p);return li}));
- renderFeatureViewTabs(f);
-}
-tabs.setAttribute('aria-orientation','vertical');
-setFeature(0);
-/* Phone: the same features as a swipe carousel. */
-window.PaseroCarousel.mount(document.getElementById('feature-carousel'),{label:T('Desktop features','桌面端功能','デスクトップの機能'),groups:features.map(f=>({name:f.label,line:f.summary,points:f.points,views:f.views}))});
-
-// Lightweight interactive guide to mobile tools.
-const mobileFeatureDescriptions=[
-  "Keep a quick record of the experiment while you're at the bench.",
-  "Carry plasmid sequences and associated information with your notes.",
-  "Find the reagents you need and keep their context close to your experiment.",
-  "Check cell information and capture culture history with Cell Track.",
-  "Read papers, browse your literature library, and discover open research.",
-  "Use Seek to search public life-science data and save useful results."
+const ST_PI=[
+ {n:['检查库存','Check the stock'],intro:['先看看实验室里还有什么。','First, see what the lab still has.'],sum:['成员的质粒、细胞、试剂、引物、方案都汇到你的库里，谁用了什么一行看清。','Members\' plasmids, cells, reagents, primers and protocols land in your library. Who used what, one row each.'],segs:[
+  {n:['查找毕业生质粒给新进研究室的本科生','Find a graduate\'s plasmid for the new undergrad'],now:['你发了一封邮件给已经毕业两年的博士生。','You email a PhD student who graduated two years ago.'],pool:['clock','papers','clock'],fly:.35,flyType:'mail',gg:[['煎熬等待邮件中。','Waiting for the reply. Painfully.']],shot:['m_pl_all'],cap:['不用等邮件：成员共享过的质粒都在你的库里，每一条都写着来自谁、哪天同步的。','No waiting for email: every plasmid a member shared is in your library, with who it came from and when it synced.']},
+  {n:['毕业生回你了','The graduate replied'],now:['现在该你去翻找毕业生留下的样品了！','Now it is your turn to dig through what they left behind!'],pool:['boxes','rack','box'],gap:1.2,gg:[['样品太多了，有些记号也是模糊的。','Too many samples, and some labels have faded.']],shot:['m_pl_zhou'],cap:['在质粒页按成员筛选，这位毕业生共享过的质粒都列在那儿；材料追踪里写着放在哪。需要的可以复制一份成你自己的。','Filter the plasmid page by member: everything this graduate shared is listed, and material tracking says where it is kept. Copy what you need into your own.']},
+  {n:['你找到了质粒，让本科生拿去做细胞实验','Plasmid found. The undergrad takes it to the cells'],now:['细胞培养基没有了！也没人提前说一声！','The culture medium is gone! And nobody said a word!'],pool:['bottle','flask','bottles'],gg:[['最后一瓶是谁用完的？没人说得清。','Who finished the last bottle? Nobody can say.']],shot:['m_mat'],cap:['材料追踪：培养基这一行写着谁用过、大约用了多少、最近一次什么时候用。用量是估算，写明了请核对。','Material tracking: the medium has its own row. Who used it, roughly how much, when it was last used. Amounts are estimates and say so.']}]},
+ {n:['学生进度','Student progress'],intro:['库存清楚了，看看学生们这个月做了什么。','Stock is clear. Now, what did the students do this month?'],sum:['Pasero 自动检验数据，给出合理统计方式。','Pasero checks the data and suggests a sensible test.'],segs:[
+  {n:['本科生三周了还没做完细胞实验','Three weeks, and the cell experiment is still not done'],now:['你脸一黑，又要去追进度了，可是你想当个好人呐！','Your face darkens. Time to chase progress again. But you wanted to be the nice one!'],pool:['book','chart','books'],fly:.3,flyType:'chat',gg:[['原来本科生做了，只是忘记跟你汇报了。','The undergrad did do it. They just forgot to tell you.']],shot:['m_act'],cap:['成员动态：选这位成员和月份，这个月做了哪些实验、各做了几天都列着，不用开口催。','Member activity: pick the member and the month. Which experiments they ran, and on how many days, is all listed. No chasing.']},
+  {n:['跟本科生一起 debug','Debugging with the undergrad'],now:['新生把统计方法选错了，也忘记了转染时的细胞汇合度。','The newcomer picked the wrong test, and forgot the confluency at transfection.'],pool:['bars','dish','chart'],fly:.2,flyType:'pval',gg:[['汇合度当时没记，现在谁也想不起来了。','Nobody wrote the confluency down. Now nobody remembers.']],shot:['st1','track'],cap:['出图时 Pasero 先检验数据，再推荐合适的统计方法；转染时的汇合度记在细胞记录里，回头能查到。','When drawing the figure, Pasero checks the data first and then recommends a suitable test. Confluency at transfection is kept in the cell record, so you can look it up later.']}]},
+ {n:['补耗材','Restock'],intro:['进度看完了。枪头还够吗？','Progress checked. Enough tips left?'],sum:['耗材还剩多少、大概哪天用完、上次什么价，都记着。','What is left, roughly when it runs out, what it cost last time: all on record.'],segs:[
+  {n:['枪头没了','Out of tips'],now:['现在你要数还剩几盒枪头！','Now count the tip boxes that are left!'],pool:['tipbox','tipboxes','strip'],fly:.15,flyType:'tip',gg:[['周五晚上，1000 µL 的枪头用完了。','Friday night. The 1000 µL tips just ran out.']],shot:['m_cons'],cap:['耗材页：现在还有多少、一包一般用多久、估计哪天用完。估不出来就写「估不出」，不乱猜。','Consumables: what is left, how long a pack usually lasts, when it should run out. If it cannot tell, it says so instead of guessing.']},
+  {n:['下单','Place the order'],now:['现在你要下单补货！','Now place the order!'],pool:['parcel','parcels','tipbox'],gg:[['上次买的是哪个货号？多少钱来着？','Which catalog number was it last time? And how much?']],shot:['m_rec'],cap:['记一笔购买：同一个货号自动对上库里的条目，带出上次的价格。到货时填个位置，直接进库。','Record a purchase: the same catalog number matches the item in your library and brings up the last price. On arrival, add a location and it is in stock.']}]},
+ {n:['看经费','Check the budget'],intro:['东西买了。课题还剩多少钱？','Order placed. How much is left on the grant?'],sum:['每个课题的预算、已花、已下单未到、还剩，原件都在。','Per grant: budget, spent, ordered but not arrived, remaining. The original documents are kept.'],segs:[
+  {n:['找订单','Find the order'],now:['现在你要翻订单和单据！','Now hunt for the orders and receipts!'],pool:['receipt','papers','receipts'],fly:.2,flyType:'mail',gg:[['那份订单在邮箱、U 盘，还是聊天记录里？','Is that order in your inbox, on a USB stick, or in a chat?']],shot:['m_view'],cap:['每笔购买都能附上原件（PDF 或图片），原样存在你的电脑上，不联网。','Attach the original (PDF or image) to each purchase. It is stored as is on your computer, offline.']},
+  {n:['还剩多少','How much is left'],now:['现在你要算课题还剩多少钱！','Now work out how much is left on the grant!'],pool:['coins','bars','chart'],gg:[['表格里的「还剩」和你心里的「还剩」，不是同一个数。','The "remaining" in your spreadsheet and the one in your head are different numbers.']],shot:['m_budget'],cap:['每个课题：预算、已花、已下单未到、还剩。没填金额的不当成 0，单独数出来。这是实验室自己的台账，正式数字以学校财务为准。','Per grant: budget, spent, ordered but not arrived, remaining. A missing amount is not counted as 0; it is listed separately. This is the lab\'s own ledger; the official numbers are your institution\'s.']}]},
 ];
-document.querySelectorAll('[data-mobile-feature]').forEach(btn=>btn.addEventListener('click',()=>{
-  document.querySelectorAll('[data-mobile-feature]').forEach(b=>b.classList.toggle('is-active',b===btn));
-  document.getElementById('mobile-feature-desc').textContent=mobileFeatureDescriptions[Number(btn.dataset.mobileFeature)];
-}));
-// Never pass off placeholder artwork as a product screenshot.
-document.querySelectorAll('img[data-real-shot]').forEach(img=>{
-  const fail=()=>{const d=document.createElement('div');d.className='shot-fallback';d.innerHTML='<strong>'+ (img.dataset.realShot==='mobile'?'Pasero Mobile':'Pasero Desktop') +'</strong><small>真实产品截图未能加载。连接网络后可查看官网原图；此处是明确标注的占位区域，不是模拟产品 UI。</small>';img.replaceWith(d)};
-  img.addEventListener('error',fail);
-  if(img.complete&&!img.naturalWidth)fail();
-});
-
-const storyRead=document.getElementById('story-read');const storyExpanded=document.getElementById('story-expanded');
-storyRead.addEventListener('click',()=>{const open=storyRead.getAttribute('aria-expanded')!=='true';storyRead.setAttribute('aria-expanded',String(open));storyExpanded.hidden=!open;storyRead.firstChild.textContent=open?'Close the story ':'Read the story ';window.PaseroI18n?.refresh();});
-document.querySelectorAll('[data-story-lang]').forEach(button=>button.addEventListener('click',()=>{const lang=button.dataset.storyLang;document.querySelectorAll('[data-story-lang]').forEach(b=>{b.classList.toggle('selected',b===button);b.setAttribute('aria-pressed',String(b===button));});document.querySelectorAll('[data-story-content]').forEach(el=>el.hidden=el.dataset.storyContent!==lang); }));
+const ROLE={
+ stu:{hero:'stu',st:ST_STU,name:['我是学生','I am a student'],does:['找质粒、做实验、处理数据、组会汇报','Find the plasmid, run experiments, handle data, present'],day:['学生的一天','A student\'s day'],
+  goal:['今天你的目标：找到质粒，做 PCR 和细胞实验，处理数据，然后组会汇报！点击开始闯关！','Today: find the plasmid, run PCR and cell experiments, handle the data, then present at lab meeting. Hit start!'],
+  loop:['找质粒 → PCR 和酶切 → 转染细胞 → 处理数据 → 组会。每一步都接着上一步。','Plasmid → PCR and digest → transfection → data → lab meeting. Each step picks up where the last one ended.'],dl:'download.html'},
+ pi:{hero:'pi',st:ST_PI,name:['我是导师','I am a PI'],does:['查库存、跟进学生进度、管耗材和经费','Check stock, follow students, manage consumables and budget'],day:['导师的一天','A PI\'s day'],
+  goal:['今天你的目标：检查库存，跟进学生的实验进度，补耗材，再看看课题还剩多少钱！点击开始闯关！','Today: check the stock, follow your students\' progress, restock, then see how much is left on the grant. Hit start!'],
+  loop:['成员共享 → 库存 → 学生进度 → 耗材 → 经费。账和数据都留在你的电脑上。','Members share → stock → progress → consumables → budget. The ledger and the data stay on your computer.'],
+  lab:['实验室版（试用）和普通版是同一个安装包，装好后在「设置 › 实验室版（试用）」里打开。','The lab edition (trial) is the same installer. Turn it on in Settings › Lab edition (trial).'],dl:'download.html#lab-edition'},
+};
+let ST=ST_STU;
+const SEG=()=>ST[G.stage].segs[G.seg];
+/* ---------- sound: square-wave blips made in the browser, no files ---------- */
+const SND={on:true,ctx:null,log:[]};
+try{SND.on=localStorage.getItem('pasero-run-sound')!=='0'}catch(e){}
+function audio(){if(!SND.on)return null;const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;
+  try{if(!SND.ctx){SND.ctx=new A();SND.out=SND.ctx.createGain();SND.out.gain.value=.9;SND.out.connect(SND.ctx.destination)}if(SND.ctx.state!=='running')SND.ctx.resume()}catch(e){return null}return SND.ctx}
+/* phones only let a page make sound from inside a tap: wake the sound up on every tap or key until it runs */
+function unlock(){if(!SND.on||SND.awake)return;const a=audio();if(!a)return;try{const b=a.createBufferSource();b.buffer=a.createBuffer(1,1,22050);b.connect(a.destination);b.start(0)}catch(e){}if(a.state==='running')SND.awake=true}
+['touchend','pointerup','click','keydown'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{SND.awake=false});
+function tone(f,at,d,o){const a=audio();if(!a)return;o=o||{};try{const os=a.createOscillator(),g=a.createGain(),t=a.currentTime+at,v=o.v||.2;os.type=o.w||'square';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+d*.6);g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(g);g.connect(SND.out);os.start(t);os.stop(t+d+.03)}catch(e){}}
+const seq=(notes,d,gap,o)=>notes.forEach((f,i)=>f&&tone(f,i*gap,d,o));
+const SFX={
+  start:()=>seq([392,523,659,784],.09,.08),
+  jump:()=>tone(294,0,.14,{to:620,v:.17}),
+  seg:()=>seq([659,988],.09,.08),
+  clear:()=>seq([523,659,784,1047,0,784,1047],.11,.09),
+  gg:()=>{seq([392,311,262],.11,.11);tone(196,.33,.34,{to:82,v:.22})},
+  zap:()=>tone(1320,0,.08,{to:520,w:'triangle',v:.3}),
+  fin:()=>{seq([523,523,523,659,784,659,784],.12,.12);tone(1047,.84,.5,{v:.2});tone(523,.84,.5,{w:'triangle',v:.25})},
+};
+function sfx(n){SND.log.push(n);if(SND.on)SFX[n]()}
+/* ---------- pixel drawing ---------- */
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let W=220,H=150,GY=110,SC=2;
+const R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
+const GLY={A:['.###.','#...#','#####','#...#','#...#'],T:['#####','..#..','..#..','..#..','..#..'],G:['.####','#....','#..##','#...#','.###.'],C:['.####','#....','#....','#....','.####']};
+function glyph(ch,x,y,c){GLY[ch].forEach((r,j)=>[...r].forEach((p,i)=>{if(p==='#')R(x+i,y+j,1,1,c)}))}
+function tubeAt(x,y,liq){R(x,y,6,2,C.lav);R(x+1,y+2,4,11,C.ink);R(x+2,y+2,2,10,C.paper);R(x+2,y+7,2,5,liq||C.lsoft);R(x+2,y+13,2,1,C.ink)}
+function fileAt(x,y){R(x,y,11,14,C.ink);R(x+1,y+1,9,12,C.paper);R(x+1,y+1,9,3,C.green);R(x+3,y+6,5,1,C.dot);R(x+3,y+8,5,1,C.dot);R(x+3,y+10,3,1,C.dot)}
+function baseAt(x,y,ch,c){R(x,y,9,10,C.ink);R(x+1,y+1,7,8,c);glyph(ch,x+2,y+2,C.paper)}
+const OB={
+ tube:{w:6,h:14,d:(x,y)=>tubeAt(x,y)},
+ tubes:{w:22,h:14,d:(x,y)=>{tubeAt(x,y);tubeAt(x+8,y,C.gsoft);tubeAt(x+16,y)}},
+ box:{w:18,h:12,d:(x,y)=>{R(x,y,18,12,C.ink);R(x+1,y+1,16,10,C.mint);R(x+1,y+4,16,1,C.ink);R(x+5,y+6,8,3,C.paper)}},
+ strip:{w:26,h:9,d:(x,y)=>{R(x,y,26,2,C.ink);for(let i=0;i<4;i++){R(x+1+i*6.5,y+2,5,6,C.ink);R(x+2+i*6.5,y+2,3,5,C.lsoft)}}},
+ cycler:{w:20,h:17,d:(x,y)=>{R(x,y+3,20,14,C.ink);R(x+2,y,16,4,C.green);R(x+3,y+6,9,5,C.gsoft);R(x+14,y+6,3,2,C.lav);R(x+14,y+10,3,2,C.paper)}},
+ base:{w:9,h:10,d:(x,y,o)=>baseAt(x,y,o.s[0],o.k?C.green:C.lav)},
+ base2:{w:19,h:10,d:(x,y,o)=>{baseAt(x,y,o.s[0],C.green);baseAt(x+10,y,o.s[1],C.lav)}},
+ basestack:{w:9,h:20,d:(x,y,o)=>{baseAt(x,y,o.s[0],C.lav);baseAt(x,y+10,o.s[1],C.green)}},
+ file:{w:11,h:14,d:(x,y)=>fileAt(x,y)},
+ files:{w:16,h:18,d:(x,y)=>{fileAt(x+5,y);fileAt(x,y+4)}},
+ folder:{w:18,h:12,d:(x,y)=>{R(x,y+2,18,10,C.ink);R(x+1,y,7,3,C.ink);R(x+1,y+3,16,8,C.yel);R(x+2,y+1,5,2,C.yel)}},
+ papers:{w:16,h:9,d:(x,y)=>{for(let i=0;i<3;i++){R(x+i,y+i*3,14,3,C.ink);R(x+i+1,y+i*3,12,2,C.paper)}}},
+ clock:{w:13,h:13,d:(x,y)=>{R(x+3,y,7,13,C.ink);R(x,y+3,13,7,C.ink);R(x+1,y+1,11,11,C.ink);R(x+3,y+2,7,9,C.paper);R(x+2,y+3,9,7,C.paper);R(x+6,y+3,1,4,C.lav);R(x+6,y+6,3,1,C.lav)}},
+ book:{w:12,h:16,d:(x,y,o)=>{R(x,y,12,16,C.ink);R(x+1,y+1,10,14,o.k?C.green:C.lav);R(x+3,y+4,6,3,C.paper);for(let i=0;i<5;i++)R(x,y+2+i*3,1,1,C.paper)}},
+ books:{w:16,h:21,d:(x,y)=>{[[0,C.lav],[7,C.green],[14,C.yel]].forEach(([dy,c],i)=>{R(x+(i%2),y+dy,15,7,C.ink);R(x+(i%2)+1,y+dy+1,13,5,c);R(x+(i%2)+10,y+dy+1,2,5,C.paper)})}},
+ fridge:{w:16,h:28,d:(x,y)=>{R(x,y,16,28,C.ink);R(x+1,y+1,14,26,C.paper);R(x+1,y+10,14,1,C.ink);R(x+12,y+4,1,4,C.ink);R(x+12,y+13,1,6,C.ink);R(x+3,y+3,2,2,C.mint);R(x+6,y+5,2,2,C.mint);R(x+1,y+25,14,2,C.dot)}},
+ boxes:{w:18,h:22,d:(x,y)=>{OB.box.d(x,y+10);R(x+1,y,16,11,C.ink);R(x+2,y+1,14,9,C.lsoft);R(x+2,y+4,14,1,C.ink);R(x+6,y+6,6,2,C.paper)}},
+ rack:{w:30,h:14,d:(x,y)=>{for(let i=0;i<4;i++)tubeAt(x+i*8,y,i%2?C.gsoft:C.lsoft)}},
+ gel:{w:22,h:18,d:(x,y)=>{R(x,y,22,18,C.ink);[[3,3,4],[3,6,4],[3,9,4],[3,12,4],[3,15,4],[9,5,4],[15,8,4],[15,13,4]].forEach(([dx,dy,w])=>R(x+dx,y+dy,w,1,C.paper));R(x+9,y+5,4,1,C.lav)}},
+ gel2:{w:16,h:13,d:(x,y)=>{R(x,y,16,13,C.ink);[[2,2],[2,5],[2,8],[2,10],[8,4],[8,9]].forEach(([dx,dy])=>R(x+dx,y+dy,4,1,C.paper))}},
+ tank:{w:18,h:26,d:(x,y)=>{R(x+5,y,8,5,C.ink);R(x+6,y+1,6,3,C.dot);R(x+2,y+5,14,3,C.ink);R(x,y+8,18,18,C.ink);R(x+1,y+9,16,16,C.line);R(x+3,y+12,3,10,C.paper);R(x+9,y+14,6,4,C.mint)}},
+ dish:{w:20,h:6,d:(x,y)=>{R(x,y,20,6,C.ink);R(x+1,y+1,18,2,C.paper);R(x+1,y+3,18,2,C.lsoft)}},
+ dishes:{w:20,h:16,d:(x,y)=>{OB.dish.d(x,y);OB.dish.d(x,y+5);OB.dish.d(x,y+10)}},
+ flask:{w:24,h:12,d:(x,y)=>{R(x+18,y+3,6,6,C.ink);R(x+19,y+4,4,4,C.lav);R(x,y,19,12,C.ink);R(x+1,y+1,17,10,C.paper);R(x+1,y+7,17,4,C.lsoft)}},
+ bar:{w:9,h:26,d:(x,y)=>{R(x+4,y,1,8,C.ink);R(x+2,y,5,1,C.ink);R(x,y+6,9,20,C.ink);R(x+1,y+7,7,19,C.lav)}},
+ bars:{w:22,h:27,d:(x,y)=>{R(x+3,y,16,1,C.ink);R(x+3,y,1,3,C.ink);R(x+18,y,1,3,C.ink);R(x+10,y+2,2,2,C.lav);R(x,y+12,8,15,C.ink);R(x+1,y+13,6,14,C.dot);R(x+14,y+5,8,22,C.ink);R(x+15,y+6,6,21,C.lav)}},
+ chart:{w:18,h:15,d:(x,y)=>{R(x,y,18,15,C.ink);R(x+1,y+1,16,13,C.paper);R(x+3,y+8,3,5,C.dot);R(x+7,y+4,3,9,C.lav);R(x+11,y+6,3,7,C.green)}},
+ journal:{w:13,h:18,d:(x,y,o)=>{R(x,y,13,18,C.ink);R(x+1,y+1,11,16,o.k?C.lav:C.green);R(x+2,y+2,9,3,C.paper);R(x+3,y+3,7,1,C.ink);R(x+2,y+7,9,7,C.yel);R(x+2,y+15,6,1,C.paper)}},
+ journals:{w:20,h:17,d:(x,y)=>{[[0,C.green],[6,C.lav],[11,C.yel]].forEach(([dy,c],i)=>{R(x+(i%2)*2,y+dy,18,6,C.ink);R(x+(i%2)*2+1,y+dy+1,16,4,c);R(x+(i%2)*2+3,y+dy+2,8,1,C.paper)})}},
+ ring:{w:11,h:11,fly:1,d:(x,y)=>{[[3,0,5,1],[1,1,2,1],[8,1,2,1],[0,3,1,5],[10,3,1,5],[1,9,2,1],[8,9,2,1],[3,10,5,1],[1,2,1,1],[9,2,1,1],[1,8,1,1],[9,8,1,1]].forEach(a=>R(x+a[0],y+a[1],a[2],a[3],C.lav));R(x+3,y,3,1,C.green)}},
+ pval:{w:20,h:7,fly:1,d:(x,y)=>{R(x,y,20,7,C.lav);R(x+2,y+2,1,4,C.paper);R(x+3,y+2,2,1,C.paper);R(x+3,y+4,2,1,C.paper);R(x+5,y+3,1,1,C.paper);R(x+8,y+2,3,1,C.paper);R(x+8,y+4,3,1,C.paper);R(x+13,y+2,5,3,C.paper)}},
+ tip:{w:16,h:5,fly:1,d:(x,y)=>{R(x,y+1,6,3,C.lav);R(x+6,y+1,6,2,C.lav);R(x+12,y+2,4,1,C.lav);R(x,y,2,5,C.ink)}},
+ read:{w:22,h:8,fly:1,d:(x,y)=>{const hs=[3,6,2,7,4,6,3,5,7,2,5];hs.forEach((h,i)=>R(x+i*2,y+8-h,2,h,i%3?C.lav:C.green))}},
+ bottle:{w:9,h:16,d:(x,y)=>{R(x+2,y,5,3,C.ink);R(x+3,y+1,3,2,C.green);R(x,y+3,9,13,C.ink);R(x+1,y+4,7,11,C.paper);R(x+1,y+8,7,4,C.lsoft);R(x+2,y+9,4,1,C.lav)}},
+ bottles:{w:20,h:16,d:(x,y)=>{OB.bottle.d(x,y);OB.bottle.d(x+11,y)}},
+ tipbox:{w:18,h:13,d:(x,y)=>{R(x,y,18,13,C.ink);R(x+1,y+1,16,4,C.lav);R(x+1,y+6,16,6,C.paper);for(let i=0;i<5;i++){R(x+2+i*3,y+7,2,2,C.dot);R(x+2+i*3,y+10,2,1,C.dot)}}},
+ tipboxes:{w:18,h:24,d:(x,y)=>{OB.tipbox.d(x,y+11);OB.tipbox.d(x,y)}},
+ parcel:{w:17,h:14,d:(x,y)=>{R(x,y,17,14,C.ink);R(x+1,y+1,15,12,C.yel);R(x+7,y+1,3,12,C.paper);R(x+2,y+8,4,3,C.paper)}},
+ parcels:{w:18,h:22,d:(x,y)=>{OB.parcel.d(x,y+8);R(x+6,y,12,9,C.ink);R(x+7,y+1,10,7,C.yel);R(x+11,y+1,2,7,C.paper)}},
+ receipt:{w:10,h:17,d:(x,y)=>{R(x,y,10,16,C.ink);R(x+1,y+1,8,14,C.paper);R(x+2,y+3,6,1,C.dot);R(x+2,y+5,6,1,C.dot);R(x+2,y+7,4,1,C.dot);R(x+2,y+10,6,2,C.lav);R(x,y+16,2,1,C.ink);R(x+4,y+16,2,1,C.ink);R(x+8,y+16,2,1,C.ink)}},
+ receipts:{w:16,h:19,d:(x,y)=>{OB.receipt.d(x+6,y);OB.receipt.d(x,y+2)}},
+ coins:{w:14,h:12,d:(x,y)=>{for(let i=0;i<4;i++){R(x+(i%2),y+i*3,13,3,C.ink);R(x+(i%2)+1,y+i*3,11,2,C.yel);R(x+(i%2)+3,y+i*3,3,1,C.paper)}}},
+ chat:{w:16,h:9,fly:1,d:(x,y)=>{R(x,y,16,7,C.lav);R(x+3,y+7,3,2,C.lav);R(x+3,y+3,2,2,C.paper);R(x+7,y+3,2,2,C.paper);R(x+11,y+3,2,2,C.paper)}},
+ mail:{w:15,h:10,fly:1,d:(x,y)=>{R(x,y,15,10,C.ink);R(x+1,y+1,13,8,C.paper);for(let i=0;i<6;i++){R(x+1+i,y+1+i*.7,1,1,C.lav);R(x+13-i,y+1+i*.7,1,1,C.lav)}R(x+7,y+5,1,1,C.lav)}},
+};
+const hero=new Image();hero.src=SPR.stu[0];
+function drawHero(x,y,frame,dead){
+  ctx.save();
+  if(dead){ctx.translate(Math.round(x)+12,Math.round(y)+22);ctx.rotate(Math.PI/2);ctx.drawImage(hero,-11,-12)}
+  else{ctx.drawImage(hero,Math.round(x),Math.round(y));
+    if(frame===1){R(x+7,y+23,2,1,C.cream)}else if(frame===2){R(x+13,y+23,2,1,C.cream)}}
+  ctx.restore();
+}
+/* ---------- game ---------- */
+const P={x:26,y:GY-24,vy:0,on:true};
+const G={mode:'idle',role:null,stage:0,seg:0,dist:0,total:0,speed:92,obs:[],next:150,assist:false,usedP:[0,0,0,0,0],deaths:0,t:0,bannerT:0,puffs:[]};
+const LEN=520;
+function resetStage(assist,keep){G.dist=0;G.obs=[];G.next=120;G.assist=!!assist;if(assist)G.usedP[G.stage]=1;if(!keep)G.speed=92+G.stage*7+G.seg*4;P.y=GY-24;P.vy=0;P.on=true;G.mode='run';hideOver();const s=SEG();
+  if(assist)showBanner(`<span class="p">${L(T.pasero)}${L(s.cap)}</span>`,99);else hideBanner();ui()}
+function showShot(){}
+function renderGG(){const s=SEG(),ks=KEYS(s),sh=ks.length;
+  showOver(`<div class="ggrow"><span class="gg">GG</span><span class="line">${L(G.ggLine)}</span></div>
+  <div class="cap"><small>${L(T.inp)}</small>${L(s.cap)}</div>
+  <div class="shotbox" id="shotbox">${sh?ks.map(k=>{const e=SH(k);return `<img${e[3]?' class="m"':''} src="${e[0]}" width="${e[1]}" height="${e[2]}" alt="${L(s.cap)}">`}).join(''):`<div class="todo">${L(T.todo)}</div>`}</div>
+  ${sh?`<div class="tip">${L(sh>1?T.zoomtip2:T.zoomtip)}</div>`:''}
+  <div class="btns"><button class="btn" id="again">${L(T.again)}</button><button class="btn l" id="help">${L(T.help)}</button></div>`);
+  const sb=document.getElementById('shotbox');sb.onclick=()=>sb.classList.toggle('zoom');
+  document.getElementById('again').onclick=e=>{e.stopPropagation();resetStage(false)};document.getElementById('help').onclick=e=>{e.stopPropagation();resetStage(true)}}
+function spawn(){
+  const s=SEG();let type;
+  if(s.fly&&Math.random()<s.fly&&G.dist>150)type=s.flyType;else type=s.pool[Math.floor(Math.random()*s.pool.length)];
+  const o=OB[type],seq='ATGC';
+  G.obs.push({type,x:W+4,w:o.w,h:o.h,y:o.fly?GY-29-o.h:GY-o.h,fly:!!o.fly,k:Math.random()<.5,s:[seq[Math.floor(Math.random()*4)],seq[Math.floor(Math.random()*4)]]});
+  const minGap=G.speed*.78*(s.gap||1)+o.w;G.next=minGap+Math.random()*G.speed*.75;
+}
+function setRole(r){G.role=r;if(r){ST=ROLE[r].st;hero.src=SPR[ROLE[r].hero][0]}G.mode='idle';G.stage=0;G.seg=0;G.dist=0;G.total=0;G.deaths=0;G.obs=[];G.puffs=[];G.usedP=ST.map(()=>0);P.y=GY-24;P.vy=0;P.on=true;hideBanner();ui()}
+function jump(){if(G.mode==='idle'){if(G.role)start();return}if(G.mode==='run'&&P.on){P.vy=-292;P.on=false;sfx('jump')}}
+function start(){G.stage=0;G.seg=0;G.total=0;G.deaths=0;G.usedP=ST.map(()=>0);sfx('start');resetStage(false)}
+function gg(){sfx('gg');G.mode='gg';G.deaths++;const s=SEG();G.ggLine=s.gg[Math.floor(Math.random()*s.gg.length)];renderGG();ui()}
+function clearStage(){const st=ST[G.stage];
+  if(G.seg<st.segs.length-1){G.seg++;sfx('seg');resetStage(false,true);return}
+  sfx('clear');
+  G.mode='banner';G.bannerT=2.4;showBanner(`<b>${L(T.cleared)} ${T.stage(G.stage+1)} · ${L(st.n)}</b><span class="p">${L(T.pasero)}${L(st.sum)}</span>`,2.4);ui()}
+function stageShots(st){const seen={};return `<div class="fshots">${st.segs.map(g=>{const ks=KEYS(g);if(ks.length){return ks.map(k=>{if(seen[k])return '';seen[k]=1;return `<button class="fshot" data-shot="${k}" aria-label="${L(g.cap)}"><img src="${SH(k)[0]}" alt=""></button>`}).join('')}return `<div class="fshot soon"><b>${L(g.n)}</b>${L(T.shotsoon)}</div>`}).join('')}</div>`}
+function lightbox(key){const sh=SH(key);if(!sh)return;const d=document.createElement('div');d.className='lb';d.innerHTML=`<img src="${sh[0]}" alt="">`;d.onclick=e=>{e.stopPropagation();d.remove()};d.addEventListener('pointerdown',e=>e.stopPropagation());document.body.appendChild(d)}
+function finish(){G.mode='done';hideBanner();
+  showOver(`<h2>${T.fin(G.deaths)}</h2><div class="sub">${L(T.fin2)}</div><ol>${ST.map(s=>`<li><b>${L(s.n)}</b><span>${L(s.sum)}</span>${stageShots(s)}</li>`).join('')}</ol><p class="loopline">${L(ROLE[G.role].loop)}</p>${ROLE[G.role].lab?`<p class="labnote">${L(ROLE[G.role].lab)}</p>`:''}<div class="btns"><a class="btn" href="${ROLE[G.role].dl}">${L(T.get)}</a><button class="btn o" id="replay">${L(T.replay)}</button><button class="btn o" id="other">${L(T.back)}</button><a class="btn o" href="features.html">${L(T.skip)}</a></div><div class="trust"><span>${L(T.t1)}</span><span>${L(T.t2)}</span><span>${L(T.t3)}</span></div>`,'fin');
+  document.querySelectorAll('.fshot[data-shot]').forEach(b=>b.onclick=e=>{e.stopPropagation();lightbox(b.dataset.shot)});
+  document.getElementById('replay').onclick=e=>{e.stopPropagation();start()};document.getElementById('other').onclick=e=>{e.stopPropagation();sfx('seg');setRole(null)};ui()}
+let bannerLeft=0;
+function showBanner(html,sec){const b=document.getElementById('banner');b.innerHTML=html;b.hidden=false;bannerLeft=sec}
+function hideBanner(){document.getElementById('banner').hidden=true;bannerLeft=0}
+function showOver(html,cls){const b=document.getElementById('overbox');b.className='card '+(cls||'');b.innerHTML=html;document.getElementById('over').hidden=false;document.getElementById('frame').classList.add('blur');document.getElementById('over').scrollTop=0}
+function hideOver(){document.getElementById('over').hidden=true;document.getElementById('frame').classList.remove('blur')}
+function step(dt){
+  G.t+=dt;
+  if(bannerLeft>0&&bannerLeft<90){bannerLeft-=dt;if(bannerLeft<=0&&G.mode==='run')hideBanner()}
+  if(G.mode==='banner'){G.bannerT-=dt;scroll(dt);physics(dt);if(G.bannerT<=0){if(G.stage>=ST.length-1){sfx('fin');finish()}else{G.stage++;G.seg=0;resetStage(false)}}return}
+  if(G.mode!=='run')return;
+  G.speed+=dt*2.2;scroll(dt);physics(dt);
+  G.dist+=G.speed*dt;G.total+=G.speed*dt;
+  if(G.dist<LEN-50){G.next-=G.speed*dt;if(G.next<=0)spawn()}
+  for(const o of G.obs){
+    if(G.assist&&!o.zap&&o.x-P.x<52){o.zap=1;sfx('zap');G.puffs.push({x:o.x+o.w/2,y:o.y+o.h/2,t:0})}
+    if(o.zap)continue;
+    const px=P.x+5,py=P.y+3,pw=12,ph=20;
+    if(px<o.x+o.w-1&&px+pw>o.x+1&&py<o.y+o.h-1&&py+ph>o.y+1){gg();return}
+  }
+  if(G.dist>=LEN&&!G.obs.some(o=>o.x+o.w>P.x&&!o.zap))clearStage();
+}
+function scroll(dt){for(const o of G.obs)o.x-=G.speed*dt;G.obs=G.obs.filter(o=>o.x+o.w>-6);for(const p of G.puffs)p.t+=dt;G.puffs=G.puffs.filter(p=>p.t<.5)}
+function physics(dt){if(!P.on){P.vy+=880*dt;P.y+=P.vy*dt;if(P.y>=GY-24){P.y=GY-24;P.vy=0;P.on=true}}}
+function draw(){
+  R(0,0,W,H,C.cream);
+  const off=(G.total*.25)%40;for(let x=-off;x<W;x+=40){R(x+8,GY-96+((x+off)%80<40?0:14),10,2,C.line);R(x+26,GY-58,6,2,C.line)}
+  R(0,GY+2,W,H-GY,C.gsoft);R(0,GY,W,2,C.ink);const g2=(G.total)%14;for(let x=-g2;x<W;x+=14){R(x,GY+5,5,1,C.dot);R(x+8,GY+9,3,1,C.dot)}
+  if(G.assist&&G.mode==='run'){R(P.x+22,P.y+10,30,1,C.lav);R(P.x+22,P.y+12,24,1,C.lsoft)}
+  for(const o of G.obs){if(o.zap){ctx.globalAlpha=.28}OB[o.type].d(o.x,o.y,o);ctx.globalAlpha=1}
+  for(const p of G.puffs){const r=4+p.t*26;ctx.globalAlpha=1-p.t*2;R(p.x-r,p.y,r*2,1,C.lav);R(p.x,p.y-r,1,r*2,C.lav);R(p.x-2,p.y-2,5,5,C.green);ctx.globalAlpha=1}
+  const running=G.mode==='run'||G.mode==='banner';
+  const fr=running&&P.on?1+(Math.floor(G.t*9)%2):0;
+  drawHero(P.x,P.y-(G.mode==='idle'&&Math.floor(G.t*2)%2?1:0),fr,G.mode==='gg');
+}
+let last=0;function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;step(dt);draw();if(G.mode==='run'&&Math.floor(G.t*5)!==Math.floor((G.t-dt)*5))ui(true);requestAnimationFrame(loop)}
+function fit(){const f=document.getElementById('frame');const w=f.clientWidth,h=f.clientHeight;SC=w>=1000?3:2;const oG=GY;W=Math.max(160,Math.ceil(w/SC));H=Math.max(120,Math.ceil(h/SC));GY=Math.round(H*.7);cv.width=W;cv.height=H;ctx.imageSmoothingEnabled=false;const d=GY-oG;P.y+=d;P.x=Math.max(26,Math.round(W*.12));for(const o of G.obs)o.y+=d;for(const p of G.puffs)p.y+=d}
+/* ---------- ui ---------- */
+function ui(light){
+  document.getElementById('score').textContent=T.score(Math.floor(G.total/20),G.deaths);
+  const st=document.getElementById('stages');
+  st.style.visibility=G.role?'':'hidden';
+  if(!light||!st.children.length){st.style.setProperty('--n',ST.length);st.innerHTML=ST.map((s,i)=>`<li><i></i>${L(s.n)}</li>`).join('')}
+  [...st.children].forEach((li,i)=>{const p=i<G.stage||G.mode==='done'?100:i===G.stage&&G.mode!=='idle'?Math.min(100,(G.seg+Math.min(1,G.dist/LEN))/ST[i].segs.length*100):0;li.firstChild.style.setProperty('--p',p+'%');li.className=(i===G.stage&&G.mode!=='done'?'cur ':'')+(G.usedP[i]?'pas':'')});
+  if(light)return;
+  document.documentElement.lang=lang;
+  document.getElementById('dl').textContent=L(T.dl);document.getElementById('skip').textContent=L(T.skip);
+  const on=!(G.mode==='idle'||G.mode==='done');document.getElementById('stname').innerHTML=on?`<span style="white-space:nowrap">${T.stage(G.stage+1)} ·</span> <span style="white-space:nowrap">${L(ST[G.stage].n)}</span>`:'';document.getElementById('stintro').textContent=on?L(ST[G.stage].intro):'';
+  const nw=document.getElementById('now'),showNow=G.mode==='run';nw.hidden=!showNow;
+  if(showNow){const k=G.stage+'.'+G.seg+lang;document.getElementById('nowk').textContent=T.jumpn(G.seg+1,L(SEG().n));document.getElementById('nowt').textContent=L(SEG().now);if(nw.dataset.k!==k){nw.dataset.k=k;nw.classList.remove('pop');void nw.offsetWidth;nw.classList.add('pop')}}
+  const sb=document.getElementById('snd');sb.setAttribute('aria-pressed',SND.on);sb.setAttribute('aria-label',L(SND.on?T.sndOn:T.sndOff));sb.title=L(SND.on?T.sndOn:T.sndOff);
+  document.getElementById('lang-zh').setAttribute('aria-pressed',lang==='zh');document.getElementById('lang-en').setAttribute('aria-pressed',lang==='en');document.getElementById('lang-ja').setAttribute('aria-pressed',lang==='ja');
+  if(G.mode==='idle'&&!G.role){showOver(`<h1>${L(T.h1)}</h1><div class="line" style="flex:none">${L(T.pick)}</div><div class="roles">${['stu','pi'].map(r=>`<button class="role" data-role="${r}"><img src="${SPR[ROLE[r].hero][0]}" alt="">${L(ROLE[r].name)}<small>${L(ROLE[r].does)}</small></button>`).join('')}</div><div class="sub">${L(T.demo)}</div>`,'s');document.querySelectorAll('.role').forEach(b=>b.onclick=e=>{e.stopPropagation();sfx('seg');setRole(b.dataset.role)})}
+  if(G.mode==='idle'&&G.role){const ro=ROLE[G.role];showOver(`<div class="who"><img src="${SPR[ro.hero][0]}" alt="">${L(ro.day)}</div><div class="line" style="flex:none">${L(ro.goal)}</div><div class="sub" style="font-size:14px">${L(T.rule)}</div><button class="btn" id="go">${L(T.start)}</button><div class="sub">${L(T.hint)}</div><div class="sub">${L(T.sndhint)}</div><button class="linkbtn" id="back">${L(T.back)}</button>`,'s');document.getElementById('go').onclick=e=>{e.stopPropagation();start()};document.getElementById('back').onclick=e=>{e.stopPropagation();setRole(null)}}
+  if(G.mode==='gg'&&document.getElementById('over').dataset.l!==lang)renderGG();
+  document.getElementById('over').dataset.l=lang;
+}
+addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){if(e.target.closest&&e.target.closest('button,a'))return;e.preventDefault();if(G.mode==='gg'){resetStage(false)}else if(G.mode!=='done')jump()}});
+document.getElementById('frame').addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.over'))return;e.preventDefault();jump()});
+document.getElementById('snd').onclick=e=>{e.stopPropagation();SND.on=!SND.on;try{localStorage.setItem('pasero-run-sound',SND.on?'1':'0')}catch(err){}if(SND.on)sfx('seg');ui()};
+document.getElementById('lang-zh').onclick=()=>{lang='zh';keepLang();ui();if(G.mode==='done')finish()};document.getElementById('lang-en').onclick=()=>{lang='en';keepLang();ui();if(G.mode==='done')finish()};document.getElementById('lang-ja').onclick=()=>{lang='ja';keepLang();ui();if(G.mode==='done')finish()};
+addEventListener('resize',fit);document.addEventListener('visibilitychange',()=>{last=performance.now()});
+window.__G=G;window.__P=P;window.__SND=SND;
+fit();ui();requestAnimationFrame(loop);
 </script>
-<script src="pasero-ja.js?v=20261108-tools"></script><script src="pasero-i18n.js?v=20261108-tools"></script><script src="pricing-2026.js?v=4"></script><script src="pasero-flow.js?v=3"></script></body></html>
-
-
-
-
-
-
-
-
+<noscript><p style="padding:24px;font:16px sans-serif">Pasero is a lab notebook for molecular and cell biology. <a href="features.html">See every feature</a> · <a href="download.html">Download</a></p></noscript>
+<script src="source-tag.js?v=1"></script>
+<script src="/site-analytics.js?v=2"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
