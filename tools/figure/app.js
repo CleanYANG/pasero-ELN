@@ -1736,11 +1736,11 @@ function bindGeneProps(o0) {
 // One group on the canvas; its data (features, sites, primers, what is shown, colours) travels with it in plasmidData,
 // so it is redrawn whenever something is ticked, renamed or recoloured. Colours left empty follow the figure style.
 Object.assign(T.en, { pmap: "Plasmid map", pView: "Shape", pCircle: "Circular", pLinear: "Linear", pSize: "Size", pFont: "Label size", pFeats: "Features", pSites: "Single cutters", pPrimers: "Primers",
-  pNone: "None found.", pTicks: "Position ticks", pShowAll: "All", pHideAll: "None", pNoSeq: "This plasmid has no sequence.", pPlaced: "Plasmid map added. Tick, rename or recolour its parts on the right." });
+  pNone: "None found.", pTicks: "Position ticks", pShowAll: "All", pHideAll: "None", pHl: "Highlight a region", pHlPos: "Position", pHlEnz: "Enzymes", pHlSeq: "Sequence", pHlFrom: "From", pHlTo: "To", pHlName: "Name", pHlColor: "Colour", pHlAdd: "Add highlight", pHlDefault: "Region", pHlNoSeq: "No sequence for this map. Open the plasmid’s own file to search by sequence.", pHlNotFound: "Not found in this plasmid, on either strand.", pHlBad: "Check the positions.", pHlShort: "Paste at least 8 bases.", pHlSame: "Pick two different enzymes.", pHlMany: n => `Found ${n} places. All are highlighted.`, pHlOpt: "optional", pCm: "Colours", pCmStyle: "Figure style", pCmType: "By element", pKinds: { prom: "Promoter", cds: "Coding", res: "Resistance", ori: "Origin", term: "Terminator", tag: "Tag", other: "Other" }, pNoSeq: "This plasmid has no sequence.", pPlaced: "Plasmid map added. Tick, rename or recolour its parts on the right." });
 Object.assign(T.zh, { pmap: "质粒图", pView: "形状", pCircle: "环状", pLinear: "线性", pSize: "大小", pFont: "标注字号", pFeats: "特征", pSites: "单一切点的酶", pPrimers: "引物",
-  pNone: "没有。", pTicks: "位置刻度", pShowAll: "全选", pHideAll: "全不选", pNoSeq: "这个质粒没有序列。", pPlaced: "质粒图已加到画布。右边可以勾选、改名、换颜色。" });
+  pNone: "没有。", pTicks: "位置刻度", pShowAll: "全选", pHideAll: "全不选", pHl: "高亮一段", pHlPos: "按位置", pHlEnz: "按酶切", pHlSeq: "贴序列", pHlFrom: "从", pHlTo: "到", pHlName: "名字", pHlColor: "颜色", pHlAdd: "加上高亮", pHlDefault: "区域", pHlNoSeq: "这张图里没有序列。打开这个质粒自己的文件，才能按序列找。", pHlNotFound: "这个质粒的两条链上都没找到。", pHlBad: "位置不对，检查一下。", pHlShort: "至少贴 8 个碱基。", pHlSame: "要选两个不同的酶。", pHlMany: n => `找到 ${n} 处，都标上了。`, pHlOpt: "可不填", pCm: "配色", pCmStyle: "跟着画风", pCmType: "按元件类型", pKinds: { prom: "启动子", cds: "编码区", res: "抗性", ori: "复制起点", term: "终止子", tag: "标签", other: "其他" }, pNoSeq: "这个质粒没有序列。", pPlaced: "质粒图已加到画布。右边可以勾选、改名、换颜色。" });
 Object.assign(T.ja, { pmap: "プラスミドマップ", pView: "形", pCircle: "環状", pLinear: "直線", pSize: "サイズ", pFont: "ラベルの大きさ", pFeats: "フィーチャー", pSites: "1 か所だけ切る酵素", pPrimers: "プライマー",
-  pNone: "ありません。", pTicks: "位置の目盛り", pShowAll: "すべて", pHideAll: "なし", pNoSeq: "このプラスミドには配列がありません。", pPlaced: "プラスミドマップを追加しました。右側で表示・名前・色を変えられます。" });
+  pNone: "ありません。", pTicks: "位置の目盛り", pShowAll: "すべて", pHideAll: "なし", pHl: "領域をハイライト", pHlPos: "位置", pHlEnz: "酵素", pHlSeq: "配列", pHlFrom: "開始", pHlTo: "終了", pHlName: "名前", pHlColor: "色", pHlAdd: "ハイライトを追加", pHlDefault: "領域", pHlNoSeq: "この図には配列がありません。プラスミドのファイルを開くと配列で探せます。", pHlNotFound: "このプラスミドのどちらの鎖にも見つかりません。", pHlBad: "位置を確認してください。", pHlShort: "8 塩基以上を貼り付けてください。", pHlSame: "異なる酵素を 2 つ選んでください。", pHlMany: n => `${n} か所見つかり、すべて表示しました。`, pHlOpt: "任意", pCm: "配色", pCmStyle: "図のスタイル", pCmType: "種類ごと", pKinds: { prom: "プロモーター", cds: "コード領域", res: "耐性", ori: "複製起点", term: "ターミネーター", tag: "タグ", other: "その他" }, pNoSeq: "このプラスミドには配列がありません。", pPlaced: "プラスミドマップを追加しました。右側で表示・名前・色を変えられます。" });
 const ENZYMES = { EcoRI: "GAATTC", BamHI: "GGATCC", HindIII: "AAGCTT", XhoI: "CTCGAG", NotI: "GCGGCCGC", XbaI: "TCTAGA", SalI: "GTCGAC", KpnI: "GGTACC", SacI: "GAGCTC", NheI: "GCTAGC",
   NcoI: "CCATGG", NdeI: "CATATG", PstI: "CTGCAG", SpeI: "ACTAGT", EcoRV: "GATATC", SmaI: "CCCGGG", AgeI: "ACCGGT", BglII: "AGATCT", ClaI: "ATCGAT", ApaI: "GGGCCC", MluI: "ACGCGT",
   AscI: "GGCGCGCC", PacI: "TTAATTAA", SbfI: "CCTGCAGG", SphI: "GCATGC", NsiI: "ATGCAT", BsrGI: "TGTACA", AflII: "CTTAAG", PmeI: "GTTTAAAC", SwaI: "ATTTAAAT", FseI: "GGCCGGCC", ScaI: "AGTACT", PvuI: "CGATCG", PvuII: "CAGCTG", StuI: "AGGCCT", HpaI: "GTTAAC" };
@@ -1755,6 +1755,22 @@ function singleCutters(seq) {
   return out.sort((a, b) => a.p - b.p);
 }
 const RESIST = /amp|bla\b|kan|neo|puro|hygro|zeo|blast|chlor|\bcat\b|tet|spec|gent|resist/i;
+const KIND_COLORS = { prom: "#8bbf5a", cds: "#4b8fd6", res: "#d9605c", ori: "#eba23c", term: "#a9b0b6", tag: "#9b7bd0", other: "#d5dae0" };
+function featKind(f) {
+  const n = String(f.n || ""), t = String(f.t || "");
+  if (/promoter|enhancer|\bLTR\b|operator|tetO|\bTRE\b/i.test(n) || /promoter|enhancer|regulatory/.test(t)) return "prom";
+  if (/\bori\b|origin/i.test(n) || /rep_origin|^ori$/.test(t)) return "ori";
+  if (/poly\(?a|terminator|\bpA\b/i.test(n) || /polya|terminator/.test(t)) return "term";
+  if (RESIST.test(n) || t === "resistance") return "res";
+  if (/\b(HA|FLAG|Myc|His|V5|T7|Strep|S)\b.?tag|\btag\b|6x ?His/i.test(n)) return "tag";
+  return /cds|gene|orf/.test(t) ? "cds" : "other";
+}
+function featColor(d, f) {
+  if (f.c) return f.c;
+  const k = featKind(f);
+  if (d.cm === "type") return (d.tc || {})[k] || KIND_COLORS[k];
+  return k === "res" || RESIST.test(f.n) ? S.style.accent : k === "ori" ? "#ffffff" : S.style.tint;
+}
 /* Turn what Python sends ({name, len, seq?, features, primers?, sites?}) into the object's data. */
 function newPlasmidData(m) {
   const len = +m.len || String(m.seq || "").length;
@@ -1769,26 +1785,37 @@ function newPlasmidData(m) {
   const sites = Array.isArray(m.sites) ? m.sites.map(x => ({ n: String(x.name), p: +x.pos, on: x.on !== false })) : [];
   singleCutters(m.seq).forEach(x => { if (!sites.some(k => k.n === x.n && k.p === x.p)) sites.push(x); });
   const primers = (m.primers || []).filter(x => +x.start >= 1 && +x.end <= len).map(x => ({ n: String(x.name).slice(0, 40), s: +x.start, e: +x.end, d: +x.strand < 0 ? -1 : 1, on: !!x.on }));
-  return { name: String(m.name || "plasmid").slice(0, 80), len, view: m.circular === false ? "linear" : "circle", r: Math.round(Math.min(S.w, S.h) * 0.24), fs: Math.round(Math.min(S.w, S.h) * (isPhone() ? 0.036 : 0.026)), ticks: true,
+  return { name: String(m.name || "plasmid").slice(0, 80), len, seq: String(m.seq || "").toUpperCase(), circ: m.circular !== false, hl: m.hl || [], view: m.circular === false ? "linear" : "circle", r: Math.round(Math.min(S.w, S.h) * 0.24), fs: Math.round(Math.min(S.w, S.h) * (isPhone() ? 0.036 : 0.026)), ticks: true,
            feats, sites: sites.sort((a, b) => a.p - b.p), primers };
+}
+/* Neighbouring enzymes (three or more, each within 1.2 % of the plasmid of the next) are listed together. */
+function siteGroups(sites, L) {
+  const out = []; let run = [];
+  const close = () => { if (run.length >= 3) out.push(run); else run.forEach(x => out.push([x])); run = []; };
+  sites.slice().sort((a, b) => a.p - b.p).forEach(x => { if (run.length && x.p - run[run.length - 1].p > Math.max(30, L * 0.012)) close(); run.push(x); });
+  close(); return out;
 }
 function buildPlasmidGroup(d) {
   const ink = S.style.ink, accent = S.style.accent, tint = S.style.tint, lw = S.style.lw;
   const parts = [], fs = d.fs || 22, L = Math.max(1, d.len);
-  const P = (path, fill, stroke, w) => parts.push(new fabric.Path(path, { fill: fill || "", stroke: stroke || null, strokeWidth: stroke ? (w || lw) : 0, strokeLineJoin: "round", strokeLineCap: "round", objectCaching: false }));
+  const P = (path, fill, stroke, w, op) => parts.push(new fabric.Path(path, { fill: fill || "", stroke: stroke || null, strokeWidth: stroke ? (w || lw) : 0, opacity: op == null ? 1 : op, strokeLineJoin: "round", strokeLineCap: "round", objectCaching: false }));
   const TXT = (text, x, y, o) => parts.push(new fabric.Text(String(text), Object.assign({ left: x, top: y, originX: "center", originY: "center", fontSize: fs, fontFamily: FONT, fill: ink }, o || {})));
-  const fill = f => f.c || (RESIST.test(f.n) ? accent : /ori|rep_origin/i.test(f.t + " " + f.n) ? "#ffffff" : tint);
+  const fill = f => featColor(d, f);
   const feats = d.feats.filter(f => f.on), sites = d.sites.filter(x => x.on), primers = d.primers.filter(x => x.on);
   const labels = [];  // {text, a (circle) | x (linear), r0, small}
   if (d.view !== "linear") {
     const R = d.r || 220, bw = Math.max(14, R * 0.085), TAU = Math.PI * 2;
     const ang = p => ((p - 1) / L) * TAU, pt = (r, a) => [r * Math.sin(a), -r * Math.cos(a)], f2 = v => v.toFixed(2);
     const arc = (r, a0, a1, sweep) => { const [x, y] = pt(r, sweep ? a1 : a0); return `A${f2(r)} ${f2(r)} 0 ${Math.abs(a1 - a0) > Math.PI ? 1 : 0} ${sweep} ${f2(x)} ${f2(y)}`; };
+    (d.hl || []).forEach(x => {  // highlighted regions sit behind everything: a tinted sector with a line at each edge
+      let a0 = ang(x.s), a1 = ang(x.e + 1); if (a1 <= a0) a1 += TAU;
+      const rO = R + bw / 2 + 7, rI = Math.max(10, R - bw * 1.7);
+      const [ix, iy] = pt(rI, a0), [ox, oy] = pt(rO, a0), [jx, jy] = pt(rI, a1);
+      P(`M${f2(ix)} ${f2(iy)} L${f2(ox)} ${f2(oy)} ${arc(rO, a0, a1, 1)} L${f2(jx)} ${f2(jy)} ${arc(rI, a0, a1, 0)} Z`, x.c, "", 0, 0.45);
+      [a0, a1].forEach(a => { const [x0, y0] = pt(rI, a), [x1, y1] = pt(rO, a); P(`M${f2(x0)} ${f2(y0)} L${f2(x1)} ${f2(y1)}`, "", x.c, Math.max(1, lw * 0.6), 0.9); });
+      labels.push({ text: x.n, a: (a0 + a1) / 2, r0: R + bw / 2 + 4 });
+    });
     P(`M0 ${-R} A${R} ${R} 0 1 1 0 ${R} A${R} ${R} 0 1 1 0 ${-R} Z`, "", ink);
-    if (d.ticks) {
-      const step = [100, 200, 500, 1000, 2000, 5000, 10000, 20000].find(k => L / k <= 8) || 50000;
-      for (let p = step; p < L - step * 0.3; p += step) { const a = ang(p + 1), [x0, y0] = pt(R - bw * 0.9, a), [x1, y1] = pt(R - bw * 1.5, a); P(`M${f2(x0)} ${f2(y0)} L${f2(x1)} ${f2(y1)}`, "", ink, Math.max(1, lw * 0.6)); }
-    }
     // features that overlap an earlier one go on an inner track
     const placed = [];
     feats.slice().sort((a, b) => (b.e - b.s + (b.e < b.s ? L : 0)) - (a.e - a.s + (a.e < a.s ? L : 0))).forEach(f => {
@@ -1811,35 +1838,60 @@ function buildPlasmidGroup(d) {
       }
       labels.push({ text: f.n, a: (a0 + a1) / 2, r0: R + bw / 2 + 4 });
     });
+    if (d.ticks) {
+      const step = [100, 200, 500, 1000, 2000, 5000, 10000, 20000].find(k => L / k <= 8) || 50000, r0 = R - bw * 0.9 - (placed.some(q => q.track) ? bw + 5 : 0);
+      const tick = (p, text) => { const a = ang(p), [x0, y0] = pt(r0, a), [x1, y1] = pt(r0 - bw * 0.55, a), [tx, ty] = pt(r0 - bw * 0.75 - fs * (0.45 + 0.55 * Math.abs(Math.sin(a))), a);
+        P(`M${f2(x0)} ${f2(y0)} L${f2(x1)} ${f2(y1)}`, "", ink, Math.max(1, lw * 0.6)); TXT(text, tx, ty, { fontSize: fs * 0.62, opacity: 0.75 }); };
+      tick(1, "1"); for (let p = step; p < L - step * 0.3; p += step) tick(p, String(p));
+    }
     primers.forEach(x => {
       let a0 = ang(x.s), a1 = ang(x.e + 1); if (a1 <= a0) a1 += TAU;
       const r = R + bw / 2 + 8, tip = x.d > 0 ? a1 : a0, back = x.d > 0 ? a1 - 7 / r : a0 + 7 / r, [sx, sy] = pt(r, a0), [tx, ty] = pt(r, tip), [bx, by] = pt(r + 6, back);
       P(`M${f2(sx)} ${f2(sy)} ${arc(r, a0, a1, 1)} M${f2(tx)} ${f2(ty)} L${f2(bx)} ${f2(by)}`, "", accent);
       labels.push({ text: x.n, a: (a0 + a1) / 2, r0: r + 8, small: true });
     });
-    sites.forEach(x => { const a = ang(x.p), [x0, y0] = pt(R - bw / 2 - 2, a), [x1, y1] = pt(R + bw / 2 + 6, a); P(`M${f2(x0)} ${f2(y0)} L${f2(x1)} ${f2(y1)}`, "", ink);
+    siteGroups(sites, L).forEach(g => {
+      if (g.length > 1) {
+        const a0 = ang(g[0].p), a1 = ang(g[g.length - 1].p), rr = R + bw / 2 + 5; let e = a1; if (e < a0) e += TAU;
+        g.forEach(x => { const a = ang(x.p), [x0, y0] = pt(R - bw / 2 - 2, a), [x1, y1] = pt(rr, a); P(`M${f2(x0)} ${f2(y0)} L${f2(x1)} ${f2(y1)}`, "", ink, Math.max(0.8, lw * 0.5)); });
+        const [sx, sy] = pt(rr, a0); P(`M${f2(sx)} ${f2(sy)} ${arc(rr, a0, e, 1)}`, "", ink);
+        const mid = (a0 + e) / 2, down = Math.sin(mid) >= 0 ? g : g.slice().reverse();
+        labels.push({ text: down.map(x => `${x.n} (${x.p})`).join("\n"), a: mid, r0: rr + 2, small: true, lines: g.length });
+        return;
+      }
+      const x = g[0]; const a = ang(x.p), [x0, y0] = pt(R - bw / 2 - 2, a), [x1, y1] = pt(R + bw / 2 + 6, a); P(`M${f2(x0)} ${f2(y0)} L${f2(x1)} ${f2(y1)}`, "", ink);
       labels.push({ text: `${x.n} (${x.p})`, a, r0: R + bw / 2 + 8, small: true }); });
     // labels: horizontal, outside the ring, in a left and a right column, pushed apart so none overlap
     const lh = fs * 1.3, colX = R + bw + fs * 1.6;
     [1, -1].forEach(side => {
       const col = labels.filter(l => (Math.sin(l.a) >= 0 ? 1 : -1) === side).map(l => Object.assign(l, { y: -(R + bw + fs) * Math.cos(l.a) })).sort((p, q) => p.y - q.y);
-      for (let i = 1; i < col.length; i++) if (col[i].y < col[i - 1].y + lh) col[i].y = col[i - 1].y + lh;
+      const sp = i => lh * ((col[i].lines || 1) * 0.92 + (col[i - 1].lines || 1) * 0.92) / 2 + lh * 0.08;  // room between a label and the one above it
+      for (let i = 1; i < col.length; i++) if (col[i].y < col[i - 1].y + sp(i)) col[i].y = col[i - 1].y + sp(i);
       const over = col.length ? col[col.length - 1].y - (R + bw + fs * 2.5) : 0;
-      if (over > 0) { col.forEach(l => l.y -= over); for (let i = col.length - 2; i >= 0; i--) if (col[i].y > col[i + 1].y - lh) col[i].y = col[i + 1].y - lh; }
+      if (over > 0) { col.forEach(l => l.y -= over); for (let i = col.length - 2; i >= 0; i--) if (col[i].y > col[i + 1].y - sp(i + 1)) col[i].y = col[i + 1].y - sp(i + 1); }
       col.forEach(l => {
         const [x0, y0] = pt(l.r0, l.a), ex = side * (colX - fs * 0.4);
         const kx = side * Math.max(Math.abs(x0) + 6, Math.sqrt(Math.max(0, (R + bw + 6) ** 2 - Math.min(l.y * l.y, (R + bw + 6) ** 2))) + 4);
         P(`M${f2(x0)} ${f2(y0)} L${f2(Math.abs(kx) < Math.abs(ex) ? kx : ex)} ${f2(l.y)} L${f2(ex)} ${f2(l.y)}`, "", ink, Math.max(0.8, lw * 0.45));
-        TXT(l.text, side * colX, l.y, { originX: side > 0 ? "left" : "right", fontSize: l.small ? fs * 0.85 : fs });
+        if (l.lines > 1) { const hh = l.lines * lh * 0.46, bx = side * (colX - fs * 0.4); P(`M${f2(bx + side * fs * 0.25)} ${f2(l.y - hh)} L${f2(bx)} ${f2(l.y - hh)} L${f2(bx)} ${f2(l.y + hh)} L${f2(bx + side * fs * 0.25)} ${f2(l.y + hh)}`, "", ink, Math.max(0.8, lw * 0.45)); }
+        TXT(l.text, side * colX, l.y, { originX: side > 0 ? "left" : "right", textAlign: side > 0 ? "left" : "right", lineHeight: 1.2, fontSize: l.small ? fs * 0.85 : fs });
       });
     });
     TXT(d.name, 0, -fs * 0.55, { fontSize: fs * 1.15, fontWeight: 700 });
     TXT(`${L.toLocaleString("en-US")} bp`, 0, fs * 0.9, { fontSize: fs * 0.9 });
     // the name must fit inside the ring
-    const nameObj = parts[parts.length - 2], room = (R - bw * 2) * 1.8;
+    const nameObj = parts[parts.length - 2], room = (R - bw * 2) * 1.8 - (d.ticks ? fs * 2.6 : 0);
     if (nameObj.width > room) nameObj.set({ scaleX: room / nameObj.width, scaleY: room / nameObj.width });
   } else {
     const W = (d.r || 220) * 5.4, h = Math.max(18, (d.r || 220) * 0.1), X = p => -W / 2 + ((p - 1) / L) * W;
+    (d.hl || []).forEach(x => {
+      const parts2 = x.e >= x.s ? [[x.s, x.e]] : [[x.s, L], [1, x.e]];
+      parts2.forEach(([s0, e0], i) => {
+        const x0 = X(s0), x1 = X(e0 + 1);
+        P(`M${x0} ${-h / 2 - 12} L${x1} ${-h / 2 - 12} L${x1} ${h / 2 + 12} L${x0} ${h / 2 + 12} Z`, x.c, "", 0, 0.45);
+        if (!i) labels.push({ text: x.n, x: (x0 + x1) / 2 });
+      });
+    });
     P(`M${-W / 2} 0 L${W / 2} 0`, "", ink);
     feats.filter(f => f.e >= f.s).forEach(f => {
       const x0 = X(f.s), x1 = X(f.e + 1), w = x1 - x0;
@@ -1850,15 +1902,16 @@ function buildPlasmidGroup(d) {
     });
     primers.forEach(x => { const x0 = X(x.s), x1 = X(x.e + 1), y = -h / 2 - 8; P(x.d > 0 ? `M${x0} ${y} L${x1} ${y} L${x1 - 7} ${y - 6}` : `M${x1} ${y} L${x0} ${y} L${x0 + 7} ${y - 6}`, "", accent); labels.push({ text: x.n, x: (x0 + x1) / 2, small: true }); });
     sites.forEach(x => { P(`M${X(x.p)} ${-h / 2 - 6} L${X(x.p)} ${h / 2 + 2}`, "", ink); labels.push({ text: `${x.n} (${x.p})`, x: X(x.p), small: true }); });
+    const need = labels.reduce((t, l) => t + String(l.text).length * fs * (l.small ? 0.47 : 0.55) + 14, 0), k = Math.max(0.5, Math.min(1, (S.w - 40) / need)), fsL = fs * k;
     // labels in one row above the line, pushed apart sideways so none overlap; a slanted leader goes to each
-    labels.sort((p, q) => p.x - q.x).forEach(l => { l.w = l.text.length * fs * (l.small ? 0.47 : 0.55) + 14; l.lx = l.x; });
+    labels.sort((p, q) => p.x - q.x).forEach(l => { l.w = l.text.length * fsL * (l.small ? 0.47 : 0.55) + 14 * k; l.lx = l.x; });
     // pushed right from the left end, pushed left from the right end, then the middle of the two: order and gaps are kept, the row stays centred
     const fwd = labels.map(l => l.x), bwd = labels.map(l => l.x), gap = i => (labels[i].w + labels[i + 1].w) / 2;
     for (let i = 1; i < labels.length; i++) fwd[i] = Math.max(fwd[i], fwd[i - 1] + gap(i - 1));
     for (let i = labels.length - 2; i >= 0; i--) bwd[i] = Math.min(bwd[i], bwd[i + 1] - gap(i));
     labels.forEach((l, i) => l.lx = (fwd[i] + bwd[i]) / 2);
     const ly = -h / 2 - fs * 3.4;
-    labels.forEach(l => { P(`M${l.x} ${-h / 2 - 10} L${l.lx} ${ly + fs * 0.7}`, "", ink, Math.max(0.8, lw * 0.45)); TXT(l.text, l.lx, ly, { fontSize: l.small ? fs * 0.85 : fs }); });
+    labels.forEach(l => { P(`M${l.x} ${-h / 2 - 10} L${l.lx} ${ly + fs * 0.7}`, "", ink, Math.max(0.8, lw * 0.45)); TXT(l.text, l.lx, ly, { fontSize: l.small ? fsL * 0.85 : fsL }); });
     TXT(`${d.name} · ${L.toLocaleString("en-US")} bp`, -W / 2, h / 2 + fs * 1.3, { originX: "left", fontSize: fs * 1.05, fontWeight: 700 });
     if (d.ticks) { const step = [100, 200, 500, 1000, 2000, 5000, 10000].find(k => L / k <= 10) || 20000;
       for (let p = step; p < L; p += step) P(`M${X(p + 1)} 0 L${X(p + 1)} ${h / 2 + 6}`, "", ink, Math.max(1, lw * 0.6)); }
@@ -1905,16 +1958,35 @@ function plasmidPropsHtml(o) {
   h += row(tr("pView"), `<select id="pmView"><option value="circle">${esc(tr("pCircle"))}</option><option value="linear">${esc(tr("pLinear"))}</option></select>`)
      + row(tr("pSize"), `<input type="number" id="pmR" min="80" max="900" step="10" value="${Math.round(d.r)}">`)
      + row(tr("pFont"), `<input type="number" id="pmFs" min="8" max="80" value="${Math.round(d.fs)}">`)
-     + row(tr("pTicks"), `<input type="checkbox" id="pmTicks" ${d.ticks ? "checked" : ""}>`);
+     + row(tr("pTicks"), `<input type="checkbox" id="pmTicks" ${d.ticks ? "checked" : ""}>`)
+     + row(tr("pCm"), `<select id="pmCm"><option value="style">${esc(tr("pCmStyle"))}</option><option value="type"${d.cm === "type" ? " selected" : ""}>${esc(tr("pCmType"))}</option></select>`);
+  if (d.cm === "type") Object.keys(KIND_COLORS).filter(k => d.feats.some(f => f.on && !f.c && featKind(f) === k)).forEach(k => { h += row(esc(tr("pKinds")[k]), `<input type="color" data-kind="${k}" value="${toHex((d.tc || {})[k] || KIND_COLORS[k])}">`); });
   const list = (title, key, items, color) => {
     let s = `<div class="ph">${esc(title)} <small style="font-weight:400">· <a href="#" data-all="${key}:1">${esc(tr("pShowAll"))}</a> / <a href="#" data-all="${key}:0">${esc(tr("pHideAll"))}</a></small></div>`;
     if (!items.length) return s + `<div class="gsmall">${esc(tr("pNone"))}</div>`;
     return s + items.map((x, i) => `<div class="gmark"><input type="checkbox" data-on="${key}:${i}" ${x.on ? "checked" : ""}>`
-      + (color ? `<input type="color" data-col="${i}" value="${toHex(x.c || (RESIST.test(x.n) ? S.style.accent : S.style.tint))}">` : "")
+      + (color ? `<input type="color" data-col="${i}" value="${toHex(featColor(d, x))}">` : "")
       + `<input type="text" data-name="${key}:${i}" value="${esc(x.n)}" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:6px;padding:2px 5px;font-size:12px">`
       + (key === "sites" ? `<small>${x.p}</small>` : "") + `</div>`).join("");
   };
-  return h + list(tr("pFeats"), "feats", d.feats, true) + list(tr("pSites"), "sites", d.sites) + list(tr("pPrimers"), "primers", d.primers);
+  return h + plasmidHlHtml(d, esc) + list(tr("pFeats"), "feats", d.feats, true) + list(tr("pSites"), "sites", d.sites) + list(tr("pPrimers"), "primers", d.primers);
+}
+/* Highlight a region: by base position, between two enzymes, or by a pasted sequence. */
+function plasmidHlHtml(d, esc) {
+  let h = `<div class="ph">${esc(tr("pHl"))}</div>`;
+  (d.hl || []).forEach((x, i) => { h += `<div class="gmark"><input type="color" data-hlc="${i}" value="${toHex(x.c)}"><input type="text" data-hln="${i}" value="${esc(x.n)}" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:6px;padding:2px 5px;font-size:12px"><small>${x.s}–${x.e}</small><button data-hlx="${i}" title="${esc(tr("del"))}">×</button></div>`; });
+  h += `<div class="btns">${[["pos", "pHlPos"], ["enz", "pHlEnz"], ["seq", "pHlSeq"]].map(([k, t]) => `<button data-hlm="${k}"${S.hlMode === k ? ' class="on"' : ""}>${esc(tr(t))}</button>`).join("")}</div>`;
+  const num = (id, v) => `<input type="number" id="${id}" min="1" max="${d.len}" value="${v}" style="width:74px">`;
+  if (S.hlMode === "enz") {
+    const opts = d.sites.map((x, i) => `<option value="${x.p}">${esc(x.n)} ${x.p}</option>`).join("");
+    h += d.sites.length ? row(esc(tr("pHlFrom")), `<select id="hlA">${opts}</select>`) + row(esc(tr("pHlTo")), `<select id="hlB">${opts.replace(/^(.*?<\/option>.*?)<option/, "$1<option selected")}</select>`) : `<div class="gsmall">${esc(tr("pNone"))}</div>`;
+  } else if (S.hlMode === "seq") {
+    h += `<input type="text" id="hlQ" placeholder="ATGGTGAGCAAGGGC" spellcheck="false" autocomplete="off" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 7px;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace">`;
+  } else h += row(esc(tr("pHlFrom")), num("hlS", 1)) + row(esc(tr("pHlTo")), num("hlE", Math.min(d.len, 500)));
+  h += row(esc(tr("pHlName")), `<input type="text" id="hlN" placeholder="${esc(tr("pHlOpt"))}" style="width:120px;border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-size:12px">`)
+     + row(esc(tr("pHlColor")), `<input type="color" id="hlC" value="${["#e3b72f", "#e07a5f", "#6fb98f", "#7f9fd6", "#b58ad6"][(d.hl || []).length % 5]}">`);
+  if (S.hlErr) h += `<div class="gread warn">${esc(S.hlErr)}</div>`;
+  return h + `<button class="pill" id="hlGo" style="width:100%;margin-top:6px">${esc(tr("pHlAdd"))}</button>`;
 }
 function bindPlasmidProps(o0) {
   let o = o0;
@@ -1923,10 +1995,42 @@ function bindPlasmidProps(o0) {
   $("pmView").onchange = e => { d().view = e.target.value; redo(); };
   $("pmR").onchange = e => { d().r = Math.max(80, Math.min(900, +e.target.value || 220)); redo(); };
   $("pmFs").onchange = e => { d().fs = Math.max(8, Math.min(80, +e.target.value || 22)); redo(); };
+  $("pmCm").onchange = e => { d().cm = e.target.value; redo(true); };
+  box.querySelectorAll("input[data-kind]").forEach(el => el.oninput = () => { (d().tc = d().tc || {})[el.dataset.kind] = el.value; redo(); });
   $("pmTicks").onchange = e => { d().ticks = e.target.checked; redo(); };
   box.querySelectorAll("input[data-on]").forEach(el => el.onchange = () => { const [k, i] = el.dataset.on.split(":"); d()[k][+i].on = el.checked; redo(); });
   box.querySelectorAll("input[data-col]").forEach(el => el.oninput = () => { d().feats[+el.dataset.col].c = el.value; redo(); });
   box.querySelectorAll("input[data-name]").forEach(el => el.onchange = () => { const [k, i] = el.dataset.name.split(":"); d()[k][+i].n = el.value.slice(0, 60); redo(); });
+  box.querySelectorAll("button[data-hlm]").forEach(el => el.onclick = () => { S.hlMode = el.dataset.hlm; S.hlErr = ""; renderProps(); });
+  box.querySelectorAll("input[data-hlc]").forEach(el => el.oninput = () => { d().hl[+el.dataset.hlc].c = el.value; redo(); });
+  box.querySelectorAll("input[data-hln]").forEach(el => el.onchange = () => { d().hl[+el.dataset.hln].n = el.value.slice(0, 40); redo(); });
+  box.querySelectorAll("button[data-hlx]").forEach(el => el.onclick = () => { d().hl.splice(+el.dataset.hlx, 1); redo(true); });
+  if ($("hlGo")) $("hlGo").onclick = () => {
+    const data = d(), val = id => Math.round(+($(id) ? $(id).value : NaN)), found = []; let auto = ""; S.hlErr = "";
+    if (S.hlMode === "seq") {
+      const q = ($("hlQ").value || "").toUpperCase().replace(/U/g, "T").replace(/[^ACGTN]/g, "");
+      if (!q) return;
+      const known = (S.vectors || []).find(v => v.name === data.name && v.len === data.len), seq = data.seq || (known && known.seq) || "";
+      if (!seq) S.hlErr = tr("pHlNoSeq");
+      else if (q.length < 8) S.hlErr = tr("pHlShort");
+      else {
+        const hay = seq + (data.circ === false ? "" : seq.slice(0, q.length - 1)), rc = revComp(q);
+        (rc === q ? [q] : [q, rc]).forEach(w => { for (let i = hay.indexOf(w); i >= 0 && found.length < 20; i = hay.indexOf(w, i + 1)) found.push([i + 1, (i + q.length - 1) % data.len + 1]); });
+        if (!found.length) S.hlErr = tr("pHlNotFound");
+      }
+    } else if (S.hlMode === "enz") {
+      if (!$("hlA")) return;
+      const nameOf = id => $(id).selectedOptions[0].textContent.replace(/ \d+$/, "");
+      found.push([val("hlA"), val("hlB")]); auto = `${nameOf("hlA")}–${nameOf("hlB")}`; if (val("hlA") === val("hlB")) S.hlErr = tr("pHlSame");
+    } else found.push([val("hlS"), val("hlE")]);
+    if (!S.hlErr && found.some(([x, y]) => !(x >= 1 && x <= data.len && y >= 1 && y <= data.len))) S.hlErr = tr("pHlBad");
+    if (S.hlErr) { renderProps(); return; }
+    const name = ($("hlN").value || "").trim().slice(0, 40), color = $("hlC").value;
+    data.hl = data.hl || [];
+    found.forEach(([x, y], i) => data.hl.push({ n: (name || auto || `${x}–${y}`) + (name && found.length > 1 ? ` ${i + 1}` : ""), s: x, e: y, c: color }));
+    if (found.length > 1) toast(tr("pHlMany")(found.length));
+    redo(true);
+  };
   box.querySelectorAll("a[data-all]").forEach(el => el.onclick = ev => { ev.preventDefault(); const [k, v] = el.dataset.all.split(":"); d()[k].forEach(x => x.on = v === "1"); redo(true); });
 }
 
@@ -1944,6 +2048,7 @@ Object.assign(T.ja, { plasmid: "プラスミド", ppVec: "よく使うベクタ�
   ppNoFeat: "フィーチャーがありません。描けるのは環と制限酵素だけです。GenBank や SnapGene のファイルならフィーチャーも入ります。", ppPrim: "プライマーを表示（任意）", ppNoPrim: n => `このプラスミドに見つかりません：${n}`, ppBad: "このファイルは読めません。GenBank（.gb）か SnapGene（.dna）を使ってください。",
   ppPlace: "プラスミドマップを描く", ppVecNote: "フィーチャーの位置から描いています。クローニング前に自分の配列と確認してください。", stHead: "何を描きますか？", stGene: "遺伝子を縮尺どおりに", stGeneSub: "遺伝子名を入力", stPlasmid: "プラスミドマップ", stPlasmidSub: "ベクターを選ぶ、またはファイルを開く" });
 S.pp = { mode: "vec", q: "", paste: "", map: null, error: "", primers: "" };
+S.hlMode = "pos"; S.hlErr = "";
 /* GenBank / EMBL record → the same data the desktop app sends for a library plasmid */
 function mapFromFlat(p) {
   const feats = [], primers = [], seen = new Set();
