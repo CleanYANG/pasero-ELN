@@ -2237,12 +2237,14 @@ $("moreBtn").onclick = e => {
 /* The panel of the selected thing: its sections as chips, so nobody scrolls through all of it. */
 function propsHead() {
   const chips = $("propsHead").firstElementChild; chips.innerHTML = "";
-  [...$("propsIn").querySelectorAll(".ph")].slice(1).forEach(h => {
+  [...$("propsIn").querySelectorAll(".ph")].slice(1).filter(h => h.textContent.trim()).forEach(h => {
     const b = document.createElement("button"); b.type = "button"; b.textContent = h.firstChild ? h.firstChild.textContent.replace(/[·・\s]+$/, "") : h.textContent; b.onclick = () => { const box = $("props"); box.scrollTop += h.getBoundingClientRect().top - box.getBoundingClientRect().top - $("propsHead").offsetHeight - 6; }; chips.appendChild(b);
   });
+  $("propsHead").querySelector(".del").textContent = tr("del");
   $("propsHead").lastElementChild.textContent = tr("phDone");
 }
 $("propsHead").lastElementChild.onclick = () => { canvas.discardActiveObject(); canvas.requestRenderAll(); setSheet(""); };
+$("propsHead").querySelector(".del").onclick = () => { removeSelected(); setSheet(""); };
 new MutationObserver(propsHead).observe($("propsIn"), { childList: true });
 /* Something added from the sheet: the sheet closes and the drawing fills the screen. */
 function placed() {
