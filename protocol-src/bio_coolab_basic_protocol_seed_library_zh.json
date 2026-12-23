@@ -1,0 +1,255 @@
+{
+ "language": "zh",
+ "version": "2026-12-18",
+ "note": "内置 protocol 的中文版，只在中文界面下加入。",
+ "protocols": [
+  {
+   "protocol_name": "1× PBS，pH 7.4，1 L",
+   "category": "基础试剂配方",
+   "summary": "通用洗涤缓冲液，用于细胞、组织和免疫实验。",
+   "variable_fields": "试剂：\n- NaCl：8.0 g\n- KCl：0.2 g\n- Na2HPO4（无水）：1.44 g\n- KH2PO4：0.24 g\n- 蒸馏水：定容至 1 L\n- HCl 或 NaOH：调 pH 用",
+   "steps": "1. 在干净的瓶中加入约 800 mL 蒸馏水。\n2. 加入 NaCl、KCl、Na2HPO4 和 KH2PO4。\n3. 搅拌至完全溶解。\n4. 调 pH 至 7.4。\n5. 用蒸馏水定容至 1 L。\n6. 如有需要，高压灭菌或过滤除菌。\n7. 室温或 4°C 保存。",
+   "notes": "- 用于细胞培养时，请配制无菌 PBS。\n- 除非实验特别需要，不要加入钙、镁。\n- Na2HPO4 按无水计。用十二水合磷酸氢二钠（Na2HPO4·12H2O）时，改称约 3.63 g。"
+  },
+  {
+   "protocol_name": "10× PBS，pH 7.4，1 L",
+   "category": "基础试剂配方",
+   "summary": "用于配制 1× PBS 的储备液。",
+   "variable_fields": "试剂：\n- NaCl：80 g\n- KCl：2 g\n- Na2HPO4（无水）：14.4 g\n- KH2PO4：2.4 g\n- 蒸馏水：定容至 1 L",
+   "steps": "1. 将所有盐溶于约 800 mL 蒸馏水。\n2. 调 pH 至 7.4。\n3. 定容至 1 L。\n4. 如有需要，灭菌。\n5. 用蒸馏水按 1:10 稀释，即为 1× PBS。",
+   "notes": "- Na2HPO4 按无水计。用十二水合磷酸氢二钠（Na2HPO4·12H2O）时，改称约 36.3 g。"
+  },
+  {
+   "protocol_name": "50× TAE 缓冲液，1 L",
+   "category": "基础试剂配方",
+   "summary": "琼脂糖凝胶电泳用的电泳缓冲液储备液。",
+   "variable_fields": "试剂：\n- Tris 碱：242 g\n- 冰乙酸：57.1 mL\n- 0.5 M EDTA，pH 8.0：100 mL\n- 蒸馏水：定容至 1 L",
+   "steps": "1. 将 Tris 碱加入约 700 mL 蒸馏水中。\n2. 小心加入冰乙酸。\n3. 加入 0.5 M EDTA（pH 8.0）。\n4. 混匀至完全溶解。\n5. 定容至 1 L。\n6. 室温保存。\n7. 使用前稀释至 1×。",
+   "notes": "- 配 1× TAE：取 20 mL 50× TAE，加入 980 mL 水。"
+  },
+  {
+   "protocol_name": "10× TBE 缓冲液，1 L",
+   "category": "基础试剂配方",
+   "summary": "DNA 凝胶电泳缓冲液，缓冲能力比 TAE 强。",
+   "variable_fields": "试剂：\n- Tris 碱：108 g\n- 硼酸：55 g\n- 0.5 M EDTA，pH 8.0：40 mL\n- 蒸馏水：定容至 1 L",
+   "steps": "1. 将 Tris 碱和硼酸溶于约 800 mL 水。\n2. 加入 EDTA。\n3. 定容至 1 L。\n4. 室温保存。\n5. 使用前稀释至 1×。",
+   "notes": ""
+  },
+  {
+   "protocol_name": "TE 缓冲液，pH 8.0，100 mL",
+   "category": "基础试剂配方",
+   "summary": "DNA 保存缓冲液。",
+   "variable_fields": "试剂：\n- 1 M Tris-HCl，pH 8.0：1 mL\n- 0.5 M EDTA，pH 8.0：0.2 mL\n- 无核酸酶水：定容至 100 mL\n\n终浓度：\n- 10 mM Tris-HCl\n- 1 mM EDTA",
+   "steps": "1. 将 Tris-HCl 和 EDTA 加入约 80 mL 无核酸酶水中。\n2. 充分混匀。\n3. 定容至 100 mL。\n4. 室温或 4°C 保存。",
+   "notes": ""
+  },
+  {
+   "protocol_name": "3 M 乙酸钠，pH 5.2，100 mL",
+   "category": "基础试剂配方",
+   "summary": "用于 DNA/RNA 沉淀。",
+   "variable_fields": "试剂：\n- 三水合乙酸钠：40.8 g\n- 无核酸酶水：定容至 100 mL\n- 冰乙酸：调 pH 用",
+   "steps": "1. 将三水合乙酸钠溶于约 70 mL 无核酸酶水。\n2. 用冰乙酸调 pH 至 5.2。\n3. 定容至 100 mL。\n4. 过滤除菌。\n5. 室温保存。",
+   "notes": ""
+  },
+  {
+   "protocol_name": "70% 乙醇，100 mL",
+   "category": "基础试剂配方",
+   "summary": "用于 DNA/RNA 洗涤、表面消毒和样品处理。",
+   "variable_fields": "试剂：\n- 无水乙醇：70 mL\n- 蒸馏水或无核酸酶水：30 mL",
+   "steps": "1. 将乙醇和水充分混匀。\n2. 标明浓度和配制日期。\n3. 盖紧保存。",
+   "notes": "- 用于核酸实验的乙醇，请用无核酸酶水配制。"
+  },
+  {
+   "protocol_name": "LB 液体培养基，1 L",
+   "category": "基础试剂配方",
+   "summary": "细菌培养基。",
+   "variable_fields": "试剂：\n- 胰蛋白胨：10 g\n- 酵母提取物：5 g\n- NaCl：10 g\n- 蒸馏水：定容至 1 L",
+   "steps": "1. 将胰蛋白胨、酵母提取物和 NaCl 溶于约 900 mL 水。\n2. 定容至 1 L。\n3. 高压灭菌。\n4. 如需加抗生素，先冷却再加。",
+   "notes": "- 培养基冷却到约 50–60°C 后再加抗生素。"
+  },
+  {
+   "protocol_name": "LB 固体培养基，1 L",
+   "category": "基础试剂配方",
+   "summary": "用于倒细菌平板。",
+   "variable_fields": "试剂：\n- 胰蛋白胨：10 g\n- 酵母提取物：5 g\n- NaCl：10 g\n- 琼脂：15 g\n- 蒸馏水：定容至 1 L",
+   "steps": "1. 将所有成分溶于水。\n2. 高压灭菌。\n3. 冷却至约 50–60°C。\n4. 如有需要，加入抗生素。\n5. 在无菌条件下倒平板。\n6. 平板 4°C 保存。",
+   "notes": ""
+  },
+  {
+   "protocol_name": "1% 琼脂糖凝胶，50 mL",
+   "category": "基础试剂配方",
+   "summary": "用于 DNA 电泳。",
+   "variable_fields": "试剂：\n- 琼脂糖：0.5 g\n- 1× TAE 或 1× TBE：50 mL\n- DNA 染料：按厂家说明用量",
+   "steps": "1. 将琼脂糖加入电泳缓冲液。\n2. 加热至琼脂糖完全溶解。\n3. 冷却至约 55–60°C。\n4. 如采用胶内染色，此时加入 DNA 染料。\n5. 倒入插好梳子的制胶槽。\n6. 静置至凝固。\n7. 用相同的 1× 电泳缓冲液跑胶。",
+   "notes": ""
+  },
+  {
+   "protocol_name": "RIPA 裂解液，100 mL",
+   "category": "基础试剂配方",
+   "summary": "用于全细胞蛋白提取。",
+   "variable_fields": "试剂：\n- 1 M Tris-HCl，pH 7.4 或 7.5：5 mL\n- 5 M NaCl：3 mL\n- NP-40 或 Triton X-100：1 mL\n- 脱氧胆酸钠：0.5 g\n- 10% SDS：1 mL\n- 0.5 M EDTA（可选）：0.2 mL\n- 蒸馏水：定容至 100 mL\n- 蛋白酶/磷酸酶抑制剂：使用前现加\n\n终浓度：\n- 50 mM Tris-HCl\n- 150 mM NaCl\n- 1% NP-40 或 Triton X-100\n- 0.5% 脱氧胆酸钠\n- 0.1% SDS\n- 1 mM EDTA（可选）",
+   "steps": "1. 将各成分溶于水。\n2. 如有需要，调 pH。\n3. 定容至 100 mL。\n4. 4°C 保存。\n5. 使用前现加抑制剂。",
+   "notes": ""
+  },
+  {
+   "protocol_name": "5× SDS-PAGE 上样缓冲液，10 mL",
+   "category": "基础试剂配方",
+   "summary": "SDS-PAGE 蛋白样品上样用。",
+   "variable_fields": "试剂：\n- 1 M Tris-HCl，pH 6.8：3.125 mL\n- SDS：1.0 g\n- 甘油：5 mL\n- 溴酚蓝：5–10 mg\n- 蒸馏水：定容至 10 mL\n- 还原剂：使用前现加 DTT 或 β-巯基乙醇\n\n1× 时的常用终浓度：\n- 62.5 mM Tris-HCl，pH 6.8\n- 2% SDS\n- 10% 甘油\n- 指示染料\n- 还原剂（如需要）",
+   "steps": "1. 将 Tris-HCl、SDS、甘油和溴酚蓝混合。\n2. 定容至 10 mL。\n3. 分装，-20°C 保存。\n4. 如配方中未含还原剂，使用前现加。",
+   "notes": ""
+  },
+  {
+   "protocol_name": "10× TBS，pH 7.6，1 L",
+   "category": "基础试剂配方",
+   "summary": "配制 TBST 用的储备液，按 1:10 稀释即为 1× TBS。",
+   "variable_fields": "试剂：\n- Tris 碱：24 g\n- NaCl：88 g\n- 蒸馏水：定容至 1 L\n- 浓 HCl：调 pH 用\n\n终浓度：\n- 10×：Tris 200 mM，NaCl 1.5 M\n- 稀释成 1× 后：Tris 20 mM，NaCl 150 mM",
+   "steps": "1. 将 Tris 碱和 NaCl 溶于约 900 mL 蒸馏水。\n2. 用浓 HCl 调 pH 至 7.6。\n3. 用蒸馏水定容至 1 L。\n4. 4°C 保存，约 3 个月内用完。",
+   "notes": "- Tris 的 pH 随温度变化，请在室温下调 pH。\n- 各家配方略有不同（有的用 0.5 M Tris 或 pH 7.4），这里按 Western blot 最常用的版本。"
+  },
+  {
+   "protocol_name": "TBST，1 L",
+   "category": "基础试剂配方",
+   "summary": "Western blot 洗涤缓冲液。",
+   "variable_fields": "试剂：\n- 10× TBS：100 mL\n- Tween-20：1 mL\n- 蒸馏水：定容至 1 L\n\n终浓度：\n- 1× TBS\n- 0.1% Tween-20",
+   "steps": "1. 将 10× TBS 加入约 800 mL 水中。\n2. 加入 Tween-20。\n3. 充分混匀。\n4. 定容至 1 L。",
+   "notes": ""
+  },
+  {
+   "protocol_name": "5% 脱脂奶粉封闭液（TBST 配），100 mL",
+   "category": "基础试剂配方",
+   "summary": "Western blot 封闭膜用。",
+   "variable_fields": "试剂：\n- 脱脂奶粉：5 g\n- TBST：定容至 100 mL",
+   "steps": "1. 将奶粉加入 TBST。\n2. 混匀至完全分散。\n3. 尽量现用现配。",
+   "notes": "- 使用磷酸化特异性抗体时，可能更适合用 BSA 封闭。"
+  },
+  {
+   "protocol_name": "5% BSA 封闭液（TBST 配），100 mL",
+   "category": "基础试剂配方",
+   "summary": "Western blot 封闭用，适合检测磷酸化蛋白，或对奶粉敏感的抗体。",
+   "variable_fields": "试剂：\n- BSA：5 g\n- TBST：定容至 100 mL",
+   "steps": "1. 将 BSA 加入 TBST。\n2. 混匀至溶解。\n3. 现用现配，或 4°C 短期保存。",
+   "notes": ""
+  },
+  {
+   "protocol_name": "培养细胞基因组 DNA 提取（离心柱法）",
+   "category": "DNA 提取",
+   "summary": "从培养的哺乳动物细胞中纯化基因组 DNA，用于 PCR、基因分型或 qPCR。",
+   "variable_fields": "起始样品：\n- 1 × 10^5 至 5 × 10^6 个培养细胞\n\n材料：\n- 细胞沉淀\n- PBS\n- 适用于 DNA 纯化的裂解液\n- 蛋白酶 K\n- 乙醇\n- DNA 离心柱及洗涤液\n- 洗脱液或无核酸酶水\n\n质量控制：\n- A260/A280 常用作粗略的纯度指标。\n- 如果需要关注 DNA 完整性，跑一下琼脂糖凝胶。",
+   "steps": "1. 收集细胞，离心沉淀。\n2. 弃上清，用 PBS 洗一次。\n3. 加入 DNA 裂解液和蛋白酶 K。\n4. 充分混匀，孵育至细胞完全裂解。\n5. 按离心柱试剂盒的要求加入乙醇或结合液。\n6. 将裂解液转入 DNA 离心柱。\n7. 离心，使 DNA 结合到柱上。\n8. 用推荐的洗涤液洗柱。\n9. 再离心一次，晾干柱膜。\n10. 用洗脱液或无核酸酶水洗脱 DNA。\n11. 测定 DNA 浓度和纯度。\n12. DNA 短期 4°C 保存，长期 -20°C 保存。",
+   "notes": "- 如需高分子量 DNA，避免剧烈涡旋。\n- 使用商品化离心柱试剂盒时，请始终以试剂盒说明书为准。"
+  },
+  {
+   "protocol_name": "PCR 筛选用基因组 DNA 粗提",
+   "category": "DNA 提取",
+   "summary": "快速制备 DNA，用于菌落 PCR、基因分型 PCR 或筛选。",
+   "variable_fields": "起始样品：\n- 少量细胞沉淀或小块组织\n\n材料：\n- 碱性或去垢剂类粗提裂解液\n- 蛋白酶 K（可选）\n- 加热模块\n- 离心机",
+   "steps": "1. 将样品放入 PCR 管或离心管。\n2. 加入粗提裂解液。\n3. 高温孵育至裂解。\n4. 如使用了蛋白酶 K，将其灭活。\n5. 短暂离心，沉淀碎片。\n6. 取少量上清作为 PCR 模板。",
+   "notes": "- 粗提物通常不适合长期保存，也不适合对样品要求高的下游实验。\n- 需要准确定量或测序时，请使用纯化的 DNA。"
+  },
+  {
+   "protocol_name": "质粒小提（碱裂解法）",
+   "category": "DNA 提取",
+   "summary": "从大肠杆菌培养物中纯化质粒 DNA。",
+   "variable_fields": "起始样品：\n- 1–5 mL 过夜培养的菌液\n\n材料：\n- 重悬液\n- 碱裂解液\n- 中和液\n- 质粒离心柱或沉淀试剂\n- 洗涤液\n- 洗脱液或无核酸酶水",
+   "steps": "1. 离心沉淀菌液。\n2. 彻底去除上清。\n3. 用重悬液将菌体充分重悬。\n4. 加入碱裂解液，轻柔颠倒混匀。\n5. 裂解后不要涡旋。\n6. 加入中和液，立即颠倒混匀。\n7. 离心，沉淀细胞碎片和染色体 DNA。\n8. 将澄清的裂解液转入质粒离心柱。\n9. 按试剂盒说明洗柱。\n10. 晾干柱膜。\n11. 洗脱质粒 DNA。\n12. 检查 DNA 浓度和质量。\n13. 如有需要，用酶切、PCR 或测序确认质粒。",
+   "notes": "- 菌液培养过度可能降低质粒质量。\n- 轻柔混匀可减少基因组 DNA 污染。"
+  },
+  {
+   "protocol_name": "DNA 乙醇沉淀",
+   "category": "DNA 提取",
+   "summary": "浓缩 DNA，或去除 DNA 溶液中的盐。",
+   "variable_fields": "材料：\n- DNA 样品\n- 3 M 乙酸钠，pH 5.2\n- 100% 乙醇\n- 70% 乙醇\n- 无核酸酶水或 TE 缓冲液",
+   "steps": "1. 向 DNA 样品中加入 1/10 体积的 3 M 乙酸钠。\n2. 加入 2–2.5 倍体积的预冷 100% 乙醇。\n3. 混匀，低温孵育。\n4. 离心沉淀 DNA。\n5. 小心去除上清。\n6. 用 70% 乙醇洗涤沉淀。\n7. 再次离心，去除乙醇。\n8. 短暂晾干沉淀。\n9. 用无核酸酶水或 TE 缓冲液重溶 DNA。",
+   "notes": "- 沉淀不要晾得太干，否则 DNA 难以溶解。\n- 沉淀极少量 DNA 时，加入糖原等载体可能有帮助。"
+  },
+  {
+   "protocol_name": "培养细胞总 RNA 提取（TRIzol 法）",
+   "category": "RNA 提取",
+   "summary": "用酸性异硫氰酸胍-苯酚-氯仿法从培养细胞中提取总 RNA。",
+   "variable_fields": "起始样品：\n- 培养细胞或细胞沉淀\n\n材料：\n- TRIzol 或同类苯酚/胍盐试剂\n- 氯仿\n- 异丙醇\n- 用无 RNase 水配制的 75% 乙醇\n- 无 RNase 水\n- 无 RNase 的离心管和枪头\n\n安全：\n- 苯酚/氯仿试剂有危险性。\n- 在通风橱中操作，并穿戴合适的防护装备。\n\n质量控制：\n- A260/A280 和 A260/A230 可提示纯度。\n- 需要时，用凝胶、Bioanalyzer、TapeStation 或同类方法检查 RNA 完整性。",
+   "steps": "1. 用 TRIzol 或同类试剂充分裂解细胞。\n2. 室温短暂孵育，使核蛋白复合物完全解离。\n3. 加入氯仿。\n4. 剧烈振荡，短暂孵育。\n5. 离心分层。\n6. 小心吸取上层水相，转入新的无 RNase 离心管。\n7. 加入异丙醇沉淀 RNA。\n8. 孵育后离心，沉淀 RNA。\n9. 用 75% 乙醇洗涤 RNA 沉淀。\n10. 短暂晾干沉淀。\n11. 用无 RNase 水溶解 RNA。\n12. 测定 RNA 浓度和纯度。\n13. RNA 于 -80°C 保存。",
+   "notes": "- 吸取水相时避免碰到中间层。\n- 使用无 RNase 的耗材。\n- 如果下游实验对基因组 DNA 污染敏感，加做 DNase 处理。"
+  },
+  {
+   "protocol_name": "离心柱法总 RNA 提取",
+   "category": "RNA 提取",
+   "summary": "用硅胶膜离心柱纯化总 RNA。",
+   "variable_fields": "起始样品：\n- 培养细胞或组织裂解液\n\n材料：\n- RNA 裂解液\n- 乙醇\n- RNA 离心柱\n- 洗涤液\n- DNase 处理试剂（可选）\n- 无 RNase 水",
+   "steps": "1. 用 RNA 裂解液裂解样品。\n2. 如有需要，匀浆裂解液。\n3. 加入乙醇，形成 RNA 结合条件。\n4. 将样品转入 RNA 离心柱。\n5. 离心，使 RNA 结合到柱上。\n6. 如有需要，进行柱上 DNase 处理。\n7. 洗柱。\n8. 离心晾干柱膜。\n9. 用无 RNase 水洗脱 RNA。\n10. 测定 RNA 浓度和质量。\n11. RNA 于 -80°C 保存。",
+   "notes": "- 样品量和各缓冲液体积以所用试剂盒说明书为准。\n- 用于 qPCR 且基因组 DNA 污染可能影响结果时，建议做 DNase 处理。"
+  },
+  {
+   "protocol_name": "RNA 沉淀与纯化",
+   "category": "RNA 提取",
+   "summary": "浓缩 RNA 或去除杂质。",
+   "variable_fields": "材料：\n- RNA 样品\n- 乙酸钠或乙酸铵\n- 乙醇或异丙醇\n- 75% 乙醇\n- 无 RNase 水",
+   "steps": "1. 向 RNA 样品中加入适量盐溶液。\n2. 加入醇进行沉淀。\n3. 混匀，低温孵育。\n4. 离心沉淀 RNA。\n5. 用 75% 乙醇洗涤沉淀。\n6. 小心去除乙醇。\n7. 短暂晾干。\n8. 用无 RNase 水溶解 RNA。",
+   "notes": "- RNA 沉淀可能很难看见。\n- 避免把 RNA 沉淀晾得太干。\n- 使用无 RNase 的试剂和离心管。"
+  },
+  {
+   "protocol_name": "RIPA 法提取全细胞蛋白",
+   "category": "蛋白提取",
+   "summary": "从培养细胞中提取总蛋白，用于 Western blot 或蛋白定量。",
+   "variable_fields": "起始样品：\n- 贴壁或悬浮培养的细胞\n\n材料：\n- 预冷 PBS\n- 预冷 RIPA 裂解液\n- 蛋白酶抑制剂混合物\n- 磷酸酶抑制剂混合物（研究磷酸化时）\n- 细胞刮\n- 微量离心机\n- BCA 或 Bradford 定量试剂\n\n质量控制：\n- 样品保持低温，减少蛋白降解。\n- 抑制剂现用现加。\n- 避免反复冻融。",
+   "steps": "1. 将细胞和缓冲液放在冰上。\n2. 用预冷 PBS 洗细胞。\n3. 加入含新鲜抑制剂的预冷 RIPA 裂解液。\n4. 刮下细胞，将裂解液转入离心管。\n5. 冰上孵育，期间不时混匀。\n6. 4°C 高速离心，沉淀不溶物。\n7. 将上清转入新管。\n8. 测定蛋白浓度。\n9. 如准备跑 SDS-PAGE，与上样缓冲液混合。\n10. 裂解液于 -80°C 保存，或直接进行分析。",
+   "notes": ""
+  },
+  {
+   "protocol_name": "RIPA 法提取组织蛋白",
+   "category": "蛋白提取",
+   "summary": "从组织样品中提取总蛋白。",
+   "variable_fields": "起始样品：\n- 新鲜或冻存组织\n\n材料：\n- 含抑制剂的预冷 RIPA 裂解液\n- 匀浆器\n- 微量离心机\n- BCA 或 Bradford 定量试剂",
+   "steps": "1. 裂解前组织保持冻存或置于冰上。\n2. 向组织中加入预冷 RIPA 裂解液。\n3. 充分匀浆。\n4. 裂解液冰上孵育。\n5. 4°C 离心，去除不溶物。\n6. 将上清转入新管。\n7. 测定蛋白浓度。\n8. 分装，-80°C 保存。",
+   "notes": "- 裂解液用量取决于组织量和蛋白丰度。\n- 匀浆时避免样品过热。"
+  },
+  {
+   "protocol_name": "核蛋白与胞质蛋白分离（基本流程）",
+   "category": "蛋白提取",
+   "summary": "分离胞质蛋白和核蛋白组分。",
+   "variable_fields": "材料：\n- 低渗胞质提取液\n- 温和去垢剂\n- 含盐的核蛋白提取液\n- 蛋白酶/磷酸酶抑制剂\n- 离心机",
+   "steps": "1. 收集细胞，用预冷 PBS 洗涤。\n2. 用含抑制剂的低渗缓冲液重悬细胞沉淀。\n3. 冰上孵育，使细胞胀大。\n4. 加入温和去垢剂，轻柔混匀。\n5. 离心沉淀细胞核。\n6. 收集上清，即胞质组分。\n7. 如有需要，洗涤细胞核沉淀。\n8. 用核蛋白提取液重悬细胞核沉淀。\n9. 孵育并混匀，提取核蛋白。\n10. 离心去除不溶物。\n11. 收集上清，即核组分。\n12. 如条件允许，用标志蛋白验证分离效果。",
+   "notes": "- Lamin 类蛋白可作为核标志物。\n- Tubulin 或 GAPDH 可作为胞质标志物。\n- 关键实验应验证分离质量。"
+  },
+  {
+   "protocol_name": "BCA 蛋白定量（通用流程）",
+   "category": "蛋白提取",
+   "summary": "用标准曲线测定蛋白浓度。",
+   "variable_fields": "材料：\n- 蛋白标准品，如 BSA\n- BCA 工作液\n- 蛋白样品\n- 酶标仪或分光光度计",
+   "steps": "1. 配制蛋白标准品的稀释梯度。\n2. 稀释样品，使其落在标准曲线范围内。\n3. 将标准品和样品加入孔板或管中。\n4. 加入 BCA 工作液。\n5. 按试剂说明孵育。\n6. 在推荐波长下测吸光度。\n7. 绘制标准曲线。\n8. 计算样品蛋白浓度。\n9. 乘以稀释倍数。",
+   "notes": "- 尽量用与样品相同的缓冲液配标准品。\n- 去垢剂、还原剂和螯合剂可能产生干扰，具体取决于所用方法。"
+  },
+  {
+   "protocol_name": "Bradford 蛋白定量（通用流程）",
+   "category": "蛋白提取",
+   "summary": "用考马斯亮蓝结合法估测蛋白浓度。",
+   "variable_fields": "材料：\n- 蛋白标准品，如 BSA\n- Bradford 试剂\n- 蛋白样品\n- 酶标仪或分光光度计",
+   "steps": "1. 配制蛋白标准品。\n2. 如有需要，稀释样品。\n3. 将标准品和样品加入孔板或管中。\n4. 加入 Bradford 试剂。\n5. 室温孵育。\n6. 在推荐波长下测吸光度，通常在 595 nm 附近。\n7. 绘制标准曲线。\n8. 计算样品蛋白浓度。",
+   "notes": "- Bradford 法快，但对去垢剂的兼容性敏感。\n- 用与样品缓冲液相近的缓冲液配标准品。"
+  },
+  {
+   "protocol_name": "DNA 质量检查",
+   "category": "常用质检",
+   "summary": "DNA 质量检查模板。",
+   "variable_fields": "",
+   "steps": "- 用吸光度法或荧光法测浓度。\n- A260/A280 比值，粗略估计纯度。\n- A260/A230 比值，提示有机物/盐污染。\n- 琼脂糖凝胶检查完整性和大小。\n- 需要时，用 PCR 或酶切鉴定质粒。",
+   "notes": ""
+  },
+  {
+   "protocol_name": "RNA 质量检查",
+   "category": "常用质检",
+   "summary": "RNA 质量检查模板。",
+   "variable_fields": "",
+   "steps": "- 用吸光度法或荧光法测浓度。\n- A260/A280 和 A260/A230 比值。\n- 用凝胶电泳或毛细管电泳检查完整性。\n- 用于 qPCR 时，确认已做 DNase 处理。\n- RNA 于 -80°C 保存。",
+   "notes": ""
+  },
+  {
+   "protocol_name": "蛋白裂解液质量检查",
+   "category": "常用质检",
+   "summary": "蛋白裂解液质量检查模板。",
+   "variable_fields": "",
+   "steps": "- 用 BCA 或 Bradford 法测蛋白浓度。\n- 规划 Western blot 等量上样。\n- 避免反复冻融。\n- 加入蛋白酶抑制剂。\n- 研究磷酸化时加入磷酸酶抑制剂。\n- 需要时，用标志蛋白确认提取/分离效果。",
+   "notes": ""
+  }
+ ]
+}

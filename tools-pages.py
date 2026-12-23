@@ -32,7 +32,7 @@ def t(en, zh, ja, tag='span', cls=None, attrs=''):
     inner = en if tag in ('h1', 'h2', 'h3') else html.escape(en)
     return f'<{tag}{c}{attrs} data-en="{a(en)}" data-zh="{a(zh)}" data-ja="{a(ja)}">{inner}</{tag}>'
 
-V = '20261117b'
+V = '20261223p'
 LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>'
 PRIVATE = (f'<p class="tl-private">{LOCK}' +
            t('Runs entirely in your browser. Nothing you type or paste is uploaded — it even works with Wi-Fi off.',
@@ -139,13 +139,19 @@ def page(slug, titles, desc, body, scripts=(), noindex=False, csp=None):
     with open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf8') as f:
         f.write(doc)
 
-def tool_page(slug, eyebrow, h1, lead, body, cta_args, scripts, desc, noindex=False, csp=None):
+def tool_page(slug, eyebrow, h1, lead, body, cta_args, scripts, desc, noindex=False, csp=None, compact=False):
     x = BY[slug]; n = x['name']
     crumb = ('<nav class="tl-crumb" aria-label="Breadcrumb"><a href="index.html">' +
              t('Free lab tools', '免费实验工具', '無料の実験ツール') + '</a> / ' + t(*n) + '</nav>')
+    titles = tuple(f'{nm} — {sfx}' for nm, sfx in zip(n, ('Free lab tools · Pasero', '免费实验工具 · 雀角 Pasero', '無料の実験ツール · 雀角 Pasero')))
+    if compact:  # the tool takes the first screen: one title line, then the tool; what it is and how it works go below
+        top = '<div class="tl-head tl-head-compact">' + t(*h1, tag='h1') + '</div>'
+        about = ('<section class="tl-about"><p class="dl-eyebrow">' + t(*eyebrow) + '</p>' +
+                 t(*lead, tag='p', cls='dl-lead') + PRIVATE + '</section>')
+        page(slug, titles, desc, top + body + about + cta(x['shot'], *cta_args) + more(slug) + crumb, scripts, noindex, csp)
+        return
     head = ('<div class="tl-head"><p class="dl-eyebrow">' + t(*eyebrow) + '</p>' + t(*h1, tag='h1') +
             t(*lead, tag='p', cls='dl-lead') + PRIVATE + '</div>')
-    titles = tuple(f'{nm} — {sfx}' for nm, sfx in zip(n, ('Free lab tools · Pasero', '免费实验工具 · 雀角 Pasero', '無料の実験ツール · 雀角 Pasero')))
     page(slug, titles, desc, crumb + head + body + cta(x['shot'], *cta_args) + more(slug), scripts, noindex, csp)
 
 # ---- small builders -----------------------------------------------------
@@ -527,14 +533,20 @@ POINTS = ('Points (when purchasing opens): organise 5 (long document 8), questio
           '点数（开放购买后）：整理 5 点（长文档 8 点）、提问 1 点、改写 3 点。测试期免费，有次数限制。',
           'ポイント（購入開始後）：整理 5（長い文書 8）、質問 1、書き直し 3。テスト期間中は回数制限つきで無料です。')
 proto_body = (
-  # 1) find: one search box, results tiled below
-  '<section id="pFind" class="tl-card tl-proto-find">'
-  '<form class="tl-proto-search" id="pSearch" autocomplete="off">'
-  '<span class="tl-in"><input id="pQuery" inputmode="search" spellcheck="false" placeholder="plasmid miniprep, western blot, lentivirus…"></span>'
-  '<button type="submit" class="tl-btn primary" id="pGo">' + t('Search', '搜索', '検索') + '</button></form>' +
-  t('Pasero basic protocols first, then Bio-protocol, STAR Protocols, Nature Protocols, JoVE and other journals (Europe PMC). Chinese and Japanese terms and small typos are understood. Articles marked AI can be organised (CC BY / CC0).',
-    '先列出 Pasero 整理的基础方案，再搜 Bio-protocol、STAR Protocols、Nature Protocols、JoVE 等期刊（Europe PMC）。可以用中文、日文搜，拼错一点也没关系。标着 AI 的文章可以 AI 整理（CC BY / CC0）。',
-    'まず Pasero が整理した基本プロトコル、次に Bio-protocol、STAR Protocols、Nature Protocols、JoVE などの論文（Europe PMC）。日本語・中国語や多少のスペルミスでも検索できます。AI マークの論文は AI 整理できます（CC BY / CC0）。', tag='small', cls='tl-note') +
+  # 1) Pasero's own protocols: search on top, then the list by category; a row opens in place
+  '<section id="pFind" class="tl-proto-lib">'
+  '<form class="tl-proto-search" id="pSearch" autocomplete="off" role="search">'
+  '<span class="tl-in"><input id="pQuery" type="search" inputmode="search" spellcheck="false"></span></form>'
+  '<p class="tl-note tl-proto-count" id="pCount" aria-live="polite"></p>'
+  '<div id="pList" class="tl-proto-list"></div>'
+  '</section>' +
+  # 2) more: the protocol journals and the AI organiser, below the list
+  '<section id="pMore" class="tl-card tl-proto-find">' +
+  t('Not here? Search the protocol journals', '这里没有？去方案期刊里找', 'ここにない？プロトコル誌を検索', tag='h2') +
+  t('Bio-protocol, STAR Protocols, Nature Protocols, JoVE and other journals (Europe PMC). Articles marked AI can be organised into clear steps (CC BY / CC0).',
+    'Bio-protocol、STAR Protocols、Nature Protocols、JoVE 等期刊（Europe PMC）。标着 AI 的文章可以让 AI 整理成清楚的步骤（CC BY / CC0）。',
+    'Bio-protocol、STAR Protocols、Nature Protocols、JoVE などの論文（Europe PMC）。AI マークの論文は AI でわかりやすい手順に整理できます（CC BY / CC0）。', tag='p', cls='tl-note') +
+  '<div class="tl-btns"><button type="button" class="tl-btn primary" id="pGo">' + t('Search journals', '在期刊里搜', '論文を検索') + '</button></div>'
   '<div id="pResults" class="tl-proto-results" aria-live="polite"></div>' +
   '<details class="tl-proto-paste"><summary>' + t('Or paste protocol text', '或者粘贴方案文字', 'またはプロトコルの文章を貼り付け') + '</summary>'
   '<textarea id="pPaste" class="tl-paste" spellcheck="false" placeholder="1. …"></textarea>'
@@ -542,7 +554,7 @@ proto_body = (
   '</section>' +
   # 2) organise: its own view
   '<section id="pView" class="tl-proto-view" hidden>'
-  '<div class="tl-proto-bar"><button type="button" class="tl-btn" id="pBack">' + t('← Back to results', '← 返回搜索结果', '← 検索結果に戻る') + '</button>'
+  '<div class="tl-proto-bar"><button type="button" class="tl-btn" id="pBack">' + t('← Back to protocols', '← 返回方案列表', '← プロトコル一覧に戻る') + '</button>'
   '<p class="tl-proto-src" id="pSrc"></p></div>'
   '<div id="pAccount" class="tl-card tl-proto-account"></div>'
   '<div class="tl-grid tl-proto" id="pWork">'
@@ -566,18 +578,18 @@ proto_body = (
   '<p class="tl-note" id="pLeft"></p>' + t(*POINTS, tag='p', cls='tl-note') + '</div>'
   '</div></section>')
 tool_page('protocol-organizer', ('Protocols', '实验方案', 'プロトコル'),
-  ('Find a protocol. <em>Get clear steps.</em>', '找到方案，<em>整理成清楚的步骤。</em>', 'プロトコルを探して、<em>わかりやすい手順に。</em>'),
-  ('Search the protocol journals, download the PDF, and let Pasero AI organise a protocol into purpose, materials, steps and critical points. Then ask about it or have it rewritten for your setup.',
-   '搜索方案期刊、下载 PDF，再让 Pasero AI 把方案整理成目的、材料、步骤和注意事项。还可以追问，或者让它按你的条件改写。',
-   'プロトコル誌を検索して PDF をダウンロード。Pasero AI が目的・材料・手順・注意点に整理します。質問したり、条件に合わせて書き直したりもできます。'),
+  ('Everyday lab protocols, <em>ready to use.</em>', '常用实验方案，<em>打开就能用。</em>', 'よく使うプロトコル、<em>すぐ使える。</em>'),
+  ('31 protocols organised by Pasero — buffers and media, DNA, RNA and protein extraction, and quality checks — the same ones built into the Pasero app. They are generic templates: adjust them to your kit and lab SOPs. Not here? Search Bio-protocol, STAR Protocols and other journals above, and let Pasero AI organise a protocol into clear steps.',
+   'Pasero 整理的 31 个常用方案：缓冲液和培养基配方、DNA / RNA / 蛋白提取、常用质检，和 Pasero App 里内置的是同一套。它们是通用模板，请按试剂盒说明书和本实验室规范调整。这里没有的，可以在上面搜 Bio-protocol、STAR Protocols 等期刊，再让 Pasero AI 整理成清楚的步骤。',
+   'Pasero が整理したよく使う 31 のプロトコル（バッファー・培地のレシピ、DNA / RNA / タンパク質の抽出、品質チェック）。Pasero アプリに内蔵されているものと同じです。汎用テンプレートなので、キットの説明書と研究室の規定に合わせて調整してください。ここにないものは Bio-protocol や STAR Protocols などの論文を検索し、Pasero AI でわかりやすい手順に整理できます。'),
   proto_body, (('In Pasero', '在 Pasero 里', 'Pasero なら'),
                ('Organised protocols go straight into your library.', '整理好的方案直接进方案库。', '整理したプロトコルはそのままライブラリへ。'),
                ('In the Pasero app, Add to my protocols keeps the result, syncs it to your phone, and lets you insert it into lab notes with one click.',
                 '在 Pasero 里点「加入方案库」，方案会保存下来、同步到手机，写实验笔记时一键插入。',
                 'Pasero アプリでは「マイプロトコルに追加」で保存され、スマホにも同期し、実験ノートにワンクリックで挿入できます。')),
   ['protocol-terms.js', 'protocol-basic.js', 'protocol.js'],
-  'Free protocol finder: search Bio-protocol, STAR Protocols, Nature Protocols, JoVE and other protocol journals through Europe PMC, download open-access PDFs, and organise a protocol into clear steps with Pasero AI (sign in, beta free).',
-  csp=PROTO_CSP)
+  'Free lab protocols: 31 everyday molecular biology protocols organised by Pasero (buffers, media, DNA, RNA and protein extraction, quality checks), plus a search of Bio-protocol, STAR Protocols, Nature Protocols and JoVE through Europe PMC.',
+  csp=PROTO_CSP, compact=True)
 with open(os.path.join(OUT, 'protocol-organizer.html'), encoding='utf8') as f:
     _doc = f.read()
 assert _doc.count(PRIVATE) == 1

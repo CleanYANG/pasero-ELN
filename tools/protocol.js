@@ -184,20 +184,100 @@
     var taQ = groups.length ? groups.map(function (g) { return ta(g.q.join(' OR ')); }).join(' AND ') + (restExpr ? ' AND ' + restExpr : '') : ta(fixed);
     return { raw: raw, fixed: fixed, changed: fixed !== low, groups: groups, q: q, titleQ: titleQ, taQ: taQ };
   }
-  function basicsFor(u) {
-    var ids = u.groups.map(function (g) { return g.id; });
-    var words = u.fixed.split(' ').filter(function (t) { return t.length > 2; });
-    return BASICS.map(function (b) {
-      var hay = (b.title + ' ' + b.summary).toLowerCase(), score = 0;
-      b.tags.forEach(function (t) { if (ids.indexOf(t) >= 0) score += t === b.tags[0] ? 3 : 1; });
-      words.forEach(function (w) { if (hay.indexOf(w) >= 0) score += 1; });
-      if (hay.indexOf(u.fixed) >= 0) score += 2;
-      return { b: b, score: score };
-    }).filter(function (x) { return x.score > 0 && (!ids.length || x.b.tags.some(function (t) { return ids.indexOf(t) >= 0; })); }).sort(function (a, b) { return b.score - a.score; }).slice(0, 6).map(function (x) { return x.b; });
-  }
 
-  /* ---------------- search: Pasero basics + three Europe PMC tiers ---------------- */
-  var results = [], basics = [], tiers = { journal: [], oa: [], classic: [] }, lastU = null;
+  /* ---------------- Pasero's own protocols: list by category, search, open in place ---------------- */
+  var CATS = [['recipes', 'Buffers and media', '缓冲液与培养基配方', 'バッファー・培地のレシピ'], ['dna', 'DNA extraction', 'DNA 提取', 'DNA 抽出'],
+    ['rna', 'RNA extraction', 'RNA 提取', 'RNA 抽出'], ['protein', 'Protein extraction and assays', '蛋白提取与定量', 'タンパク質の抽出と定量'],
+    ['qc', 'Quality checks', '常用质检', '品質チェック']];
+  function loc(b) { return P.lang() === 'zh' ? b.zh : b.en; }
+  var open = {};
+  function fmt(text) {  // "1. …" → numbered list, "- …" → bullets, "Label:" → small heading
+    var html = '', kind = '';
+    var close = function () { if (kind) html += '</' + kind + '>'; kind = ''; };
+    String(text || '').split('\n').forEach(function (line) {
+      var l = line.trim(), m;
+      if (!l) { close(); return; }
+      if ((m = l.match(/^\d+[.)]\s+(.*)$/))) { if (kind !== 'ol') { close(); html += '<ol>'; kind = 'ol'; } html += '<li>' + esc(m[1]) + '</li>'; return; }
+      if ((m = l.match(/^[-•]\s+(.*)$/))) { if (kind !== 'ul') { close(); html += '<ul>'; kind = 'ul'; } html += '<li>' + esc(m[1]) + '</li>'; return; }
+      close();
+      html += /[:：]$/.test(l) ? '<h5>' + esc(l.replace(/[:：]$/, '')) + '</h5>' : '<p>' + esc(l) + '</p>';
+    });
+    close();
+    return html;
+  }
+  function plainText(b) {
+    var x = loc(b);
+    return [x.title, x.summary, x.vars, T('Procedure', '步骤', '手順') + '\n' + x.steps, x.notes ? T('Notes', '注意事项', '注意点') + '\n' + x.notes : '',
+      T('Source: Pasero (pasero.app) · generic template; adjust to your kit and lab SOPs.', '来源：Pasero（pasero.app）· 通用模板，请按试剂盒说明书和本实验室规范调整。', '出典：Pasero（pasero.app）· 汎用テンプレート。キットの説明書と研究室の規定に合わせて調整してください。')]
+      .filter(Boolean).join('\n\n');
+  }
+  function row(b, i) {
+    var x = loc(b);
+    var steps = T('Procedure', '步骤', '手順'), notes = T('Notes', '注意事项', '注意点');
+    var body = '<p class="tl-proto-sum">' + esc(x.summary) + '</p>' +
+      (x.vars ? '<div class="tl-proto-sec tl-proto-vars">' + fmt(x.vars) + '</div>' : '') +
+      '<div class="tl-proto-sec"><h4>' + esc(steps) + '</h4>' + fmt(x.steps) + '</div>' +
+      (x.notes ? '<div class="tl-proto-sec"><h4>' + esc(notes) + '</h4>' + fmt(x.notes) + '</div>' : '') +
+      (P.lang() === 'ja' ? '<p class="tl-note">' + esc('このプロトコルは英語版です。') + '</p>' : '') +
+      '<p class="tl-note">' + esc(T('Generic template: adjust volumes, times and conditions to your kit and lab SOPs.', '通用模板：用量、时间和条件请按试剂盒说明书和本实验室规范调整。', '汎用テンプレート：量・時間・条件はキットの説明書と研究室の規定に合わせて調整してください。')) + '</p>' +
+      '<div class="tl-btns"><button type="button" class="tl-btn" data-copy="' + i + '">' + esc(T('Copy', '复制', 'コピー')) + '</button>' +
+      '<button type="button" class="tl-btn" data-print="' + i + '">' + esc(T('Save as PDF', '存为 PDF', 'PDF で保存')) + '</button>' +
+      '<button type="button" class="tl-btn" data-adapt="' + i + '">' + esc(T('Adapt with Pasero AI', '让 AI 按我的条件改', 'AI で条件に合わせる')) + '</button></div>';
+    return '<details class="tl-proto-row" id="' + esc(b.id) + '"' + (open[b.id] ? ' open' : '') + '><summary><strong>' + esc(x.title) + '</strong><small>' + esc(x.summary) + '</small></summary>' +
+      '<div class="tl-proto-detail">' + body + '</div></details>';
+  }
+  function matches(q) {  // the closest tier wins: title, then method, then summary, then contents
+    if (!q) return BASICS.map(function () { return true; });
+    var u = understand(q), ids = u.groups.map(function (g) { return g.id; }).filter(function (id) { return id !== 'buffer' && id !== 'quality'; });
+    var raw = q.toLowerCase().trim(), words = u.fixed.split(' ').filter(function (w) { return w.length > 1; });
+    var has = function (text) { text = text.toLowerCase(); return text.indexOf(raw) >= 0 || (words.length > 0 && words.every(function (w) { return text.indexOf(w) >= 0; })); };
+    var tiers = [
+      function (b) { return has(b.en.title + ' ' + b.zh.title); },
+      function (b) { return b.tags.some(function (t) { return ids.indexOf(t) >= 0; }); },
+      function (b) { return has(b.en.summary + ' ' + b.zh.summary); },
+      function (b) { return has([b.en.vars, b.zh.vars, b.en.steps, b.zh.steps].join(' ')); }];
+    for (var k = 0; k < tiers.length; k++) {
+      var hit = BASICS.map(tiers[k]);
+      if (hit.some(Boolean)) return hit;
+    }
+    return BASICS.map(function () { return false; });
+  }
+  function renderList() {
+    var q = ($('pQuery').value || '').trim(), hit = matches(q), n = 0, html = '';
+    CATS.forEach(function (c) {
+      var rows = BASICS.map(function (b, i) { return hit[i] && b.cat === c[0] ? row(b, i) : ''; }).join('');
+      if (!rows) return;
+      n += BASICS.filter(function (b, i) { return hit[i] && b.cat === c[0]; }).length;
+      html += '<section class="tl-proto-cat"><h3>' + esc(T(c[1], c[2], c[3])) + '</h3>' + rows + '</section>';
+    });
+    $('pList').innerHTML = html || '<p class="tl-proto-none">' + esc(T('None of Pasero\u2019s protocols match. Search the protocol journals below.', 'Pasero 的方案里没有找到，可以在下面的方案期刊里搜。', 'Pasero のプロトコルには見つかりません。下でプロトコル誌を検索できます。')) + '</p>';
+    $('pCount').textContent = q ? T(n + ' of 31 protocols', '31 个方案中找到 ' + n + ' 个', '31 件中 ' + n + ' 件') : T('31 protocols organised by Pasero · tap one to open it', 'Pasero 整理的 31 个方案 · 点一下展开', 'Pasero が整理した 31 のプロトコル · タップで開く');
+  }
+  function placeholderQ() { $('pQuery').setAttribute('placeholder', T('Search: PBS, miniprep, RNA, western blot…', '搜索：PBS、质粒小提、RNA、Western…', '検索：PBS、ミニプレップ、RNA、ウェスタン…')); }
+  $('pQuery').addEventListener('input', renderList);
+  $('pSearch').addEventListener('submit', function (ev) { ev.preventDefault(); renderList(); var first = $('pList').querySelector('details'); if (first && $('pList').querySelectorAll('details').length === 1) first.open = true; });
+  $('pList').addEventListener('toggle', function (ev) { var d = ev.target; if (d.tagName === 'DETAILS') { open[d.id] = d.open; if (d.open && window.history.replaceState) window.history.replaceState(null, '', '#' + d.id); } }, true);
+  $('pList').addEventListener('click', function (ev) {
+    var c = ev.target.closest('button[data-copy]'), p = ev.target.closest('button[data-print]'), a = ev.target.closest('button[data-adapt]');
+    if (c) P.copy(plainText(BASICS[+c.getAttribute('data-copy')]), c);
+    if (p) printText(loc(BASICS[+p.getAttribute('data-print')]).title, plainText(BASICS[+p.getAttribute('data-print')]));
+    if (a) openBasic(BASICS[+a.getAttribute('data-adapt')]);
+  });
+  function printText(title, text) {
+    var doc = '<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>body{font-family:"Noto Sans SC","Noto Sans JP",system-ui,sans-serif;color:#14241f;margin:32px 40px;font-size:12.5pt;line-height:1.6}pre{white-space:pre-wrap;font:inherit}</style></head><body><pre>' + esc(text) + '</pre></body></html>';
+    var frame = document.createElement('iframe');
+    frame.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0';
+    document.body.appendChild(frame);
+    frame.srcdoc = doc;
+    frame.onload = function () { try { frame.contentWindow.focus(); frame.contentWindow.print(); } finally { setTimeout(function () { frame.remove(); }, 2000); } };
+  }
+  (function () { var id = decodeURIComponent(location.hash.slice(1)); if (id && BASICS.some(function (b) { return b.id === id; })) open[id] = true; })();
+  placeholderQ(); renderList();
+  P.onLang(function () { placeholderQ(); renderList(); });
+  if (location.hash) setTimeout(function () { var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView({ block: 'start' }); }, 50);
+
+  /* ---------------- search: three Europe PMC tiers ---------------- */
+  var results = [], tiers = { journal: [], oa: [], classic: [] }, lastU = null;
   function epmc(query, size, sort) {
     var params = new URLSearchParams({ query: query, format: 'json', resultType: 'core', pageSize: String(size) });
     if (sort) params.set('sort', sort);
@@ -216,12 +296,6 @@
       (it.url ? '<a class="tl-btn" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(T('Open article', '打开原文', '原文を開く')) + '</a>' : '') +
       '</div></article>';
   }
-  function basicCard(b, i) {
-    return '<article class="tl-proto-item basic"><em class="tl-proto-badge basic">Pasero</em><strong>' + esc(b.title) + '</strong>' +
-      '<small>' + esc(T('Source: organised by Pasero · generic template', '来源：Pasero 整理 · 通用模板', '出典：Pasero が整理 · 汎用テンプレート')) + '</small>' +
-      '<p class="tl-proto-sum">' + esc(b.summary) + '</p>' +
-      '<div class="tl-btns"><button type="button" class="tl-btn primary" data-basic="' + i + '">' + esc(T('Open', '查看', '開く')) + '</button></div></article>';
-  }
   function section(title, note, html) {
     return html ? '<section class="tl-proto-tier"><h3>' + esc(title) + (note ? ' <small>' + esc(note) + '</small>' : '') + '</h3><div class="tl-proto-grid">' + html + '</div></section>' : '';
   }
@@ -236,18 +310,15 @@
     results = [];
     var tierHtml = function (list) { return list.map(function (it) { results.push(it); return card(it, results.length - 1); }).join(''); };
     var html = notice +
-      section(T('Pasero basic protocols', 'Pasero 基础方案', 'Pasero 基本プロトコル'), T('organised by Pasero', 'Pasero 整理', 'Pasero が整理'), basics.map(basicCard).join('')) +
       section(T('Protocol journals', '方案期刊', 'プロトコル誌'), 'Europe PMC', tierHtml(tiers.journal)) +
       section(T('Other open-access methods', '其他开放获取的方法文章', 'その他のオープンアクセスの方法論文'), 'Europe PMC', tierHtml(tiers.oa)) +
       section(T('Classic papers', '经典文献', '定番の論文'), T('most cited', '按被引次数', '被引用数順'), tierHtml(tiers.classic));
     box.innerHTML = html || '<p class="tl-note">' + esc(T('No protocols found. Try another word, or English terms.', '没有找到方案。换个说法，或者用英文关键词试试。', '見つかりませんでした。別の言い方や英語で試してください。')) + '</p>';
   }
-  $('pSearch').addEventListener('submit', function (ev) {
-    ev.preventDefault();
+  function searchJournals() {
     var q = ($('pQuery').value || '').trim();
-    if (!q) return;
+    if (!q) { $('pQuery').focus(); renderResults(T('Type what you are looking for in the search box first.', '先在上面的搜索框里输入要找的方案。', 'まず上の検索欄に探しているものを入力してください。')); return; }
     var u = lastU = understand(q);
-    basics = basicsFor(u);
     tiers = { journal: [], oa: [], classic: [] };
     renderResults();
     $('pResults').insertAdjacentHTML('beforeend', '<p class="tl-note" id="pSearching">' + esc(T('Searching Europe PMC…', '正在搜索 Europe PMC…', 'Europe PMC を検索中…')) + '</p>');
@@ -259,14 +330,13 @@
       epmc(u.titleQ + ' AND OPEN_ACCESS:y NOT ' + J, 9).catch(function () { return null; }),
       epmc(u.titleQ, 6, 'CITED desc').catch(function () { return null; })
     ]).then(function (all) {
-      if (all.every(function (x) { return x === null; }) && !basics.length) { renderResults(T('Europe PMC could not be reached. Check the connection.', '连不上 Europe PMC，请检查网络。', 'Europe PMC に接続できません。')); return; }
+      if (all.every(function (x) { return x === null; }) ) { renderResults(T('Europe PMC could not be reached. Check the connection.', '连不上 Europe PMC，请检查网络。', 'Europe PMC に接続できません。')); return; }
       tiers = { journal: keep(all[0] || []), oa: keep(all[1] || []), classic: keep(all[2] || []) };
       renderResults();
     });
-  });
+  }
+  $('pGo').addEventListener('click', searchJournals);
   $('pResults').addEventListener('click', function (ev) {
-    var bb = ev.target.closest('button[data-basic]');
-    if (bb) { openBasic(basics[+bb.getAttribute('data-basic')]); return; }
     var b = ev.target.closest('button[data-ai]'); if (!b) return;
     var it = results[+b.getAttribute('data-ai')];
     organise({ kind: 'europepmc', title: it.title, journal: it.journal, year: it.year, doi: it.doi, licence: it.licence, url: it.url, authors: it.authors }, null, it.pmcid);
@@ -336,8 +406,8 @@
   var findScroll = 0;
   function showView(on) {
     if (on) findScroll = window.scrollY;
-    $('pFind').hidden = on; $('pView').hidden = !on;
-    var head = document.querySelector('.tl-head'); if (head) head.hidden = on;
+    $('pFind').hidden = on; $('pMore').hidden = on; $('pView').hidden = !on;
+    ['.tl-head', '.tl-about'].forEach(function (sel) { var el = document.querySelector(sel); if (el) el.hidden = on; });
     window.scrollTo(0, on ? Math.max(0, $('pView').getBoundingClientRect().top + window.scrollY - 90) : findScroll);
   }
   // A request runs only while this page is open: ask before the browser closes or leaves the page.
@@ -363,6 +433,7 @@
       .then(function () { busy(false); });
   }
   function basicText(b) {
+    b = loc(b);
     return [T('Summary', '概要', '概要') + '\n' + b.summary, b.vars ? T('Variable fields', '可变参数', '変数フィールド') + '\n' + b.vars : '',
       T('Steps', '步骤', '手順') + '\n' + b.steps, T('Notes', '备注', 'メモ') + '\n' + [b.notes, T('Source: organised by Pasero (generic template; adjust to your kit and lab SOPs).', '来源：Pasero 整理（通用模板，请按试剂盒说明书和本实验室规范调整）。', '出典：Pasero が整理（汎用テンプレート。キットの説明書と研究室の規定に合わせて調整してください）。')].filter(Boolean).join('\n\n')]
       .filter(Boolean).join('\n\n');
@@ -372,8 +443,8 @@
     showView(true);
     $('pWork').style.display = '';
     pending = null;
-    draft = { source: { kind: 'pasero', title: b.title }, text: basicText(b), history: [] };
-    $('pTitle').value = b.title; $('pCat').value = 'Pasero'; $('pBody').value = draft.text;
+    draft = { source: { kind: 'pasero', title: loc(b).title }, text: basicText(b), history: [] };
+    $('pTitle').value = loc(b).title; $('pCat').value = 'Pasero'; $('pBody').value = draft.text;
     $('pEmpty').hidden = true; $('pBusy').hidden = true; $('pDoc').hidden = false;
     history(); renderAccount();
   }

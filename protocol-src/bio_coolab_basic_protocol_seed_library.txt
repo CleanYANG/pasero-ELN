@@ -1,0 +1,837 @@
+Bio Coolab Basic Protocol Seed Library
+Version: 0.1
+Language: English
+Purpose: Starter protocol text for ELN template import.
+
+Note:
+These are generic laboratory templates. Users should adjust reagent volumes, incubation time, centrifugation conditions, and safety controls according to sample type, reagent supplier, instrument, and institutional SOPs.
+
+============================================================
+SECTION 1. BASIC REAGENT RECIPES
+============================================================
+
+1. 1x PBS, pH 7.4, 1 L
+
+Purpose:
+General wash buffer for cells, tissues, and immunoassays.
+
+Reagents:
+- NaCl: 8.0 g
+- KCl: 0.2 g
+- Na2HPO4 (anhydrous): 1.44 g
+- KH2PO4: 0.24 g
+- Distilled water: to 1 L
+- HCl or NaOH: for pH adjustment
+
+Procedure:
+1. Add ~800 mL distilled water to a clean bottle.
+2. Add NaCl, KCl, Na2HPO4, and KH2PO4.
+3. Stir until fully dissolved.
+4. Adjust pH to 7.4.
+5. Bring volume to 1 L with distilled water.
+6. Sterilize by autoclaving or filtration if required.
+7. Store at room temperature or 4°C.
+
+Notes:
+- For cell culture use, prepare sterile PBS.
+- Do not add calcium or magnesium unless specifically required.
+- Na2HPO4 is given as anhydrous. If you use the dodecahydrate (Na2HPO4·12H2O), weigh about 3.63 g.
+
+
+2. 10x PBS, pH 7.4, 1 L
+
+Purpose:
+Stock solution for preparing 1x PBS.
+
+Reagents:
+- NaCl: 80 g
+- KCl: 2 g
+- Na2HPO4 (anhydrous): 14.4 g
+- KH2PO4: 2.4 g
+- Distilled water: to 1 L
+
+Procedure:
+1. Dissolve all salts in ~800 mL distilled water.
+2. Adjust pH to 7.4.
+3. Bring volume to 1 L.
+4. Sterilize if needed.
+5. Dilute 1:10 with distilled water to prepare 1x PBS.
+
+Notes:
+- Na2HPO4 is given as anhydrous. If you use the dodecahydrate (Na2HPO4·12H2O), weigh about 36.3 g.
+
+
+3. 50x TAE Buffer, 1 L
+
+Purpose:
+Stock electrophoresis buffer for agarose gel electrophoresis.
+
+Reagents:
+- Tris base: 242 g
+- Glacial acetic acid: 57.1 mL
+- 0.5 M EDTA, pH 8.0: 100 mL
+- Distilled water: to 1 L
+
+Procedure:
+1. Add Tris base to ~700 mL distilled water.
+2. Add glacial acetic acid carefully.
+3. Add 0.5 M EDTA, pH 8.0.
+4. Mix until fully dissolved.
+5. Bring volume to 1 L.
+6. Store at room temperature.
+7. Dilute to 1x before use.
+
+Notes:
+- For 1x TAE, dilute 20 mL 50x TAE into 980 mL water.
+
+
+4. 10x TBE Buffer, 1 L
+
+Purpose:
+Electrophoresis buffer for DNA gels with better buffering capacity than TAE.
+
+Reagents:
+- Tris base: 108 g
+- Boric acid: 55 g
+- 0.5 M EDTA, pH 8.0: 40 mL
+- Distilled water: to 1 L
+
+Procedure:
+1. Dissolve Tris base and boric acid in ~800 mL water.
+2. Add EDTA.
+3. Bring volume to 1 L.
+4. Store at room temperature.
+5. Dilute to 1x before use.
+
+
+5. TE Buffer, pH 8.0, 100 mL
+
+Purpose:
+Storage buffer for DNA.
+
+Reagents:
+- 1 M Tris-HCl, pH 8.0: 1 mL
+- 0.5 M EDTA, pH 8.0: 0.2 mL
+- Nuclease-free water: to 100 mL
+
+Final concentration:
+- 10 mM Tris-HCl
+- 1 mM EDTA
+
+Procedure:
+1. Add Tris-HCl and EDTA to ~80 mL nuclease-free water.
+2. Mix well.
+3. Bring volume to 100 mL.
+4. Store at room temperature or 4°C.
+
+
+6. 3 M Sodium Acetate, pH 5.2, 100 mL
+
+Purpose:
+DNA/RNA precipitation.
+
+Reagents:
+- Sodium acetate trihydrate: 40.8 g
+- Nuclease-free water: to 100 mL
+- Glacial acetic acid: for pH adjustment
+
+Procedure:
+1. Dissolve sodium acetate trihydrate in ~70 mL nuclease-free water.
+2. Adjust pH to 5.2 with glacial acetic acid.
+3. Bring volume to 100 mL.
+4. Sterilize by filtration.
+5. Store at room temperature.
+
+
+7. 70% Ethanol, 100 mL
+
+Purpose:
+DNA/RNA wash, surface disinfection, and sample processing.
+
+Reagents:
+- Absolute ethanol: 70 mL
+- Distilled or nuclease-free water: 30 mL
+
+Procedure:
+1. Mix ethanol and water thoroughly.
+2. Label with concentration and preparation date.
+3. Store tightly capped.
+
+Notes:
+- Use nuclease-free water when preparing ethanol for nucleic acid work.
+
+
+8. LB Broth, 1 L
+
+Purpose:
+Bacterial culture medium.
+
+Reagents:
+- Tryptone: 10 g
+- Yeast extract: 5 g
+- NaCl: 10 g
+- Distilled water: to 1 L
+
+Procedure:
+1. Dissolve tryptone, yeast extract, and NaCl in ~900 mL water.
+2. Bring volume to 1 L.
+3. Autoclave.
+4. Cool before adding antibiotics if needed.
+
+Notes:
+- Add antibiotics only after medium cools to approximately 50–60°C.
+
+
+9. LB Agar, 1 L
+
+Purpose:
+Bacterial agar plates.
+
+Reagents:
+- Tryptone: 10 g
+- Yeast extract: 5 g
+- NaCl: 10 g
+- Agar: 15 g
+- Distilled water: to 1 L
+
+Procedure:
+1. Dissolve all components in water.
+2. Autoclave.
+3. Cool to ~50–60°C.
+4. Add antibiotic if required.
+5. Pour plates under sterile conditions.
+6. Store plates at 4°C.
+
+
+10. 1% Agarose Gel, 50 mL
+
+Purpose:
+DNA electrophoresis.
+
+Reagents:
+- Agarose: 0.5 g
+- 1x TAE or 1x TBE: 50 mL
+- DNA stain: according to supplier instructions
+
+Procedure:
+1. Add agarose to electrophoresis buffer.
+2. Heat until agarose is fully dissolved.
+3. Cool to ~55–60°C.
+4. Add DNA stain if used in-gel.
+5. Pour into gel tray with comb.
+6. Allow gel to solidify.
+7. Run with matching 1x electrophoresis buffer.
+
+
+11. RIPA Lysis Buffer, 100 mL
+
+Purpose:
+Whole-cell protein extraction.
+
+Reagents:
+- 1 M Tris-HCl, pH 7.4 or 7.5: 5 mL
+- 5 M NaCl: 3 mL
+- NP-40 or Triton X-100: 1 mL
+- Sodium deoxycholate: 0.5 g
+- 10% SDS: 1 mL
+- EDTA, optional, 0.5 M: 0.2 mL
+- Distilled water: to 100 mL
+- Protease/phosphatase inhibitors: add fresh before use
+
+Final concentration:
+- 50 mM Tris-HCl
+- 150 mM NaCl
+- 1% NP-40 or Triton X-100
+- 0.5% sodium deoxycholate
+- 0.1% SDS
+- 1 mM EDTA, optional
+
+Procedure:
+1. Dissolve components in water.
+2. Adjust pH if necessary.
+3. Bring volume to 100 mL.
+4. Store at 4°C.
+5. Add inhibitors immediately before use.
+
+
+12. 5x SDS-PAGE Sample Buffer, 10 mL
+
+Purpose:
+Protein sample loading for SDS-PAGE.
+
+Reagents:
+- 1 M Tris-HCl, pH 6.8: 3.125 mL
+- SDS: 1.0 g
+- Glycerol: 5 mL
+- Bromophenol blue: 5–10 mg
+- Distilled water: to 10 mL
+- Reducing agent: add DTT or beta-mercaptoethanol fresh before use
+
+Typical final in 1x:
+- 62.5 mM Tris-HCl, pH 6.8
+- 2% SDS
+- 10% glycerol
+- tracking dye
+- reducing agent if required
+
+Procedure:
+1. Mix Tris-HCl, SDS, glycerol, and bromophenol blue.
+2. Bring volume to 10 mL.
+3. Aliquot and store at -20°C.
+4. Add reducing agent freshly if not included.
+
+
+13. 10x TBS, pH 7.6, 1 L
+
+Purpose:
+Stock solution for preparing TBST. Dilute 1:10 for 1x TBS.
+
+Reagents:
+- Tris base: 24 g
+- NaCl: 88 g
+- Distilled water: to 1 L
+- Concentrated HCl: for pH adjustment
+
+Final concentration:
+- 10x: 200 mM Tris, 1.5 M NaCl
+- 1x after dilution: 20 mM Tris, 150 mM NaCl
+
+Procedure:
+1. Dissolve Tris base and NaCl in ~900 mL distilled water.
+2. Adjust pH to 7.6 with concentrated HCl.
+3. Bring volume to 1 L with distilled water.
+4. Store at 4°C and use within about 3 months.
+
+Notes:
+- The pH of Tris changes with temperature; adjust it at room temperature.
+- Recipes differ slightly between sources (some use 0.5 M Tris or pH 7.4); this is the common Western blot version.
+
+
+14. TBST, 1 L
+
+Purpose:
+Western blot washing buffer.
+
+Reagents:
+- 10x TBS: 100 mL
+- Tween-20: 1 mL
+- Distilled water: to 1 L
+
+Final concentration:
+- 1x TBS
+- 0.1% Tween-20
+
+Procedure:
+1. Add 10x TBS to ~800 mL water.
+2. Add Tween-20.
+3. Mix thoroughly.
+4. Bring volume to 1 L.
+
+
+15. 5% Milk Blocking Buffer in TBST, 100 mL
+
+Purpose:
+Western blot membrane blocking.
+
+Reagents:
+- Non-fat dry milk: 5 g
+- TBST: to 100 mL
+
+Procedure:
+1. Add milk powder to TBST.
+2. Mix until fully suspended.
+3. Prepare fresh before use when possible.
+
+Notes:
+- For phospho-specific antibodies, BSA blocking may be preferable.
+
+
+16. 5% BSA Blocking Buffer in TBST, 100 mL
+
+Purpose:
+Western blot blocking for phospho-protein detection or milk-sensitive antibodies.
+
+Reagents:
+- BSA: 5 g
+- TBST: to 100 mL
+
+Procedure:
+1. Add BSA to TBST.
+2. Mix until dissolved.
+3. Prepare fresh or store short term at 4°C.
+
+
+============================================================
+SECTION 2. DNA EXTRACTION PROTOCOLS
+============================================================
+
+17. Genomic DNA Extraction from Cultured Cells, Spin-Column Style
+
+Purpose:
+Purify genomic DNA from cultured mammalian cells for PCR, genotyping, or qPCR.
+
+Input:
+- 1 x 10^5 to 5 x 10^6 cultured cells
+
+Materials:
+- Cell pellet
+- PBS
+- Lysis buffer compatible with DNA purification
+- Proteinase K
+- Ethanol
+- DNA spin column and wash buffers
+- Elution buffer or nuclease-free water
+
+Procedure:
+1. Harvest cells and pellet by centrifugation.
+2. Remove supernatant and wash once with PBS.
+3. Add DNA lysis buffer and Proteinase K.
+4. Mix thoroughly and incubate until cells are fully lysed.
+5. Add ethanol or binding buffer according to the column chemistry.
+6. Transfer lysate to a DNA spin column.
+7. Centrifuge to bind DNA.
+8. Wash the column with the recommended wash buffers.
+9. Dry the membrane by an additional centrifugation step.
+10. Elute DNA with elution buffer or nuclease-free water.
+11. Measure DNA concentration and purity.
+12. Store DNA at 4°C for short term or -20°C for long term.
+
+Quality Control:
+- A260/A280 is commonly used as a rough purity indicator.
+- Run an agarose gel if DNA integrity is important.
+
+Notes:
+- Avoid vigorous vortexing if high molecular weight DNA is required.
+- Always follow the specific kit manual when using a commercial column kit.
+
+
+18. Crude Genomic DNA Extraction for PCR Screening
+
+Purpose:
+Rapid DNA preparation for colony PCR, genotyping PCR, or screening.
+
+Input:
+- Small cell pellet or small tissue fragment
+
+Materials:
+- Alkaline or detergent-based crude lysis buffer
+- Proteinase K, optional
+- Heat block
+- Centrifuge
+
+Procedure:
+1. Place sample into a PCR tube or microcentrifuge tube.
+2. Add crude lysis buffer.
+3. Incubate at elevated temperature until lysed.
+4. Inactivate Proteinase K if used.
+5. Centrifuge briefly to pellet debris.
+6. Use a small volume of supernatant as PCR template.
+
+Notes:
+- Crude extracts are usually not suitable for long-term storage or sensitive downstream applications.
+- Use purified DNA when accurate quantification or sequencing is required.
+
+
+19. Plasmid Miniprep, Alkaline Lysis Style
+
+Purpose:
+Purify plasmid DNA from E. coli culture.
+
+Input:
+- 1–5 mL overnight bacterial culture
+
+Materials:
+- Resuspension buffer
+- Alkaline lysis buffer
+- Neutralization buffer
+- Plasmid spin column or precipitation reagents
+- Wash buffer
+- Elution buffer or nuclease-free water
+
+Procedure:
+1. Pellet bacterial culture by centrifugation.
+2. Remove supernatant completely.
+3. Resuspend pellet thoroughly in resuspension buffer.
+4. Add alkaline lysis buffer and mix gently by inversion.
+5. Do not vortex after lysis.
+6. Add neutralization buffer and mix immediately by inversion.
+7. Centrifuge to pellet cell debris and chromosomal DNA.
+8. Transfer cleared lysate to a plasmid spin column.
+9. Wash the column according to kit instructions.
+10. Dry the membrane.
+11. Elute plasmid DNA.
+12. Check DNA concentration and quality.
+13. Confirm plasmid by restriction digestion, PCR, or sequencing if needed.
+
+Notes:
+- Overgrown cultures may reduce plasmid quality.
+- Gentle mixing reduces genomic DNA contamination.
+
+
+20. DNA Ethanol Precipitation
+
+Purpose:
+Concentrate DNA or remove salts from DNA solution.
+
+Materials:
+- DNA sample
+- 3 M sodium acetate, pH 5.2
+- 100% ethanol
+- 70% ethanol
+- Nuclease-free water or TE buffer
+
+Procedure:
+1. Add 1/10 volume of 3 M sodium acetate to the DNA sample.
+2. Add 2–2.5 volumes of cold 100% ethanol.
+3. Mix and incubate at low temperature.
+4. Centrifuge to pellet DNA.
+5. Carefully remove supernatant.
+6. Wash pellet with 70% ethanol.
+7. Centrifuge again and remove ethanol.
+8. Air-dry the pellet briefly.
+9. Resuspend DNA in nuclease-free water or TE buffer.
+
+Notes:
+- Do not over-dry the pellet, as this can make DNA difficult to dissolve.
+- Glycogen or carrier may help when precipitating very small amounts of DNA.
+
+
+============================================================
+SECTION 3. RNA EXTRACTION PROTOCOLS
+============================================================
+
+21. Total RNA Extraction from Cultured Cells, TRIzol-Style
+
+Purpose:
+Extract total RNA from cultured cells using acid guanidinium thiocyanate-phenol-chloroform chemistry.
+
+Input:
+- Cultured cells or cell pellet
+
+Materials:
+- TRIzol or equivalent phenol/guanidinium reagent
+- Chloroform
+- Isopropanol
+- 75% ethanol prepared with RNase-free water
+- RNase-free water
+- RNase-free tubes and tips
+
+Safety:
+- Phenol/chloroform reagents are hazardous.
+- Work in a chemical fume hood and wear appropriate PPE.
+
+Procedure:
+1. Lyse cells thoroughly in TRIzol or equivalent reagent.
+2. Incubate briefly at room temperature to allow complete dissociation of nucleoprotein complexes.
+3. Add chloroform.
+4. Shake vigorously and incubate briefly.
+5. Centrifuge to separate phases.
+6. Carefully transfer the upper aqueous phase to a new RNase-free tube.
+7. Add isopropanol to precipitate RNA.
+8. Incubate and centrifuge to pellet RNA.
+9. Wash RNA pellet with 75% ethanol.
+10. Air-dry the pellet briefly.
+11. Dissolve RNA in RNase-free water.
+12. Measure RNA concentration and purity.
+13. Store RNA at -80°C.
+
+Quality Control:
+- A260/A280 and A260/A230 can indicate purity.
+- RNA integrity should be checked by gel, Bioanalyzer, TapeStation, or equivalent when needed.
+
+Notes:
+- Avoid disturbing the interphase when collecting the aqueous phase.
+- Use RNase-free consumables.
+- Include DNase treatment if downstream applications are sensitive to genomic DNA contamination.
+
+
+22. Column-Based Total RNA Extraction
+
+Purpose:
+Purify total RNA using silica membrane spin columns.
+
+Input:
+- Cultured cells or tissue lysate
+
+Materials:
+- RNA lysis buffer
+- Ethanol
+- RNA spin column
+- Wash buffers
+- DNase treatment reagents, optional
+- RNase-free water
+
+Procedure:
+1. Lyse sample in RNA lysis buffer.
+2. Homogenize lysate if needed.
+3. Add ethanol to create RNA binding conditions.
+4. Transfer sample to RNA spin column.
+5. Centrifuge to bind RNA.
+6. Perform on-column DNase treatment if required.
+7. Wash the column.
+8. Dry the membrane by centrifugation.
+9. Elute RNA with RNase-free water.
+10. Measure RNA concentration and quality.
+11. Store RNA at -80°C.
+
+Notes:
+- Follow the specific column kit manual for sample amount and buffer volumes.
+- DNase treatment is recommended for qPCR when genomic DNA contamination may affect results.
+
+
+23. RNA Precipitation and Cleanup
+
+Purpose:
+Concentrate RNA or remove contaminants.
+
+Materials:
+- RNA sample
+- Sodium acetate or ammonium acetate
+- Ethanol or isopropanol
+- 75% ethanol
+- RNase-free water
+
+Procedure:
+1. Add appropriate salt solution to RNA sample.
+2. Add alcohol for precipitation.
+3. Mix and incubate at low temperature.
+4. Centrifuge to pellet RNA.
+5. Wash pellet with 75% ethanol.
+6. Remove ethanol carefully.
+7. Air-dry briefly.
+8. Dissolve RNA in RNase-free water.
+
+Notes:
+- RNA pellets can be difficult to see.
+- Avoid over-drying RNA pellets.
+- Use RNase-free reagents and tubes.
+
+
+============================================================
+SECTION 4. PROTEIN EXTRACTION PROTOCOLS
+============================================================
+
+24. Whole-Cell Protein Extraction Using RIPA Buffer
+
+Purpose:
+Extract total protein from cultured cells for western blot or protein assay.
+
+Input:
+- Cultured adherent or suspension cells
+
+Materials:
+- Ice-cold PBS
+- Ice-cold RIPA buffer
+- Protease inhibitor cocktail
+- Phosphatase inhibitor cocktail, if studying phosphorylation
+- Cell scraper
+- Microcentrifuge
+- BCA or Bradford assay reagents
+
+Procedure:
+1. Place cells and buffers on ice.
+2. Wash cells with ice-cold PBS.
+3. Add ice-cold RIPA buffer containing fresh inhibitors.
+4. Scrape cells and transfer lysate to a microcentrifuge tube.
+5. Incubate on ice with occasional mixing.
+6. Centrifuge at high speed at 4°C to pellet insoluble debris.
+7. Transfer supernatant to a new tube.
+8. Measure protein concentration.
+9. Mix with SDS sample buffer if preparing for SDS-PAGE.
+10. Store lysate at -80°C or proceed to analysis.
+
+Quality Control:
+- Keep samples cold to reduce protein degradation.
+- Use inhibitors freshly.
+- Avoid repeated freeze-thaw cycles.
+
+
+25. Protein Extraction from Tissue Using RIPA Buffer
+
+Purpose:
+Extract total protein from tissue samples.
+
+Input:
+- Fresh or frozen tissue
+
+Materials:
+- Ice-cold RIPA buffer with inhibitors
+- Homogenizer
+- Microcentrifuge
+- BCA or Bradford assay reagents
+
+Procedure:
+1. Keep tissue frozen or on ice before lysis.
+2. Add ice-cold RIPA buffer to tissue.
+3. Homogenize thoroughly.
+4. Incubate lysate on ice.
+5. Centrifuge at 4°C to remove insoluble material.
+6. Transfer supernatant to a new tube.
+7. Measure protein concentration.
+8. Aliquot and store at -80°C.
+
+Notes:
+- Buffer volume depends on tissue amount and protein abundance.
+- Avoid overheating during homogenization.
+
+
+26. Nuclear and Cytoplasmic Fractionation, Basic Workflow
+
+Purpose:
+Separate cytoplasmic and nuclear protein fractions.
+
+Materials:
+- Hypotonic cytoplasmic extraction buffer
+- Mild detergent
+- Nuclear extraction buffer with salt
+- Protease/phosphatase inhibitors
+- Centrifuge
+
+Procedure:
+1. Harvest cells and wash with cold PBS.
+2. Resuspend cell pellet in hypotonic buffer with inhibitors.
+3. Incubate on ice to swell cells.
+4. Add mild detergent and mix gently.
+5. Centrifuge to pellet nuclei.
+6. Collect supernatant as cytoplasmic fraction.
+7. Wash nuclear pellet if needed.
+8. Resuspend nuclear pellet in nuclear extraction buffer.
+9. Incubate with mixing to extract nuclear proteins.
+10. Centrifuge to remove insoluble debris.
+11. Collect supernatant as nuclear fraction.
+12. Validate fractionation by marker proteins if possible.
+
+Notes:
+- Lamin proteins can be used as nuclear markers.
+- Tubulin or GAPDH can be used as cytoplasmic markers.
+- Fractionation quality should be validated for critical experiments.
+
+
+27. BCA Protein Assay, General Workflow
+
+Purpose:
+Determine protein concentration using a standard curve.
+
+Materials:
+- Protein standards, such as BSA
+- BCA working reagent
+- Protein samples
+- Plate reader or spectrophotometer
+
+Procedure:
+1. Prepare a dilution series of protein standards.
+2. Dilute samples to fall within the standard curve range.
+3. Add standards and samples to plate or tubes.
+4. Add BCA working reagent.
+5. Incubate according to reagent instructions.
+6. Measure absorbance at the recommended wavelength.
+7. Generate a standard curve.
+8. Calculate sample protein concentration.
+9. Apply dilution factor.
+
+Notes:
+- Use the same buffer background for standards when possible.
+- Detergents, reducing agents, and chelators may interfere depending on the assay chemistry.
+
+
+28. Bradford Protein Assay, General Workflow
+
+Purpose:
+Estimate protein concentration using Coomassie dye binding.
+
+Materials:
+- Protein standards, such as BSA
+- Bradford reagent
+- Protein samples
+- Plate reader or spectrophotometer
+
+Procedure:
+1. Prepare protein standards.
+2. Dilute samples if needed.
+3. Add standards and samples to plate or tubes.
+4. Add Bradford reagent.
+5. Incubate at room temperature.
+6. Measure absorbance at the recommended wavelength, commonly near 595 nm.
+7. Generate a standard curve.
+8. Calculate sample protein concentration.
+
+Notes:
+- Bradford assay is fast but sensitive to detergent compatibility.
+- Use standards prepared in a buffer similar to the sample buffer.
+
+
+============================================================
+SECTION 5. COMMON QUALITY CHECKS
+============================================================
+
+29. DNA Quality Check
+
+Recommended checks:
+- Concentration by absorbance or fluorescence assay.
+- A260/A280 ratio as rough purity estimate.
+- A260/A230 ratio for organic/salt contamination.
+- Agarose gel for integrity and size.
+- PCR or restriction digestion for plasmid identity when required.
+
+
+30. RNA Quality Check
+
+Recommended checks:
+- Concentration by absorbance or fluorescence assay.
+- A260/A280 and A260/A230 ratios.
+- Integrity by gel electrophoresis or capillary electrophoresis.
+- DNase treatment confirmation when using qPCR.
+- Store RNA at -80°C.
+
+
+31. Protein Lysate Quality Check
+
+Recommended checks:
+- Protein concentration by BCA or Bradford assay.
+- Equal loading plan for western blot.
+- Avoid repeated freeze-thaw.
+- Include protease inhibitors.
+- Include phosphatase inhibitors for phosphorylation studies.
+- Confirm extraction/fractionation with marker proteins when needed.
+
+
+============================================================
+SECTION 6. TEMPLATE METADATA FOR ELN IMPORT
+============================================================
+
+Suggested metadata fields:
+- Protocol title
+- Category
+- Sample type
+- Input amount
+- Reagents
+- Equipment
+- Procedure
+- Quality control
+- Troubleshooting notes
+- Safety notes
+- Date imported
+- Source note
+- User modifications
+
+Suggested categories:
+- Buffer recipe
+- DNA extraction
+- RNA extraction
+- Protein extraction
+- Protein assay
+- Electrophoresis
+- Western blot preparation
+- General molecular biology
+
+============================================================
+SECTION 7. SOURCE NOTES
+============================================================
+
+This seed text was written as a generic ELN starter library using common molecular biology practice and cross-checked against manufacturer or educational resources, including:
+- Thermo Fisher TRIzol reagent documentation for total RNA extraction principles.
+- QIAGEN DNeasy Blood & Tissue documentation for spin-column DNA purification principles.
+- Abcam western blot sample preparation resources for RIPA/SDS lysis workflows.
+- Bio-Rad Bradford Protein Assay documentation for standard-curve protein quantification.
+
+Users should verify final conditions against their own reagent manuals, sample types, and institutional SOPs before experimental use.
