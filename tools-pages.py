@@ -506,7 +506,7 @@ with open(os.path.join(OUT, 'figure.html'), encoding='utf8') as f:
     _doc = f.read()
 assert _doc.count(PRIVATE) == 1
 # the canvas takes the first screen: one title line above it, everything else below
-FIG_V = '20261223b'
+FIG_V = '20261223q'
 _text = re.search(r'<span (data-en=.*?)</span></p>$', FIG_PRIVATE, re.S).group(1)
 FIG_BAR = ('<div class="tl-figure-bar">' + t('Genes and plasmids, <em>drawn to scale.</em>', '基因和质粒，<em>按真实比例画。</em>', '遺伝子もプラスミドも、<em>縮尺どおりに。</em>', tag='h1') +
            t('Free gene and plasmid maps · no sign-up', '免费画基因结构和质粒图谱 · 无需注册', '遺伝子とプラスミドの作図 · 無料・登録不要', tag='p', cls='tl-figure-tag') +

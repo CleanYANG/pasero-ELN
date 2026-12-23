@@ -17,6 +17,13 @@
   window.addEventListener('resize', size);
   window.addEventListener('load', size);
   var current = lang();
+  // Exports from the canvas carry a QR code to pasero.app (figure-qr.js runs inside the frame)
+  frame.addEventListener('load', function () {
+    try {
+      var d = frame.contentDocument; if (!d || d.getElementById('paseroQr')) return;
+      var s = d.createElement('script'); s.id = 'paseroQr'; s.src = '../figure-qr.js?v=20261223q'; d.body.appendChild(s);
+    } catch (e) { /* frame not ready */ }
+  });
   frame.src = 'figure/app.html?lang=' + current;
   function tell() {
     var l = lang();
