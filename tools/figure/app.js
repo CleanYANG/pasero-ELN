@@ -2056,7 +2056,6 @@ function texts() {
   document.querySelectorAll("[data-tip]").forEach(b => b.title = tr(b.dataset.tip));
   $("newBtn").textContent = tr("newFig"); $("exportBtn").textContent = tr("export") + " ▾";
   $("ctaBtn").textContent = tr("cta"); $("ctaBtn").title = tr("ctaTip");
-  starterTexts();
   $("search").placeholder = tr("search");
   $("zoomFit").textContent = tr("fitShort"); fullLabel(); $("styleBtn").textContent = tr("style") + " ▾";
   $("size").innerHTML = SIZES.map(s => `<option value="${s}">${S.t.sizes[s]}</option>`).join("");
@@ -2189,18 +2188,6 @@ function setLang(lang) {
   texts();
 }
 function localStorageText() { try { return localStorage.getItem(STORE) || ""; } catch (e) { return ""; } }
-/* An empty canvas asks what to draw, and opens the matching tab. */
-const GENE_ART = '<svg viewBox="0 0 184 58" aria-hidden="true"><g stroke="#222b33" stroke-width="1.6" fill="#d5dae0"><path d="M4 29H180" fill="none"/><path d="M12 22h14v14H12z" fill="#fff"/><path d="M26 18h16v22H26zM70 18h11v22H70zM98 18h26v22H98z"/><path d="M150 18h14v22h-14z" fill="#3b5b7a"/><path d="M164 22h12v14h-12z" fill="#fff"/></g></svg>';
-const PLASMID_ART = '<svg viewBox="0 0 184 58" aria-hidden="true"><g fill="none" stroke-linecap="butt"><circle cx="92" cy="29" r="22" stroke="#222b33" stroke-width="1.6"/><path d="M92 7a22 22 0 0 1 20.7 14.5" stroke="#3b5b7a" stroke-width="8"/><path d="M111 40a22 22 0 0 1-24 10.4" stroke="#aeb7c0" stroke-width="8"/><path d="M71.300 21.500a22 22 0 0 1 7-9.500" stroke="#aeb7c0" stroke-width="8"/></g></svg>';
-function starterTexts() {
-  $("stHead").textContent = tr("stHead");
-  [["stGene", GENE_ART], ["stPlasmid", PLASMID_ART]].forEach(([id, art]) => { const b = $(id); b.innerHTML = art + "<strong></strong><span></span>"; b.querySelector("strong").textContent = tr(id); b.querySelector("span").textContent = tr(id + "Sub"); });
-}
-function starter() { $("starter").classList.toggle("show", !!S.ready && !canvas.getObjects().length); }
-["object:added", "object:removed", "canvas:cleared"].forEach(ev => canvas.on(ev, () => setTimeout(starter, 0)));
-function openTab(tab, field) { if ($("main").classList.contains("nolib")) $("libToggle").click(); S.tab = tab; renderTabs(); renderGrid(); const f = $(field); if (f) f.focus(); }
-$("stGene").onclick = () => { S.gene.mode = "find"; openTab("gene", "gQ"); };
-$("stPlasmid").onclick = () => { S.pp.mode = "vec"; openTab("plasmid", "ppQ"); };
 async function start() {
   S.watermark = "Made with Pasero · pasero.app";
   S.web = true;
@@ -2217,7 +2204,6 @@ async function start() {
   S.history = [sceneJSON()]; S.future = []; updateButtons();
   $("size").value = SIZES.includes(`${S.w}x${S.h}`) ? `${S.w}x${S.h}` : SIZES[0];
   S.ready = true;
-  starter();
 }
 window.addEventListener("message", e => {
   if (e.origin !== location.origin || !e.data || e.data.type !== "pasero-lang") return;

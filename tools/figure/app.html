@@ -155,16 +155,6 @@ select.gfull{width:100%;border:1px solid var(--line);border-radius:6px;padding:3
 .btns button.wide{grid-column:1/-1}
 
 a.pill{display:inline-flex;align-items:center;text-decoration:none}
-#stage{position:relative}
-#starter{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;pointer-events:none;z-index:3;padding:16px}
-#starter.show{display:flex}
-#starter>b{font-size:20px;color:#222b33}
-#starter>div{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-#starter button{pointer-events:auto;width:216px;text-align:left;background:#fff;border:1.5px solid #c9d0d6;border-radius:10px;padding:14px 16px;cursor:pointer;font:inherit;color:#222b33}
-#starter button:hover,#starter button:focus-visible{border-color:#3b5b7a;outline:none;background:#f6f8fa}
-#starter svg{display:block;width:100%;height:58px;margin-bottom:10px}
-#starter strong{display:block;font-size:15px}
-#starter span{font-size:13px;color:#56616b}
 html,body{height:100%}
 #app{border:0;border-radius:0}
 @media (max-width:760px){
@@ -178,7 +168,6 @@ html,body{height:100%}
   #props.open{position:absolute;right:0;top:0;bottom:0;z-index:6;box-shadow:-8px 0 24px rgba(20,36,31,.12)}
   #stage{min-height:320px}
   #title{width:110px}
-  #starter.show{display:none}
 }
 </style>
 </head>
@@ -214,7 +203,7 @@ html,body{height:100%}
       <div id="grid"></div>
     </div>
     <div id="stageBox">
-      <div id="stage"><div id="stageInner"><div id="canvasWrap"><canvas id="c"></canvas></div></div><div id="starter"><b id="stHead"></b><div><button type="button" id="stGene"></button><button type="button" id="stPlasmid"></button></div></div><div id="toast"></div><div id="busy"></div></div>
+      <div id="stage"><div id="stageInner"><div id="canvasWrap"><canvas id="c"></canvas></div></div><div id="toast"></div><div id="busy"></div></div>
       <div id="zoombar"><button id="zoomOut" data-tip="zout">−</button><button id="zoomv" data-tip="z100">100%</button><button id="zoomIn" data-tip="zin">+</button><i></i><button id="zoomFit" data-tip="fit"></button></div>
     </div>
     <div id="props"><div id="propsIn"></div></div>

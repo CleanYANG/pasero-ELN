@@ -499,8 +499,22 @@ tool_page('figure', ('Figures', '科研作图', '作図'),
 with open(os.path.join(OUT, 'figure.html'), encoding='utf8') as f:
     _doc = f.read()
 assert _doc.count(PRIVATE) == 1
+# the canvas takes the first screen: one title line above it, everything else below
+FIG_V = '20261223a'
+_text = re.search(r'<span (data-en=.*?)</span></p>$', FIG_PRIVATE, re.S).group(1)
+FIG_BAR = ('<div class="tl-figure-bar">' + t('Genes and plasmids, <em>drawn to scale.</em>', '基因和质粒，<em>按真实比例画。</em>', '遺伝子もプラスミドも、<em>縮尺どおりに。</em>', tag='h1') +
+           t('Free gene and plasmid maps · no sign-up', '免费画基因结构和质粒图谱 · 无需注册', '遺伝子とプラスミドの作図 · 無料・登録不要', tag='p', cls='tl-figure-tag') +
+           '<details class="tl-figure-priv"><summary>' + LOCK + t('Stays on this computer', '只保存在这台电脑', 'このパソコンにだけ保存') + '</summary><p ' + _text + '</p></details></div>')
+_crumb = _doc[_doc.index('<nav class="tl-crumb"'):_doc.index('</nav>', _doc.index('<nav class="tl-crumb"')) + 6]
+_start, _more = _doc.index('<div class="dl-wrap"><nav class="tl-crumb"'), _doc.index('<section class="tl-figure-more"')
+_frame = _doc[_doc.index('<div class="tl-figure">', _start):_more].replace('loading="eager">', 'loading="eager" allow="fullscreen" allowfullscreen>')
+_doc = _doc[:_start] + '<div class="tl-figure-top">' + FIG_BAR + _frame + '</div><div class="dl-wrap">' + _crumb + _doc[_more:]
+for _a, _b in (('<main class="dl tl" ', '<main class="dl tl tl-figure-page" '), (f'figure-page.js?v={V}', f'figure-page.js?v={FIG_V}')):
+    assert _doc.count(_a) == 1, _a
+    _doc = _doc.replace(_a, _b)
+_doc = re.sub(r'tools\.css\?v=\w+', f'tools.css?v={FIG_V}', _doc)
 with open(os.path.join(OUT, 'figure.html'), 'w', encoding='utf8') as f:
-    f.write(_doc.replace(PRIVATE, FIG_PRIVATE))
+    f.write(_doc)
 
 
 # ======================= Protocol finder & AI organiser ===================
