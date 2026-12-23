@@ -11,7 +11,7 @@
   function size() {
     var top = frame.getBoundingClientRect().top + (window.scrollY || 0);
     var small = window.innerWidth <= 760;
-    frame.style.height = Math.max(small ? 560 : 520, Math.round(window.innerHeight - top - (small ? 8 : 14))) + 'px';
+    frame.style.height = Math.max(small ? 440 : 520, Math.round(window.innerHeight - top - (small ? 8 : 14))) + 'px';
   }
   size();
   window.addEventListener('resize', size);

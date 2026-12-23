@@ -183,10 +183,14 @@ html[lang="ja"] .tl h1 em,html[lang="zh-CN"] .tl h1 em{display:inline-block}
 .tl-figure-more h2{font-size:17px;margin:0 0 8px}
 .tl-figure-more ul{margin:0;padding-left:1.15em;line-height:1.75;font-size:14.5px;color:#33443d}
 @media(max-width:760px){
+  .tl-figure-page .tl-figure{padding:0}
+  .tl-figure-bar{flex-wrap:nowrap;gap:8px;padding:0 6px 8px}
+  .tl-figure-priv summary{width:34px;height:34px;padding:0;justify-content:center}
+  .tl-figure-priv summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .tl-figure-top{padding:0 6px}
   .tl-figure-tag{display:none}
   .tl.tl-figure-page .tl-figure-bar h1{font-size:16px}
-  .tl-figure-frame{height:calc(100vh - 70px);min-height:560px}
+  .tl-figure-frame{height:calc(100vh - 130px);min-height:440px}
   .tl-figure-phone{display:block}
   .tl-figure-more{grid-template-columns:minmax(0,1fr)}
 }

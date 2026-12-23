@@ -397,6 +397,7 @@ async function loadSpec(spec, replace) {
 
 /* ------------------------------------------------------------------ size / zoom */
 function fitZoom() {
+  if (isPhone()) return fitDrawing();
   const st = $("stage");
   const z = Math.min((st.clientWidth - 56) / S.w, (st.clientHeight - 56) / S.h);
   S.fit = true;  // "fit" follows the window until the user picks a zoom of their own
@@ -702,7 +703,7 @@ function showMenu(anchor, items) {
   m.style.left = Math.min(window.innerWidth - m.offsetWidth - 8, r.left) + "px";
   m.style.top = r.bottom + 4 + "px";
 }
-document.addEventListener("click", e => { if (!e.target.closest("#menu") && !e.target.closest("#exportBtn") && !e.target.closest("#newBtn") && !e.target.closest(".tpl")) $("menu").style.display = "none"; });
+document.addEventListener("click", e => { if (!e.target.closest("#menu") && !e.target.closest("#exportBtn") && !e.target.closest("#newBtn") && !e.target.closest("#moreBtn") && !e.target.closest(".tpl")) $("menu").style.display = "none"; });
 
 /* ------------------------------------------------------------------ gene structure, drawn to scale */
 // A gene is one locked group on the canvas. Its data (exons, highlights, options) travel with it in
@@ -1148,7 +1149,7 @@ function hlColor(d, i) { const list = (PAL[d.palette] || PAL.pasero).hl; return 
 function newGeneData(base) {
   const t = base.transcripts[base.tx || 0];
   const d = Object.assign({ v: 1, highlights: [], tx: 0 }, colorsFromPrefs(), base);
-  d.opts = Object.assign({ kbPerCm: 1, compCm: 0.6, autoScale: true, introns: t.exons.length > 1 ? "compress" : "real", size: "m",
+  d.opts = Object.assign({ kbPerCm: 1, compCm: 0.6, autoScale: true, introns: t.exons.length > 1 ? "compress" : "real", size: isPhone() ? "l" : "m",
                            nums: true, utr: true, ends: true, tss: false, scale: true, title: true, src: true, ilen: true }, base.opts || {});
   return d;
 }
@@ -1502,7 +1503,7 @@ async function placeGene(makeData) {
   } catch (e) { G.busy = false; G.error = geneErrText(e); renderGenePanel(); return; }
   autoScale(d);
   addGeneToCanvas(d);
-  G.busy = false; if (!G.note) G.note = tr("gPlaced");
+  G.busy = false; if (!G.note) G.note = tr("gPlaced"); else toast(G.note);
   renderGenePanel();
 }
 function renderPaste(box) {
@@ -1768,7 +1769,7 @@ function newPlasmidData(m) {
   const sites = Array.isArray(m.sites) ? m.sites.map(x => ({ n: String(x.name), p: +x.pos, on: x.on !== false })) : [];
   singleCutters(m.seq).forEach(x => { if (!sites.some(k => k.n === x.n && k.p === x.p)) sites.push(x); });
   const primers = (m.primers || []).filter(x => +x.start >= 1 && +x.end <= len).map(x => ({ n: String(x.name).slice(0, 40), s: +x.start, e: +x.end, d: +x.strand < 0 ? -1 : 1, on: !!x.on }));
-  return { name: String(m.name || "plasmid").slice(0, 80), len, view: m.circular === false ? "linear" : "circle", r: Math.round(Math.min(S.w, S.h) * 0.24), fs: Math.round(Math.min(S.w, S.h) * 0.026), ticks: true,
+  return { name: String(m.name || "plasmid").slice(0, 80), len, view: m.circular === false ? "linear" : "circle", r: Math.round(Math.min(S.w, S.h) * 0.24), fs: Math.round(Math.min(S.w, S.h) * (isPhone() ? 0.036 : 0.026)), ticks: true,
            feats, sites: sites.sort((a, b) => a.p - b.p), primers };
 }
 function buildPlasmidGroup(d) {
@@ -2042,7 +2043,7 @@ function renderPlasmidPanel() {
       const m = W.map; rest.appendChild(el("div", "gread", tr("ppSeen")(m.name, m.len.toLocaleString("en"), m.circular !== false, m.features.length)));
       if (!m.features.length) rest.appendChild(el("div", "gsmall", tr("ppNoFeat")));
       const l = el("label", "gl", tr("ppPrim")), pt = el("textarea"), go = el("button", "pill primary gplace", tr("ppPlace")), note = el("div", "gsmall"); l.htmlFor = "ppP"; pt.id = "ppP"; pt.rows = 2; pt.spellcheck = false; pt.value = W.primers; pt.placeholder = "F GTAAAACGACGGCCAGT"; pt.oninput = () => { W.primers = pt.value; }; go.type = "button";
-      go.onclick = () => { const mk = primersOn(m, parseMarks(W.primers)); note.textContent = mk.missing.length ? tr("ppNoPrim")(mk.missing.join(", ")) : ""; addPlasmidToCanvas(Object.assign({}, m, { primers: m.primers.concat(mk.found) })); };
+      go.onclick = () => { const mk = primersOn(m, parseMarks(W.primers)); note.textContent = mk.missing.length ? tr("ppNoPrim")(mk.missing.join(", ")) : ""; addPlasmidToCanvas(Object.assign({}, m, { primers: m.primers.concat(mk.found) })); if (note.textContent) toast(note.textContent); };
       if (m.seq) rest.append(l, pt); rest.append(go, note);
     }
     rest.appendChild(el("div", "gsmall", tr("ppSmall")));
@@ -2055,7 +2056,7 @@ function texts() {
   $("title").placeholder = tr("title");
   document.querySelectorAll("[data-tip]").forEach(b => b.title = tr(b.dataset.tip));
   $("newBtn").textContent = tr("newFig"); $("exportBtn").textContent = tr("export") + " ▾";
-  $("ctaBtn").textContent = tr("cta"); $("ctaBtn").title = tr("ctaTip");
+  $("ctaBtn").textContent = tr("cta"); $("ctaBtn").title = tr("ctaTip"); phoneTexts();
   $("search").placeholder = tr("search");
   $("zoomFit").textContent = tr("fitShort"); fullLabel(); $("styleBtn").textContent = tr("style") + " ▾";
   $("size").innerHTML = SIZES.map(s => `<option value="${s}">${S.t.sizes[s]}</option>`).join("");
@@ -2099,7 +2100,7 @@ $("styleBtn").onclick = e => {
 document.addEventListener("pointerdown", e => { const pop = $("stylePop"); if (pop.classList.contains("open") && !pop.contains(e.target) && e.target !== $("styleBtn")) pop.classList.remove("open"); }, true);
 $("size").onchange = e => { const [w, h] = e.target.value.split("x").map(Number); setSize(w, h); rebuildAllGenes(); };
 $("newBtn").onclick = e => { if (!canvas.getObjects().length) return newFigure(); showMenu(e.currentTarget, [[tr("newConfirm"), newFigure]]); };
-$("exportBtn").onclick = e => showMenu(e.currentTarget, [[tr("exportPng"), () => exportAs("png")], [tr("exportSvg"), () => exportAs("svg")], [tr("legend"), showLegend]]);
+$("exportBtn").onclick = e => showMenu(e.currentTarget, isPhone() ? [[tr("phShare"), () => shareOut("png")], [tr("phSvg"), () => shareOut("svg")], [tr("legend"), showLegend]] : [[tr("exportPng"), () => exportAs("png")], [tr("exportSvg"), () => exportAs("svg")], [tr("legend"), showLegend]]);
 $("title").addEventListener("change", persist);
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { S.tab = b.dataset.tab; renderTabs(); renderGrid(); });
 $("search").addEventListener("input", e => { S.query = e.target.value; S.limit = 120; renderGrid(); });
@@ -2180,6 +2181,115 @@ canvas.on("mouse:down", opt => {
 });
 window.addEventListener("resize", () => { if (S.ready && S.fit) fitZoom(); });
 
+/* ------------------------------------------------------------------ phones: canvas on top, one sheet from below */
+Object.assign(T.en, { phMore: "More", phDone: "Done", phPlaced: "Tap the drawing to change it", phSize: "Canvas size", phShare: "Share or save image", phSvg: "Share or save SVG" });
+Object.assign(T.zh, { phMore: "更多", phDone: "完成", phPlaced: "画好了，点一下图可以修改", phSize: "画布尺寸", phShare: "分享或保存图片", phSvg: "分享或保存 SVG" });
+Object.assign(T.ja, { phMore: "その他", phDone: "完了", phPlaced: "描けました。図をタップすると変更できます", phSize: "キャンバスのサイズ", phShare: "画像を共有・保存", phSvg: "SVG を共有・保存" });
+function isPhone() { return window.matchMedia("(max-width:760px)").matches; }
+const NAV_ART = {
+  gene: '<path d="M2 12h20"/><path d="M5 8.500h4v7H5zM13 8.500h6v7h-6z" fill="currentColor"/>',
+  plasmid: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 7.500 5.200" stroke-width="4.500" stroke-linecap="butt"/>',
+  icons: '<path d="M8 3h8M9.500 3v6L5 18a2 2 0 0 0 1.800 3h10.400A2 2 0 0 0 19 18l-4.500-9V3"/><path d="M7.500 15h9"/>',
+  style: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/>' };
+let sheet = "";
+function setSheet(name) {
+  if (sheet === "lib" && name !== "lib" && document.activeElement && $("lib").contains(document.activeElement)) document.activeElement.blur();
+  if (name === "props") $("toast").classList.remove("show");
+  sheet = name; $("app").classList.toggle("sheet-lib", name === "lib"); $("app").classList.toggle("sheet-props", name === "props");
+  navState(); if (S.fit) fitZoom();
+}
+function navState() { document.querySelectorAll("#mnav button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.nav === "style" ? $("stylePop").classList.contains("open") : sheet === "lib" && S.tab === b.dataset.nav))); }
+function phoneTexts() {
+  $("moreBtn").textContent = tr("phMore");
+  document.querySelectorAll("#mnav button").forEach(b => { const k = b.dataset.nav; b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${NAV_ART[k]}</svg><span></span>`; b.lastChild.textContent = tr(k); });
+  navState(); propsHead();
+}
+/* On a phone "fit" means the drawing, not the empty page around it. */
+function fitDrawing() {
+  const st = $("stage"), cw = st.clientWidth - 24, ch = st.clientHeight - 24, objs = canvas.getObjects();
+  S.fit = true;
+  if (cw <= 0 || ch <= 0) return;
+  if (!objs.length) { setZoom(Math.max(0.1, Math.min(cw / S.w, ch / S.h))); return; }
+  const r = objs.map(o => o.group ? o.group.getBoundingRect(true, true) : o.getBoundingRect(true, true));
+  const x0 = Math.min(...r.map(b => b.left)), y0 = Math.min(...r.map(b => b.top)), x1 = Math.max(...r.map(b => b.left + b.width)), y1 = Math.max(...r.map(b => b.top + b.height));
+  setZoom(Math.max(0.1, Math.min(2.5, cw / (x1 - x0 + 16), ch / (y1 - y0 + 16))));
+  const c = canvas.upperCanvasEl.getBoundingClientRect(), s = st.getBoundingClientRect();
+  st.scrollLeft += c.left + (x0 + x1) / 2 * S.zoom - (s.left + s.width / 2);
+  st.scrollTop += c.top + (y0 + y1) / 2 * S.zoom - (s.top + s.height / 2);
+}
+let styleWasOpen = false;
+window.addEventListener("pointerdown", () => { styleWasOpen = $("stylePop").classList.contains("open"); }, true);
+document.addEventListener("pointerdown", () => setTimeout(navState, 0));
+document.querySelectorAll("#mnav button").forEach(b => b.onclick = () => {
+  const k = b.dataset.nav;
+  if (k === "style") { if (!styleWasOpen) { setSheet(""); $("styleBtn").click(); } navState(); return; }
+  if (sheet === "lib" && S.tab === k) { setSheet(""); return; }
+  canvas.discardActiveObject(); canvas.requestRenderAll();
+  S.tab = k; renderTabs(); renderCats(); renderGrid(); setSheet("lib"); $("grid").scrollTop = 0;
+});
+$("moreBtn").onclick = e => {
+  const at = e.currentTarget, click = id => () => { setSheet(""); $(id).click(); };
+  const menu = items => setTimeout(() => showMenu(at, items), 0);
+  showMenu(at, [[tr("undo").replace(/\s*[（(].*$/, ""), undo], [tr("redo").replace(/\s*[（(].*$/, ""), redo], [tr("text"), click("addText")], [tr("arrow"), click("addArrow")], [tr("line"), click("addLine")], [tr("rect"), click("addRect")], [tr("ellipse"), click("addEllipse")],
+    [tr("phSize"), () => menu(SIZES.map(s => [S.t.sizes[s], () => { $("size").value = s; $("size").dispatchEvent(new Event("change")); }]))],
+    [tr("newFig"), () => canvas.getObjects().length ? menu([[tr("newConfirm"), newFigure]]) : newFigure()], [tr("cta"), () => { window.top.location.href = $("ctaBtn").href; }]]);
+};
+/* The panel of the selected thing: its sections as chips, so nobody scrolls through all of it. */
+function propsHead() {
+  const chips = $("propsHead").firstElementChild; chips.innerHTML = "";
+  [...$("propsIn").querySelectorAll(".ph")].slice(1).forEach(h => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = h.firstChild ? h.firstChild.textContent.replace(/[·・\s]+$/, "") : h.textContent; b.onclick = () => { const box = $("props"); box.scrollTop += h.getBoundingClientRect().top - box.getBoundingClientRect().top - $("propsHead").offsetHeight - 6; }; chips.appendChild(b);
+  });
+  $("propsHead").lastElementChild.textContent = tr("phDone");
+}
+$("propsHead").lastElementChild.onclick = () => { canvas.discardActiveObject(); canvas.requestRenderAll(); setSheet(""); };
+new MutationObserver(propsHead).observe($("propsIn"), { childList: true });
+/* Something added from the sheet: the sheet closes and the drawing fills the screen. */
+function placed() {
+  if (!isPhone() || sheet !== "lib") return;
+  const o = sel(), drawn = o && (o.kind === "gene" || o.kind === "plasmid");
+  setTimeout(() => {
+    if (drawn) { canvas.discardActiveObject(); if (o.kind === "gene" ? S.gene.note === tr("gPlaced") : $("toast").textContent === tr("pPlaced")) toast(tr("phPlaced")); }
+    canvas.requestRenderAll(); S.fit = true; setSheet("");
+  }, 0);
+}
+canvas.on("selection:created", placed); canvas.on("selection:updated", placed);
+canvas.on("selection:cleared", () => { if (sheet === "props") setTimeout(() => { if (!sel()) setSheet(""); }, 0); });
+/* One finger scrolls (the canvas, then the page); a tap picks something and opens its panel; what is picked can be dragged. */
+let tap = null;
+wrap.addEventListener("touchstart", e => {
+  tap = null;
+  if (!isPhone()) return;
+  if (sheet === "lib") { e.preventDefault(); e.stopPropagation(); setSheet(""); return; }
+  if (e.touches.length > 1) { e.stopPropagation(); if (!("ongesturestart" in window)) { e.preventDefault(); const [a, b] = e.touches; tap = { pinch: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z: S.zoom }; } return; }
+  const on = e.target === canvas.upperCanvasEl, now = canvas.getActiveObject(), o = on ? canvas.findTarget(e, false) : null, t = e.touches[0];
+  if (now && now.isEditing) return;
+  tap = { x: t.clientX, y: t.clientY, o, own: !!now && o === now };
+  if (!tap.own) e.stopPropagation();
+}, { capture: true, passive: false });
+wrap.addEventListener("touchmove", e => {
+  if (!tap) return;
+  if (tap.pinch) { if (e.touches.length < 2) return; e.preventDefault(); e.stopPropagation(); const [a, b] = e.touches; zoomTo(tap.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / tap.pinch, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2); return; }
+  const t = e.touches[0]; if (Math.hypot(t.clientX - tap.x, t.clientY - tap.y) > 8) tap.moved = true;
+}, { capture: true, passive: false });
+wrap.addEventListener("touchend", e => {
+  const p = tap; tap = null;
+  if (!p || p.pinch || p.moved || e.touches.length) return;
+  if (p.own) { if (sheet !== "props") setTimeout(() => { const o = sel(); if (o && !o.isEditing) setSheet("props"); }, 0); return; }
+  e.preventDefault();
+  if (p.o) { canvas.setActiveObject(p.o); setSheet("props"); } else { canvas.discardActiveObject(); setSheet(""); }
+  canvas.requestRenderAll();
+}, { capture: true, passive: false });
+/* Phones have no download folder worth looking for: the system's share sheet saves to photos or sends to a chat. */
+function shareOut(format) {
+  const svg = format === "svg", data = svg ? renderSvg() : atob(renderPng(3).split(",")[1]);
+  const blob = new Blob([svg ? data : Uint8Array.from(data, c => c.charCodeAt(0))], { type: svg ? "image/svg+xml" : "image/png" });
+  const file = new File([blob], fileName(format), { type: blob.type });
+  const save = () => { const url = URL.createObjectURL(blob); download(url, file.name); setTimeout(() => URL.revokeObjectURL(url), 4000); toast(tr("exported")); };
+  if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file] }).catch(err => { if (err.name !== "AbortError") save(); }); else save();
+}
+let wasPhone = isPhone();
+window.addEventListener("resize", () => { if (isPhone() !== wasPhone) { wasPhone = isPhone(); setSheet(""); } });
 /* ------------------------------------------------------------------ start-up (web) */
 function setLang(lang) {
   lang = ["en", "zh", "ja"].includes(lang) ? lang : "en";
@@ -2204,6 +2314,7 @@ async function start() {
   S.history = [sceneJSON()]; S.future = []; updateButtons();
   $("size").value = SIZES.includes(`${S.w}x${S.h}`) ? `${S.w}x${S.h}` : SIZES[0];
   S.ready = true;
+  if (isPhone()) { if (canvas.getObjects().length) fitZoom(); else { S.tab = "gene"; renderTabs(); renderGrid(); setSheet("lib"); } }
 }
 window.addEventListener("message", e => {
   if (e.origin !== location.origin || !e.data || e.data.type !== "pasero-lang") return;

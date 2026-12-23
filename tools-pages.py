@@ -455,9 +455,9 @@ FIG_PRIVATE = (f'<p class="tl-private">{LOCK}' +
              'ブラウザ内で動作します。図も、開いたプラスミドのファイルも、このパソコンから送信されません。遺伝子を描くときは、入力した遺伝子名・ID・リンク・座標だけを Ensembl に送ります。貼り付けた配列はこのパソコンから出ません。') + '</p>')
 fig_body = ('<div class="tl-figure"><iframe id="figureFrame" class="tl-figure-frame" src="figure/app.html?lang=en" '
             'title="Pasero figure canvas" loading="eager"></iframe></div>' +
-            t('Best on a computer. On a phone the canvas works, but it is small.',
-              '在电脑上用最顺手；手机上也能用，但画布比较小。',
-              'パソコンでの利用がおすすめです。スマホでも使えますが、画面が小さくなります。', tag='p', cls='tl-figure-phone') +
+            t('Putting several drawings together is easier on a computer.',
+              '要把几张图拼在一起，用电脑更顺手。',
+              '複数の図を組み合わせるときは、パソコンのほうが便利です。', tag='p', cls='tl-figure-phone') +
             '<section class="tl-figure-more" aria-labelledby="fig-free-h"><div>' +
             t('Free here', '这里免费', 'ここで無料', tag='h2', attrs=' id="fig-free-h"') + '<ul>' +
             ''.join('<li>' + t(*x) + '</li>' for x in [
@@ -500,14 +500,14 @@ with open(os.path.join(OUT, 'figure.html'), encoding='utf8') as f:
     _doc = f.read()
 assert _doc.count(PRIVATE) == 1
 # the canvas takes the first screen: one title line above it, everything else below
-FIG_V = '20261223a'
+FIG_V = '20261223b'
 _text = re.search(r'<span (data-en=.*?)</span></p>$', FIG_PRIVATE, re.S).group(1)
 FIG_BAR = ('<div class="tl-figure-bar">' + t('Genes and plasmids, <em>drawn to scale.</em>', '基因和质粒，<em>按真实比例画。</em>', '遺伝子もプラスミドも、<em>縮尺どおりに。</em>', tag='h1') +
            t('Free gene and plasmid maps · no sign-up', '免费画基因结构和质粒图谱 · 无需注册', '遺伝子とプラスミドの作図 · 無料・登録不要', tag='p', cls='tl-figure-tag') +
            '<details class="tl-figure-priv"><summary>' + LOCK + t('Stays on this computer', '只保存在这台电脑', 'このパソコンにだけ保存') + '</summary><p ' + _text + '</p></details></div>')
 _crumb = _doc[_doc.index('<nav class="tl-crumb"'):_doc.index('</nav>', _doc.index('<nav class="tl-crumb"')) + 6]
 _start, _more = _doc.index('<div class="dl-wrap"><nav class="tl-crumb"'), _doc.index('<section class="tl-figure-more"')
-_frame = _doc[_doc.index('<div class="tl-figure">', _start):_more].replace('loading="eager">', 'loading="eager" allow="fullscreen" allowfullscreen>')
+_frame = _doc[_doc.index('<div class="tl-figure">', _start):_more].replace('loading="eager">', 'loading="eager" allow="fullscreen; web-share" allowfullscreen>')
 _doc = _doc[:_start] + '<div class="tl-figure-top">' + FIG_BAR + _frame + '</div><div class="dl-wrap">' + _crumb + _doc[_more:]
 for _a, _b in (('<main class="dl tl" ', '<main class="dl tl tl-figure-page" '), (f'figure-page.js?v={V}', f'figure-page.js?v={FIG_V}')):
     assert _doc.count(_a) == 1, _a
