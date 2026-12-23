@@ -1,0 +1,353 @@
+[
+{
+"id": "tube_1_5",
+"category": "ware",
+"names": {
+"en": "Microcentrifuge tube",
+"zh": "离心管 1.5 mL",
+"ja": "1.5 mL チューブ"
+}
+},
+{
+"id": "tube_pcr",
+"category": "ware",
+"names": {
+"en": "PCR tube",
+"zh": "PCR 管",
+"ja": "PCR チューブ"
+}
+},
+{
+"id": "pcr_strip",
+"category": "ware",
+"names": {
+"en": "PCR strip",
+"zh": "八联管",
+"ja": "8 連チューブ"
+}
+},
+{
+"id": "tube_15",
+"category": "ware",
+"names": {
+"en": "15 mL tube",
+"zh": "离心管 15 mL",
+"ja": "15 mL チューブ"
+}
+},
+{
+"id": "tube_50",
+"category": "ware",
+"names": {
+"en": "50 mL tube",
+"zh": "离心管 50 mL",
+"ja": "50 mL チューブ"
+}
+},
+{
+"id": "cryovial",
+"category": "ware",
+"names": {
+"en": "Cryovial",
+"zh": "冻存管",
+"ja": "クライオチューブ"
+}
+},
+{
+"id": "dish",
+"category": "ware",
+"names": {
+"en": "Culture dish",
+"zh": "培养皿",
+"ja": "培養ディッシュ"
+}
+},
+{
+"id": "dish_cells",
+"category": "ware",
+"names": {
+"en": "Dish with cells",
+"zh": "培养皿（细胞）",
+"ja": "細胞入りディッシュ"
+}
+},
+{
+"id": "plate_6",
+"category": "ware",
+"names": {
+"en": "6-well plate",
+"zh": "6 孔板",
+"ja": "6 ウェルプレート"
+}
+},
+{
+"id": "plate_96",
+"category": "ware",
+"names": {
+"en": "96-well plate",
+"zh": "96 孔板",
+"ja": "96 ウェルプレート"
+}
+},
+{
+"id": "flask_t75",
+"category": "ware",
+"names": {
+"en": "Culture flask",
+"zh": "培养瓶",
+"ja": "培養フラスコ"
+}
+},
+{
+"id": "erlenmeyer",
+"category": "ware",
+"names": {
+"en": "Erlenmeyer flask",
+"zh": "锥形瓶",
+"ja": "三角フラスコ"
+}
+},
+{
+"id": "beaker",
+"category": "ware",
+"names": {
+"en": "Beaker",
+"zh": "烧杯",
+"ja": "ビーカー"
+}
+},
+{
+"id": "bottle",
+"category": "ware",
+"names": {
+"en": "Reagent bottle",
+"zh": "试剂瓶",
+"ja": "試薬ボトル"
+}
+},
+{
+"id": "pipette",
+"category": "ware",
+"names": {
+"en": "Pipette",
+"zh": "移液枪",
+"ja": "ピペット"
+}
+},
+{
+"id": "spin_column",
+"category": "ware",
+"names": {
+"en": "Spin column",
+"zh": "离心柱",
+"ja": "スピンカラム"
+}
+},
+{
+"id": "gel",
+"category": "readout",
+"names": {
+"en": "Agarose gel",
+"zh": "琼脂糖凝胶",
+"ja": "アガロースゲル"
+}
+},
+{
+"id": "blot",
+"category": "readout",
+"names": {
+"en": "Western blot",
+"zh": "WB 条带",
+"ja": "ウェスタンブロット"
+}
+},
+{
+"id": "thermocycler",
+"category": "instrument",
+"names": {
+"en": "Thermal cycler",
+"zh": "PCR 仪",
+"ja": "サーマルサイクラー"
+}
+},
+{
+"id": "centrifuge",
+"category": "instrument",
+"names": {
+"en": "Centrifuge",
+"zh": "离心机",
+"ja": "遠心機"
+}
+},
+{
+"id": "microscope",
+"category": "instrument",
+"names": {
+"en": "Microscope",
+"zh": "显微镜",
+"ja": "顕微鏡"
+}
+},
+{
+"id": "cell",
+"category": "cell",
+"names": {
+"en": "Cell",
+"zh": "细胞",
+"ja": "細胞"
+}
+},
+{
+"id": "cell_adherent",
+"category": "cell",
+"names": {
+"en": "Adherent cell",
+"zh": "贴壁细胞",
+"ja": "接着細胞"
+}
+},
+{
+"id": "bacterium",
+"category": "cell",
+"names": {
+"en": "Bacterium",
+"zh": "细菌",
+"ja": "細菌"
+}
+},
+{
+"id": "virus",
+"category": "cell",
+"names": {
+"en": "Virus",
+"zh": "病毒",
+"ja": "ウイルス"
+}
+},
+{
+"id": "mouse",
+"category": "cell",
+"names": {
+"en": "Mouse",
+"zh": "小鼠",
+"ja": "マウス"
+}
+},
+{
+"id": "plasmid",
+"category": "nucleic",
+"names": {
+"en": "Plasmid",
+"zh": "质粒",
+"ja": "プラスミド"
+}
+},
+{
+"id": "dna",
+"category": "nucleic",
+"names": {
+"en": "DNA helix",
+"zh": "DNA 双螺旋",
+"ja": "DNA 二重らせん"
+}
+},
+{
+"id": "dna_linear",
+"category": "nucleic",
+"names": {
+"en": "Linear DNA",
+"zh": "线性 DNA",
+"ja": "直鎖 DNA"
+}
+},
+{
+"id": "mrna",
+"category": "nucleic",
+"names": {
+"en": "mRNA",
+"zh": "mRNA",
+"ja": "mRNA"
+}
+},
+{
+"id": "primer_pair",
+"category": "nucleic",
+"names": {
+"en": "Primer pair",
+"zh": "引物对",
+"ja": "プライマー対"
+}
+},
+{
+"id": "promoter",
+"category": "nucleic",
+"names": {
+"en": "Promoter",
+"zh": "启动子",
+"ja": "プロモーター"
+}
+},
+{
+"id": "cds",
+"category": "nucleic",
+"names": {
+"en": "Coding sequence",
+"zh": "CDS",
+"ja": "CDS"
+}
+},
+{
+"id": "terminator",
+"category": "nucleic",
+"names": {
+"en": "Terminator",
+"zh": "终止子",
+"ja": "ターミネーター"
+}
+},
+{
+"id": "grna_cas9",
+"category": "nucleic",
+"names": {
+"en": "Cas9 with gRNA",
+"zh": "Cas9 + gRNA",
+"ja": "Cas9 + gRNA"
+}
+},
+{
+"id": "protein",
+"category": "protein",
+"names": {
+"en": "Protein",
+"zh": "蛋白",
+"ja": "タンパク質"
+}
+},
+{
+"id": "antibody",
+"category": "protein",
+"names": {
+"en": "Antibody",
+"zh": "抗体",
+"ja": "抗体"
+}
+},
+{
+"id": "ribosome",
+"category": "protein",
+"names": {
+"en": "Ribosome",
+"zh": "核糖体",
+"ja": "リボソーム"
+}
+},
+{
+"id": "receptor",
+"category": "protein",
+"names": {
+"en": "Membrane receptor",
+"zh": "膜受体",
+"ja": "膜受容体"
+}
+}
+]

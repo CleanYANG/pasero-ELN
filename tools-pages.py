@@ -42,10 +42,10 @@ PRIVATE = (f'<p class="tl-private">{LOCK}' +
 # ---- tool catalogue -----------------------------------------------------
 TOOLS = [
  dict(slug='figure', group='fig', shot='d-figure-canvas',
-      name=('Science figure canvas', '科研作图', '研究用の作図キャンバス'),
-      blurb=('Draw lab workflows and study schematics from 2,000+ free science icons and 12 ready-made templates.',
-             '用 2,000 多个免费科研图标和 12 个样图，画实验流程图和机制示意图。',
-             '2,000 点以上の無料サイエンスアイコンと 12 種類の見本で、実験の流れや模式図を作図。')),
+      name=('Gene and plasmid maps', '基因结构图和质粒图谱', '遺伝子構造図とプラスミドマップ'),
+      blurb=('Type a gene name for a structure drawn to scale, or open a GenBank or SnapGene file for a plasmid map. PNG and SVG.',
+             '输入基因名，按真实比例画出结构；打开 GenBank 或 SnapGene 文件，画出质粒图谱。下载 PNG、SVG。',
+             '遺伝子名を入れると縮尺どおりの構造図に。GenBank や SnapGene のファイルからプラスミドマップも。PNG・SVG で保存。')),
  dict(slug='protocol-organizer', group='proto', shot='d-db-libraries',
       name=('Protocol finder & AI organiser', '方案搜索与 AI 整理', 'プロトコル検索と AI 整理'),
       blurb=('Search Bio-protocol, STAR Protocols and other protocol journals, download the PDF, and let AI turn a protocol into clear steps.',
@@ -450,9 +450,9 @@ tool_page('plot', ('Data', '数据', 'データ'),
 
 # ======================= Figure canvas ===================================
 FIG_PRIVATE = (f'<p class="tl-private">{LOCK}' +
-           t('Runs in your browser. Your figure stays on this computer and is never uploaded. To draw a gene, only the gene name, ID, link or coordinates you type go to Ensembl; sequences you paste stay here.',
-             '在你的浏览器里运行。图只保存在这台电脑上，不会上传。画基因结构时，只把你输入的基因名、ID、链接或坐标发给 Ensembl；粘贴的序列不离开这台电脑。',
-             'ブラウザ内で動作します。図はこのパソコンにだけ保存され、送信されません。遺伝子を描くときは、入力した遺伝子名・ID・リンク・座標だけを Ensembl に送ります。貼り付けた配列はこのパソコンから出ません。') + '</p>')
+           t('Runs in your browser. Your figure and your plasmid files stay on this computer and are never uploaded. To draw a gene, only the gene name, ID, link or coordinates you type go to Ensembl; sequences you paste stay here.',
+             '在你的浏览器里运行。图和你打开的质粒文件只留在这台电脑上，不会上传。画基因结构时，只把你输入的基因名、ID、链接或坐标发给 Ensembl；粘贴的序列不离开这台电脑。',
+             'ブラウザ内で動作します。図も、開いたプラスミドのファイルも、このパソコンから送信されません。遺伝子を描くときは、入力した遺伝子名・ID・リンク・座標だけを Ensembl に送ります。貼り付けた配列はこのパソコンから出ません。') + '</p>')
 fig_body = ('<div class="tl-figure"><iframe id="figureFrame" class="tl-figure-frame" src="figure/app.html?lang=en" '
             'title="Pasero figure canvas" loading="eager"></iframe></div>' +
             t('Best on a computer. On a phone the canvas works, but it is small.',
@@ -461,40 +461,40 @@ fig_body = ('<div class="tl-figure"><iframe id="figureFrame" class="tl-figure-fr
             '<section class="tl-figure-more" aria-labelledby="fig-free-h"><div>' +
             t('Free here', '这里免费', 'ここで無料', tag='h2', attrs=' id="fig-free-h"') + '<ul>' +
             ''.join('<li>' + t(*x) + '</li>' for x in [
-              ('2,000+ icons: lab ware, cells, organs, molecules, animals', '2,000 多个图标：实验器材、细胞、器官、分子、动物', '2,000 点以上のアイコン：実験器具、細胞、臓器、分子、動物'),
-              ('12 templates: transfection to western blot, CRISPR, cloning, ELISA, RT-qPCR and more', '12 个样图：转染到 WB、CRISPR、克隆、ELISA、RT-qPCR 等', '12 種類の見本：トランスフェクションからウェスタン、CRISPR、クローニング、ELISA、RT-qPCR など'),
-              ('Gene structures drawn to scale: type a gene name, ID or a link from Ensembl, NCBI or UCSC, or paste a GenBank record, and mark gRNAs and primers', '按比例画基因结构：输入基因名、ID 或 Ensembl、NCBI、UCSC 的链接，或粘贴 GenBank 记录，再标出 gRNA 和引物', '遺伝子構造を縮尺どおりに：遺伝子名・ID・Ensembl / NCBI / UCSC のリンクを入れるか GenBank を貼り、gRNA やプライマーも表示'),
-              ('Text, arrows, boxes, recolouring, alignment, undo', '文字、箭头、方框、改颜色、对齐、撤销', 'テキスト、矢印、四角、色の変更、整列、元に戻す'),
+              ('Gene structures drawn to scale: type a gene name, ID or a link from Ensembl, NCBI or UCSC, or paste a GenBank record, and mark gRNAs and primers', '按真实比例画基因结构：输入基因名、ID 或 Ensembl、NCBI、UCSC 的链接，或粘贴 GenBank 记录，再标出 gRNA 和引物', '遺伝子構造を縮尺どおりに：遺伝子名・ID・Ensembl / NCBI / UCSC のリンクを入れるか GenBank を貼り、gRNA やプライマーも表示'),
+              ('Plasmid maps, circular or linear: open your own .gb or SnapGene .dna file, or pick one of 26 common vectors', '质粒图谱，环状或线性：打开你自己的 .gb 或 SnapGene .dna 文件，或者从 26 个常用载体里选', 'プラスミドマップ（環状・直線）：自分の .gb や SnapGene の .dna を開くか、よく使う 26 種類のベクターから選択'),
+              ('Tick, rename and recolour each feature; show single cutters and your primers', '特征逐个勾选、改名、换颜色；标出单一切点的酶和你的引物', 'フィーチャーごとに表示・名前・色を変更。1 か所だけ切る酵素やプライマーも表示'),
+              ('One figure style: change the line, accent, fill and line weight, and the whole figure follows', '一套画风：改线条色、强调色、填充色和粗细，整张图一起变', '図のスタイルはひとつ：線・強調・塗りの色と太さを変えると、図全体がそろって変わります'),
+              ('39 line-style molecular biology parts, plus text, arrows and boxes', '39 个线条风格的分子生物学元件，还有文字、箭头、方框', '線画の分子生物学パーツ 39 点と、テキスト・矢印・四角'),
               ('PNG and SVG download with a small “Made with Pasero” mark', '下载 PNG 和 SVG，角落带一行小字 “Made with Pasero”', 'PNG・SVG でダウンロード（隅に小さく “Made with Pasero”）')]) +
             '</ul></div><div>' +
             t('In Pasero', '在 Pasero 里', 'Pasero なら', tag='h2') + '<ul>' +
             ''.join('<li>' + t(*x) + '</li>' for x in [
               ('Keep many figures and come back to edit them', '保存多张图，随时回来修改', '複数の図を保存して、あとから編集'),
-              ('Turn the steps of a lab note, or a PCR card, into a figure in one click', '实验笔记里的步骤或 PCR 卡片，一键变成图', '実験ノートの手順や PCR カードをワンクリックで図に'),
+              ('Draw straight from your plasmid library and primer list', '直接用你的质粒库和引物库来画', '自分のプラスミドライブラリとプライマーリストからそのまま作図'),
               ('Insert the figure straight into lab-meeting slides or a poster', '直接插进组会 PPT 或海报', 'ラボミーティングのスライドやポスターにそのまま挿入'),
-              ('AI layout: describe the experiment, get it drawn with library icons', 'AI 排版：描述实验，用图库图标自动排好', 'AI レイアウト：実験を説明すると、ライブラリのアイコンで配置'),
               ('Export without the mark (Pro)', '导出不带水印（Pro）', 'マークなしで書き出し（Pro）')]) +
             '</ul></div></section>' +
             '<section class="tl-figure-paper" aria-labelledby="fig-paper-h">' +
             t('Using your figure in a paper', '把图放进论文', '論文で使うとき', tag='h2', attrs=' id="fig-paper-h"') +
-            t('The figure is yours. Pasero icons are licensed under CC BY 4.0, so all they ask is credit: keep the small “Made with Pasero” mark, or add one line to the figure legend. Export ▾ → Copy figure-legend credit writes that line for you, including credits for any Bioicons you used. This works for CC BY open-access journals too.',
-              '图归你自己。Pasero 图标采用 CC BY 4.0 许可，只需要注明出处：保留角落的 “Made with Pasero”，或者在图注里写一句。点「导出 ▾ → 复制图注推荐语」会自动生成这句话，用到的 Bioicons 图标出处也一起写好。投 CC BY 开放获取期刊也没问题。',
-              '図はあなたのものです。Pasero のアイコンは CC BY 4.0 なので、必要なのはクレジットだけ。隅の “Made with Pasero” を残すか、図の説明に 1 文入れてください。「書き出し ▾ → 図の説明用クレジットをコピー」でその 1 文を作れます（使った Bioicons のクレジットも含みます）。CC BY のオープンアクセス誌にも使えます。', tag='p') +
+            t('The figure is yours. Pasero icons are licensed under CC BY 4.0, so all they ask is credit: keep the small “Made with Pasero” mark, or add one line to the figure legend. Export ▾ → Copy figure-legend credit writes that line for you. This works for CC BY open-access journals too.',
+              '图归你自己。Pasero 图标采用 CC BY 4.0 许可，只需要注明出处：保留角落的 “Made with Pasero”，或者在图注里写一句。点「导出 ▾ → 复制图注推荐语」会自动生成这句话。投 CC BY 开放获取期刊也没问题。',
+              '図はあなたのものです。Pasero のアイコンは CC BY 4.0 なので、必要なのはクレジットだけ。隅の “Made with Pasero” を残すか、図の説明に 1 文入れてください。「書き出し ▾ → 図の説明用クレジットをコピー」でその 1 文を作れます。CC BY のオープンアクセス誌にも使えます。', tag='p') +
             '<blockquote class="tl-figure-credit" translate="no">Figure created with Pasero (pasero.app). Pasero icons are licensed under CC BY 4.0.</blockquote>' +
             '<p class="tl-figure-lic"><a href="figure/THIRD_PARTY_NOTICES.txt">' + t('Icon licences', '图标授权说明', 'アイコンのライセンス') + '</a></p>' +
             '</section>')
 tool_page('figure', ('Figures', '科研作图', '作図'),
-  ('Draw the experiment, <em>not the icons.</em>', '画实验，<em>不用画图标。</em>', '実験を描く。<em>アイコンは描かなくていい。</em>'),
-  ('A free canvas for lab workflows and study schematics: drag in science icons, start from a template, or draw a gene to scale, then download PNG or SVG. No sign-up.',
-   '免费的科研作图画布：拖入科研图标，从样图开始，或者按比例画基因结构，下载 PNG 或 SVG。无需注册。',
-   '実験の流れや模式図のための無料キャンバス。サイエンスアイコンをドラッグするか、見本から始めるか、遺伝子を縮尺どおりに描いて、PNG・SVG でダウンロード。登録不要。'),
+  ('Genes and plasmids, <em>drawn to scale.</em>', '基因和质粒，<em>按真实比例画。</em>', '遺伝子もプラスミドも、<em>縮尺どおりに。</em>'),
+  ('Type a gene name, or open your plasmid file. Pasero draws it to scale; you choose what to show and how it looks, then download PNG or SVG. Free, no sign-up.',
+   '输入基因名，或者打开你的质粒文件，就按真实比例画好。显示什么、用什么颜色你来定，下载 PNG 或 SVG。免费，无需注册。',
+   '遺伝子名を入れるか、プラスミドのファイルを開くだけ。縮尺どおりに描かれ、表示する内容や色は自由に選べます。PNG・SVG でダウンロード。無料・登録不要。'),
   fig_body, (('In Pasero', '在 Pasero 里', 'Pasero なら'),
              ('Your figures, connected to your notes and slides.', '你的图，和笔记、组会 PPT 连在一起。', '図が、ノートとスライドにつながる。'),
-             ('The same canvas is built into Pasero, the lab notebook for molecular biology. Draw from the steps you already recorded, keep every figure, and drop it into your next lab meeting.',
-              '同一块画布也在 Pasero 里。Pasero 是为分子生物学做的实验记录软件：用已经记下的实验步骤直接出图，所有图都保存好，下次组会直接插进 PPT。',
-              '同じキャンバスが、分子生物学のための実験ノート Pasero にも入っています。記録済みの手順から図を作り、すべての図を保存し、次のラボミーティングのスライドにそのまま使えます。')),
+             ('The same canvas is built into Pasero, the lab notebook for molecular biology. Draw from your own plasmid and primer lists, keep every figure, and drop it into your next lab meeting.',
+              '同一块画布也在 Pasero 里。Pasero 是为分子生物学做的实验记录软件：直接用你的质粒库和引物库出图，所有图都保存好，下次组会直接插进 PPT。',
+              '同じキャンバスが、分子生物学のための実験ノート Pasero にも入っています。自分のプラスミドやプライマーから図を作り、すべての図を保存し、次のラボミーティングのスライドにそのまま使えます。')),
   ['figure-page.js'],
-  'Free science figure canvas: draw lab workflows and study schematics with 2,000+ free science icons (Bioicons and Pasero) and 12 templates such as transfection to western blot, CRISPR and RT-qPCR, plus gene structures drawn to scale from a gene name, Ensembl, NCBI or UCSC link, or GenBank record, with gRNAs and primers marked. Download PNG or SVG. Runs in your browser, no sign-up.')
+  'Free gene structure and plasmid map maker. Draw a gene to scale from its name, an Ensembl, NCBI or UCSC link, or a GenBank record, with gRNAs and primers marked. Draw circular or linear plasmid maps from a GenBank or SnapGene file or 26 common vectors. Download PNG or SVG. Runs in your browser, no sign-up.')
 # the figure page says what it keeps instead of the calculator wording
 with open(os.path.join(OUT, 'figure.html'), encoding='utf8') as f:
     _doc = f.read()
@@ -581,9 +581,9 @@ for key, label in GROUPS:
     groups_html += '<div class="tl-group">' + t(*label, tag='h3') + f'<div class="tl-cards">{cards}</div></div>'
 hub = ('<div class="tl-head tl-hub-hero"><p class="dl-eyebrow">' + t('Free lab tools', '免费实验工具', '無料の実験ツール') + '</p>' +
        t('Small tools for <em>everyday bench math.</em>', '实验台上的<em>日常计算。</em>', '実験台の<em>毎日の計算に。</em>', tag='h1') +
-       t('Science figures, protocol search, molarity, dilutions, master mixes, ligations, primers, qPCR and cell seeding. Free, no sign-up, in English, 中文 and 日本語.',
-         '科研作图、方案搜索、摩尔浓度、稀释、预混液、连接反应、引物、qPCR、细胞铺板，常用的都在这里。免费，无需注册，支持中文、English、日本語。',
-         '作図、プロトコル検索、モル濃度、希釈、マスターミックス、ライゲーション、プライマー、qPCR、細胞播種。無料・登録不要、日本語・English・中文に対応。', tag='p', cls='dl-lead') +
+       t('Gene and plasmid maps, protocol search, molarity, dilutions, master mixes, ligations, primers, qPCR and cell seeding. Free, no sign-up, in English, 中文 and 日本語.',
+         '基因和质粒作图、方案搜索、摩尔浓度、稀释、预混液、连接反应、引物、qPCR、细胞铺板，常用的都在这里。免费，无需注册，支持中文、English、日本語。',
+         '遺伝子・プラスミドの作図、プロトコル検索、モル濃度、希釈、マスターミックス、ライゲーション、プライマー、qPCR、細胞播種。無料・登録不要、日本語・English・中文に対応。', tag='p', cls='dl-lead') +
        HUB_PRIVATE + '</div>' + groups_html +
        cta('d-home', ('In Pasero', '在 Pasero 里', 'Pasero なら'),
            ('These tools, connected to your notes.', '这些工具，和你的笔记连在一起。', 'これらのツールが、ノートとつながる。'),
