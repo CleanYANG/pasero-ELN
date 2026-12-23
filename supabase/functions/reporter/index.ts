@@ -41,7 +41,7 @@ const LIMITS: Record<string, number> = {
 const ORIGINS = env('REPORTER_ALLOWED_ORIGINS', 'https://reporter.pasero.app,http://localhost:5173').split(',').map((s) => s.trim()).filter(Boolean);
 const MAX_BODY = 600_000;
 const TRIAL_START = env('REPORTER_TRIAL_START', '2026-10-30T00:00:00+09:00');
-const TRIAL_END = env('REPORTER_TRIAL_END', '2027-01-11T00:00:00+09:00');
+const TRIAL_END = env('REPORTER_TRIAL_END', '2027-03-11T00:00:00+09:00');
 // Beta allowance in points (same table as the pricing page). Set REPORTER_BETA_POINTS=0 to go back to per-action counts.
 const BETA_POINTS = +env('REPORTER_BETA_POINTS', '100');
 // Pasero AI is not offered in mainland China (no local generative-AI registration; OpenAI does not serve the region).

@@ -21,9 +21,9 @@
       ja: 'Pro の全機能をまず無料で試せます。気に入ったら一度買うだけ、サブスクリプションはありません。無料版で日々の研究をカバーし、データがロックされることはありません。'
     },
     beta: {
-      en: 'Public trial until 10 Jan 2027 (Japan time): every Pro feature is free and purchasing is not open yet. The first 200 licences sell at the early-bird price.',
-      zh: '公开试用至 2027/1/10（日本时间）：Pro 功能全部免费，暂不收费。正式开售后前 200 份为早鸟价。',
-      ja: '公開トライアルは 2027/1/10（日本時間）まで：Pro の全機能を無料で使えます。購入はまだ受け付けていません。販売開始後、最初の 200 本は早割価格です。'
+      en: 'Public trial until 10 Mar 2027 (Japan time): every Pro feature is free and purchasing is not open yet. The first 200 licences sell at the early-bird price.',
+      zh: '公开试用至 2027/3/10（日本时间）：Pro 功能全部免费，暂不收费。正式开售后前 200 份为早鸟价。',
+      ja: '公開トライアルは 2027/3/10（日本時間）まで：Pro の全機能を無料で使えます。購入はまだ受け付けていません。販売開始後、最初の 200 本は早割価格です。'
     },
     annual: { en: 'Early bird', zh: '早鸟价', ja: '早割' },
     monthly: { en: 'Regular', zh: '正式价', ja: '通常価格' },
@@ -113,7 +113,7 @@
     },
     notes: {
       en: [
-        'Free trial: every Pro feature is free during the public trial (until 10 Jan 2027, Japan time). After that, new accounts get a 30-day trial.',
+        'Free trial: every Pro feature is free during the public trial (until 10 Mar 2027, Japan time). After that, new accounts get a 30-day trial.',
         '5 uses: each account gets 5 free uses on desktop and 5 on mobile for each of these features; after that it needs the matching Pro.',
         'A licence is yours to keep and includes one year of updates. After that you can keep using the last version you have, or buy another year of updates. Your notes, resources and results can always be viewed, edited and synced.',
         'Pasero AI uses points and is sold separately from the app. Points packs are one-time purchases valid for 12 months. Pasero AI is not yet available in mainland China; the app itself works the same there.',
@@ -121,7 +121,7 @@
         'Yen prices include consumption tax. Prices are final when purchasing opens.'
       ],
       zh: [
-        '免费试用：公开试用期内（至 2027/1/10，日本时间）Pro 功能全部免费；之后的新账号有 30 天试用。',
+        '免费试用：公开试用期内（至 2027/3/10，日本时间）Pro 功能全部免费；之后的新账号有 30 天试用。',
         '“5 次”：每个账号的这些功能在桌面端、移动端各有 5 次免费，用完后需要对应的 Pro。',
         '买断后永久使用，含 1 年更新；之后可以继续用手上最后一个版本，也可以另购一年更新。已有笔记、资源和结果永远可以查看、编辑和同步。',
         'Pasero AI 按点数计费，和软件分开卖；点数包一次性购买，12 个月内有效。中国大陆暂不提供 Pasero AI，软件其他功能不受影响。',
@@ -129,7 +129,7 @@
         '日元价格含消费税。价格以正式开放购买时为准。'
       ],
       ja: [
-        '無料トライアル：公開トライアル期間中（2027/1/10、日本時間まで）は Pro の全機能が無料です。その後の新規アカウントには 30 日間のトライアルがあります。',
+        '無料トライアル：公開トライアル期間中（2027/3/10、日本時間まで）は Pro の全機能が無料です。その後の新規アカウントには 30 日間のトライアルがあります。',
         '「5 回」：各アカウントは、これらの機能をデスクトップとモバイルでそれぞれ 5 回まで無料で使えます。それ以降は対応する Pro が必要です。',
         'ライセンスは買い切りで、1 年間のアップデートが含まれます。その後も手元の最新版をずっと使えるほか、アップデートを 1 年分追加購入することもできます。ノート、リソース、結果はいつでも閲覧・編集・同期できます。',
         'Pasero AI はポイント制で、アプリとは別売りです。ポイントパックは買い切りで 12 か月有効です。中国本土では Pasero AI はまだ提供していませんが、アプリ自体は同じように使えます。',
