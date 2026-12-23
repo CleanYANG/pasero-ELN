@@ -98,7 +98,8 @@ h1 span{color:var(--lav)}
 @media (max-width:640px){.mix{grid-template-columns:1fr;gap:12px}.mix .who2{justify-content:flex-start}.mix .ans{margin:12px;gap:12px;padding:12px}}
 .real{justify-self:start;border:0;background:none;color:var(--lav);font:600 13.5px var(--display);padding:0;text-decoration:underline;text-underline-offset:3px}
 .shotbox[hidden]{display:none}
-.passrow .gg{color:var(--green)}
+.passrow .gg{color:var(--green);font-size:34px;letter-spacing:-1px}
+.card .mix+.mix{border-top:1px dashed var(--line);padding-top:12px}
 .todo{padding:34px 12px;text-align:center;color:var(--muted);font-size:13.5px}
 .tip{font-size:12px;color:var(--muted);margin-top:-6px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
@@ -162,7 +163,7 @@ const T={
   start:['开始闯关','Start'],again:['再来一次','Try again'],help:['让 Pasero 帮我跳这一段','Let Pasero take this part'],
   hint:['空格 / ↑ / 点画面：跳。紫色的东西从头顶飞过，别跳。','Space / ↑ / tap: jump. Purple things fly overhead. Do not jump.'],
   sndhint:['有声音。手机开着静音键时听不到。','It has sound. A phone on silent stays silent.'],
-  pick:['先选个身份：','First, who are you?'],back:['‹ 换个身份','‹ Pick the other role'],rule:['碰到障碍物后，Pasero 会告诉你怎么解决这个问题。','When you hit something, Pasero shows you how it solves that problem.'],inp:['Pasero 怎么解决','How Pasero solves it'],todo:['这张截图还没补','Screenshot to be added'],  dl:['下载','Download'],skip:['不想玩，直接看全部功能 ›','Not playing? See every feature ›'],zoomtip:['点截图可以放大','Tap the screenshot to enlarge'],zoomtip2:['往下滑还有截图，点一下可以放大','Scroll for more screenshots. Tap to enlarge.'],
+  pick:['先选个身份：','First, who are you?'],back:['‹ 换个身份','‹ Pick the other role'],rule:['碰到障碍物后，Pasero 会告诉你怎么解决这个问题。','When you hit something, Pasero shows you how it solves that problem.'],inp:['Pasero 如何解决','How Pasero solves it'],todo:['这张截图还没补','Screenshot to be added'],  dl:['下载','Download'],skip:['不想玩，直接看全部功能 ›','Not playing? See every feature ›'],zoomtip:['点截图可以放大','Tap the screenshot to enlarge'],zoomtip2:['往下滑还有截图，点一下可以放大','Scroll for more screenshots. Tap to enlarge.'],
   demo:['截图是真实的 Pasero 界面；导师路线里的人名、材料和金额是模拟数据。','Screenshots are the real Pasero app; the names, materials and amounts in the PI route are sample data.'],
   stage:n=>lang==='zh'?`第 ${n} 关`:lang==='ja'?`ステージ ${n}`:`Stage ${n}`,
   jumpn:(i,name)=>lang==='zh'?`第 ${i} 跳 · ${name}`:lang==='ja'?`ジャンプ ${i} · ${name}`:`Jump ${i} · ${name}`,
@@ -350,6 +351,7 @@ m_budget:[['课题还剩多少钱？','How much is left on the grant?','予算�
 };
 Object.values(ILL).forEach(r=>[0,2,3].forEach(i=>{JA[r[i][0]]=r[i][2]}));
 Object.assign(JA,{'过了！':'クリア！','刚才这一段，Pasero 是这样帮你的：':'今の場面、Pasero ならこうします：','继续':'つづける','看真实界面 ▾':'実際の画面を見る ▾','收起截图 ▴':'スクリーンショットを閉じる ▴'});
+JA['Pasero 如何解决']=JA['Pasero 怎么解决']||'Pasero ならこうします';
 const featKey=s=>s.ill||KEYS(s)[0]||'';
 function illHtml(s){const r=ILL[featKey(s)];if(!r)return '';const t=i=>L([r[i][0],r[i][1]]);
   return `<div class="mix" role="img" aria-label="${String(L(s.cap)).replace(/"/g,'&quot;')}"><div class="who2"><img src="${SPR[ROLE[G.role||'stu'].hero][0]}" alt=""><div class="bub">${t(0)}</div></div>
@@ -361,15 +363,16 @@ function bindShots(){const b=document.getElementById('real'),sb=document.getElem
     if(open)sb.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})};
   sb.onclick=()=>sb.classList.toggle('zoom')}
 let passAt=0;
-function renderPass(){const s=SEG();passAt=performance.now();
-  showOver(`<div class="ggrow passrow"><span class="gg">${L(T.passed)}</span><span class="line">${L(T.passline)}</span></div>
-  ${illHtml(s)}${shotsHtml(s)}
+function renderPass(){const st=ST[G.stage],seen={};passAt=performance.now();
+  showOver(`<div class="ggrow passrow"><span class="gg">${L(T.cleared)}</span><span class="line">${L(T.inp)}</span></div>
+  ${st.segs.map(g=>{const k=featKey(g);if(seen[k])return '';seen[k]=1;return illHtml(g)}).join('')}
   <div class="btns"><button class="btn" id="goon">${L(T.goon)}</button></div>`);
-  bindShots();document.getElementById('goon').onclick=e=>{e.stopPropagation();passGo(true)}}
-function passGo(force){if(G.mode!=='pass')return;if(!force&&performance.now()-passAt<700)return;hideOver();clearStage()}
+  document.getElementById('goon').onclick=e=>{e.stopPropagation();passGo(true)}}
+function passGo(force){if(G.mode!=='pass')return;if(!force&&performance.now()-passAt<700)return;hideOver();
+  if(G.stage>=ST.length-1){sfx('fin');finish()}else{G.stage++;G.seg=0;resetStage(false)}}
 function showShot(){}
 function renderGG(){const s=SEG();G.seen[featKey(s)]=1;
-  showOver(`<div class="ggrow"><span class="gg">GG</span><span class="line">${L(G.ggLine)}</span></div>
+  showOver(`<div class="ggrow"><span class="gg">GG</span><span class="line">${L(T.inp)}</span></div>
   ${illHtml(s)||`<div class="cap"><small>${L(T.inp)}</small>${L(s.cap)}</div>`}${shotsHtml(s)}
   <div class="btns"><button class="btn" id="again">${L(T.again)}</button><button class="btn l" id="help">${L(T.help)}</button></div>`);
   bindShots();
@@ -386,10 +389,8 @@ function jump(){if(G.mode==='idle'){if(G.role)start();return}if(G.mode==='run'&&
 function start(){G.seen={};G.stage=0;G.seg=0;G.total=0;G.deaths=0;G.usedP=ST.map(()=>0);sfx('start');resetStage(false)}
 function gg(){sfx('gg');G.mode='gg';G.deaths++;const s=SEG();G.ggLine=s.gg[Math.floor(Math.random()*s.gg.length)];renderGG();ui()}
 function clearStage(){const st=ST[G.stage];
-  const fk=featKey(SEG());if(fk&&ILL[fk]&&!G.seen[fk]){G.seen[fk]=1;G.mode='pass';sfx('seg');renderPass();ui();return}
   if(G.seg<st.segs.length-1){G.seg++;sfx('seg');resetStage(false,true);return}
-  sfx('clear');
-  G.mode='banner';G.bannerT=2.4;showBanner(`<b>${L(T.cleared)} ${T.stage(G.stage+1)} · ${L(st.n)}</b><span class="p">${L(T.pasero)}${L(st.sum)}</span>`,2.4);ui()}
+  sfx('clear');hideBanner();G.mode='pass';renderPass();ui()}
 function stageShots(st){const seen={};return `<div class="fshots">${st.segs.map(g=>{const ks=KEYS(g);if(ks.length){return ks.map(k=>{if(seen[k])return '';seen[k]=1;return `<button class="fshot" data-shot="${k}" aria-label="${L(g.cap)}"><img src="${SH(k)[0]}" alt=""></button>`}).join('')}return `<div class="fshot soon"><b>${L(g.n)}</b>${L(T.shotsoon)}</div>`}).join('')}</div>`}
 function lightbox(key){const sh=SH(key);if(!sh)return;const d=document.createElement('div');d.className='lb';d.innerHTML=`<img src="${sh[0]}" alt="">`;d.onclick=e=>{e.stopPropagation();d.remove()};d.addEventListener('pointerdown',e=>e.stopPropagation());document.body.appendChild(d)}
 function finish(){G.mode='done';hideBanner();
