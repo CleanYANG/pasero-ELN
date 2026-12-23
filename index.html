@@ -84,6 +84,21 @@ h1 span{color:var(--lav)}
 .shotbox img+img{margin-top:10px;border-top:1px solid var(--line)}
 .shotbox img.m{width:min(340px,100%);margin-left:auto;margin-right:auto}
 .shotbox.zoom img.m{width:min(640px,100%)}
+.mix{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:18px;align-items:center}
+.mix .who2{display:flex;align-items:center;gap:12px;justify-content:center;min-width:0}
+.mix .who2 img{width:clamp(64px,9vw,104px);height:auto;image-rendering:pixelated;flex:none}
+.mix .bub{position:relative;border:3px solid var(--ink);background:var(--paper);padding:9px 12px;font:700 clamp(15px,1.9vw,20px)/1.3 var(--display);box-shadow:4px 4px 0 var(--ink);min-width:0;text-wrap:balance}
+.mix .bub:before{content:"";position:absolute;left:-11px;top:50%;width:8px;height:8px;margin-top:-4px;background:var(--ink);box-shadow:-8px 6px 0 -1px var(--ink)}
+.mix .win{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fbfcfb;min-width:0}
+.mix .wbar{height:26px;background:#eef2ee;display:flex;align-items:center;gap:6px;padding:0 11px} .mix .wbar i{width:8px;height:8px;border-radius:50%;background:#c9d4cc}
+.mix .ans{margin:16px;display:flex;gap:18px;align-items:center;background:var(--lav-soft);border:1.5px solid var(--lav2);border-radius:14px 14px 14px 4px;padding:14px 18px}
+.mix .ans svg{width:clamp(96px,14vw,150px);height:auto;flex:none}
+.mix .ans b{display:block;font:700 clamp(17px,2.4vw,25px)/1.25 var(--display);color:var(--lav);text-wrap:balance}
+.mix .ans small{display:block;margin-top:4px;font-size:clamp(12.5px,1.5vw,14.5px);color:var(--muted)}
+@media (max-width:640px){.mix{grid-template-columns:1fr;gap:12px}.mix .who2{justify-content:flex-start}.mix .ans{margin:12px;gap:12px;padding:12px}}
+.real{justify-self:start;border:0;background:none;color:var(--lav);font:600 13.5px var(--display);padding:0;text-decoration:underline;text-underline-offset:3px}
+.shotbox[hidden]{display:none}
+.passrow .gg{color:var(--green)}
 .todo{padding:34px 12px;text-align:center;color:var(--muted);font-size:13.5px}
 .tip{font-size:12px;color:var(--muted);margin-top:-6px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
@@ -154,7 +169,7 @@ const T={
   shotsoon:['截图待补','Screenshot to come'],
   sndOn:['声音：开。点一下关掉','Sound on. Tap to turn off'],sndOff:['声音：关。点一下打开','Sound off. Tap to turn on'],
   score:(m,g)=>lang==='zh'?`${m} m · GG ${g} 次`:lang==='ja'?`${m} m · GG ${g} 回`:`${m} m · ${g} GG`,
-  cleared:['过关！','Cleared!'],pasero:['Pasero 的做法：','With Pasero: '],
+  cleared:['过关！','Cleared!'],passed:['过了！','Nice jump!'],passline:['刚才这一段，Pasero 是这样帮你的：','Here is how Pasero handles what you just jumped:'],goon:['继续','Keep going'],real:['看真实界面 ▾','See the real app ▾'],realhide:['收起截图 ▴','Hide the screenshots ▴'],pasero:['Pasero 的做法：','With Pasero: '],
   fin:n=>lang==='zh'?(n?`通关。你 GG 了 ${n} 次。`:'通关，一次没倒。厉害。'):lang==='ja'?(n?`クリア。GG は ${n} 回でした。`:'クリア、一度も倒れず。お見事。'):(n?`Done. You hit GG ${n} time${n>1?'s':''}.`:'Done, without a single GG. Impressive.'),
   fin2:['其实这几关，Pasero 都能替你跳过去。','Pasero can jump every one of them for you.'],
   get:['下载 Pasero','Download Pasero'],replay:['再玩一遍','Play again'],
@@ -186,7 +201,7 @@ const ST_PI=[
   {n:['你找到了质粒，让本科生拿去做细胞实验','Plasmid found. The undergrad takes it to the cells'],now:['细胞培养基没有了！也没人提前说一声！','The culture medium is gone! And nobody said a word!'],pool:['bottle','flask','bottles'],gg:[['最后一瓶是谁用完的？没人说得清。','Who finished the last bottle? Nobody can say.']],shot:['m_mat'],cap:['材料追踪：培养基这一行写着谁用过、大约用了多少、最近一次什么时候用。用量是估算，写明了请核对。','Material tracking: the medium has its own row. Who used it, roughly how much, when it was last used. Amounts are estimates and say so.']}]},
  {n:['学生进度','Student progress'],intro:['库存清楚了，看看学生们这个月做了什么。','Stock is clear. Now, what did the students do this month?'],sum:['Pasero 自动检验数据，给出合理统计方式。','Pasero checks the data and suggests a sensible test.'],segs:[
   {n:['本科生三周了还没做完细胞实验','Three weeks, and the cell experiment is still not done'],now:['你脸一黑，又要去追进度了，可是你想当个好人呐！','Your face darkens. Time to chase progress again. But you wanted to be the nice one!'],pool:['book','chart','books'],fly:.3,flyType:'chat',gg:[['原来本科生做了，只是忘记跟你汇报了。','The undergrad did do it. They just forgot to tell you.']],shot:['m_act'],cap:['成员动态：选这位成员和月份，这个月做了哪些实验、各做了几天都列着，不用开口催。','Member activity: pick the member and the month. Which experiments they ran, and on how many days, is all listed. No chasing.']},
-  {n:['跟本科生一起 debug','Debugging with the undergrad'],now:['新生把统计方法选错了，也忘记了转染时的细胞汇合度。','The newcomer picked the wrong test, and forgot the confluency at transfection.'],pool:['bars','dish','chart'],fly:.2,flyType:'pval',gg:[['汇合度当时没记，现在谁也想不起来了。','Nobody wrote the confluency down. Now nobody remembers.']],shot:['st1','track'],cap:['出图时 Pasero 先检验数据，再推荐合适的统计方法；转染时的汇合度记在细胞记录里，回头能查到。','When drawing the figure, Pasero checks the data first and then recommends a suitable test. Confluency at transfection is kept in the cell record, so you can look it up later.']}]},
+  {n:['跟本科生一起 debug','Debugging with the undergrad'],now:['新生把统计方法选错了，也忘记了转染时的细胞汇合度。','The newcomer picked the wrong test, and forgot the confluency at transfection.'],pool:['bars','dish','chart'],fly:.2,flyType:'pval',gg:[['汇合度当时没记，现在谁也想不起来了。','Nobody wrote the confluency down. Now nobody remembers.']],ill:'m_dbg',shot:['st1','track'],cap:['出图时 Pasero 先检验数据，再推荐合适的统计方法；转染时的汇合度记在细胞记录里，回头能查到。','When drawing the figure, Pasero checks the data first and then recommends a suitable test. Confluency at transfection is kept in the cell record, so you can look it up later.']}]},
  {n:['补耗材','Restock'],intro:['进度看完了。枪头还够吗？','Progress checked. Enough tips left?'],sum:['耗材还剩多少、大概哪天用完、上次什么价，都记着。','What is left, roughly when it runs out, what it cost last time: all on record.'],segs:[
   {n:['枪头没了','Out of tips'],now:['现在你要数还剩几盒枪头！','Now count the tip boxes that are left!'],pool:['tipbox','tipboxes','strip'],fly:.15,flyType:'tip',gg:[['周五晚上，1000 µL 的枪头用完了。','Friday night. The 1000 µL tips just ran out.']],shot:['m_cons'],cap:['耗材页：现在还有多少、一包一般用多久、估计哪天用完。估不出来就写「估不出」，不乱猜。','Consumables: what is left, how long a pack usually lasts, when it should run out. If it cannot tell, it says so instead of guessing.']},
   {n:['下单','Place the order'],now:['现在你要下单补货！','Now place the order!'],pool:['parcel','parcels','tipbox'],gg:[['上次买的是哪个货号？多少钱来着？','Which catalog number was it last time? And how much?']],shot:['m_rec'],cap:['记一笔购买：同一个货号自动对上库里的条目，带出上次的价格。到货时填个位置，直接进库。','Record a purchase: the same catalog number matches the item in your library and brings up the last price. On arrival, add a location and it is in stock.']}]},
@@ -291,18 +306,73 @@ function drawHero(x,y,frame,dead){
 }
 /* ---------- game ---------- */
 const P={x:26,y:GY-24,vy:0,on:true};
-const G={mode:'idle',role:null,stage:0,seg:0,dist:0,total:0,speed:92,obs:[],next:150,assist:false,usedP:[0,0,0,0,0],deaths:0,t:0,bannerT:0,puffs:[]};
+const G={mode:'idle',role:null,stage:0,seg:0,dist:0,total:0,speed:92,obs:[],next:150,assist:false,usedP:[0,0,0,0,0],deaths:0,t:0,bannerT:0,puffs:[],seen:{}};
 const LEN=520;
 function resetStage(assist,keep){G.dist=0;G.obs=[];G.next=120;G.assist=!!assist;if(assist)G.usedP[G.stage]=1;if(!keep)G.speed=92+G.stage*7+G.seg*4;P.y=GY-24;P.vy=0;P.on=true;G.mode='run';hideOver();const s=SEG();
   if(assist)showBanner(`<span class="p">${L(T.pasero)}${L(s.cap)}</span>`,99);else hideBanner();ui()}
+
+/* ---- illustrated "how Pasero does it": the game's own pixel character asks, a simplified Pasero window answers */
+const VI=(()=>{const I='#14241f',V='#8466bd',S='#efe9f7',W='#fff',G='#c9d4cc';
+  const svg=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+  return {
+  grid:hi=>{let b='';for(let r=0;r<4;r++)for(let c=0;c<5;c++){const on=hi.includes(r*5+c);b+=`<rect x="${4+c*28}" y="${4+r*28}" width="22" height="22" rx="5" fill="${on?V:W}" stroke="${on?V:I}" stroke-width="1.8"/>`}return svg(146,118,b)},
+  recipe:rows=>svg(150,118,`<rect x="3" y="3" width="144" height="112" rx="8" fill="${W}" stroke="${I}" stroke-width="1.8"/>`+rows.map((r,i)=>`<text x="13" y="${27+i*25}" font-size="12.5" font-weight="600" fill="${I}" font-family="sans-serif">${r[0]}</text><text x="137" y="${27+i*25}" font-size="12.5" font-weight="700" fill="${V}" text-anchor="end" font-family="sans-serif">${r[1]}</text>${i<rows.length-1?`<path d="M11 ${36+i*25}h128" stroke="${G}" stroke-width="1"/>`:''}`).join('')),
+  gel:()=>svg(146,118,`<rect x="3" y="3" width="140" height="112" rx="8" fill="${S}" stroke="${I}" stroke-width="1.8"/>`+[20,62,104].map(x=>`<rect x="${x}" y="12" width="22" height="5" rx="1" fill="${I}"/>`).join('')+[30,42,56,74,96].map(y=>`<rect x="20" y="${y}" width="22" height="4" rx="1" fill="${I}" opacity=".55"/>`).join('')+`<rect x="62" y="48" width="22" height="6" rx="1" fill="${V}"/><rect x="62" y="82" width="22" height="6" rx="1" fill="${V}"/><rect x="104" y="40" width="22" height="6" rx="1" fill="${I}"/>`),
+  days:()=>svg(150,118,`<path d="M18 52h114" stroke="${I}" stroke-width="2"/>`+[0,1,2,3].map(i=>`<circle cx="${18+i*38}" cy="52" r="${i===2?11:8}" fill="${i<2?I:i===2?V:W}" stroke="${i===3?I:'none'}" stroke-width="2"/><text x="${18+i*38}" y="86" font-size="12" font-weight="700" fill="${i===2?V:I}" text-anchor="middle" font-family="sans-serif">D${i+1}</text>`).join('')+`<path d="M124 22v-4a8 8 0 0 1 16 0v4l2 3h-20z" fill="${V}" stroke="${V}" stroke-width="1.5"/>`),
+  bars:()=>svg(146,118,`<path d="M14 106h124M14 106V10" stroke="${I}" stroke-width="2"/><rect x="34" y="62" width="30" height="44" fill="${W}" stroke="${I}" stroke-width="1.8"/><rect x="88" y="30" width="30" height="76" fill="${V}" stroke="${V}" stroke-width="1.8"/><path d="M49 52v-8M103 20v-8M43 44h12M97 12h12" stroke="${I}" stroke-width="1.6"/><path d="M49 34V8h54v0" stroke="${I}" stroke-width="1.4" opacity="0"/><text x="76" y="12" font-size="13" font-weight="700" fill="${V}" text-anchor="middle" font-family="sans-serif">**</text>`),
+  chain:()=>svg(150,118,`<path d="M40 59h18M92 59h18" stroke="${I}" stroke-width="2"/><circle cx="24" cy="59" r="15" fill="${W}" stroke="${I}" stroke-width="2"/><path d="M24 44a15 15 0 0 1 13 7.5" stroke="${V}" stroke-width="6"/><ellipse cx="75" cy="59" rx="16" ry="13" fill="${W}" stroke="${I}" stroke-width="2"/><circle cx="78" cy="59" r="5" fill="${V}"/><rect x="111" y="42" width="28" height="34" rx="3" fill="${S}" stroke="${V}" stroke-width="2"/><path d="M117 68v-8M125 68V52M133 68v-11" stroke="${V}" stroke-width="3"/>`),
+  slide:()=>svg(150,118,`<rect x="3" y="8" width="104" height="66" rx="6" fill="${W}" stroke="${I}" stroke-width="1.8"/><rect x="13" y="18" width="46" height="6" rx="2" fill="${I}"/><path d="M15 62v-14M27 62V38M39 62v-20" stroke="${V}" stroke-width="7" stroke-linecap="butt"/><path d="M62 40h34M62 50h34M62 60h22" stroke="${G}" stroke-width="3"/>`+[0,1,2].map(i=>`<rect x="${3+i*37}" y="86" width="30" height="20" rx="3" fill="${i?W:S}" stroke="${i?G:V}" stroke-width="1.6"/>`).join('')+`<circle cx="130" cy="38" r="14" fill="${W}" stroke="${I}" stroke-width="1.8"/><path d="M130 24a14 14 0 0 1 12 7" stroke="${V}" stroke-width="5"/>`),
+  list:hi=>svg(150,118,[0,1,2].map(i=>{const on=hi===i||hi<0;return `<rect x="3" y="${5+i*37}" width="144" height="31" rx="7" fill="${hi===i?S:W}" stroke="${hi===i?V:G}" stroke-width="1.6"/><circle cx="20" cy="${20.5+i*37}" r="9" fill="${on?V:G}"/><rect x="36" y="${14+i*37}" width="${[56,44,62][i]}" height="5" rx="2" fill="${I}"/><rect x="36" y="${23+i*37}" width="${[34,50,28][i]}" height="4" rx="2" fill="${G}"/><rect x="112" y="${16+i*37}" width="26" height="9" rx="4" fill="${on?S:'#eef2ee'}" stroke="${on?V:G}" stroke-width="1"/>`}).join('')),
+  cal:()=>{let b='';const on=[2,3,8,9,10,15,17,22,23];for(let i=0;i<28;i++){const r=Math.floor(i/7),c=i%7;b+=`<rect x="${6+c*20}" y="${24+r*22}" width="15" height="15" rx="3" fill="${on.includes(i)?V:W}" stroke="${on.includes(i)?V:G}" stroke-width="1.4"/>`}return svg(150,118,`<rect x="6" y="6" width="60" height="7" rx="3" fill="${I}"/>`+b)},
+  meter:parts=>{let x=8,b='';parts.forEach((p,i)=>{const w=134*p;b+=`<rect x="${x}" y="46" width="${w}" height="26" fill="${[I,G,V][i]||W}"/>`;x+=w});return svg(150,118,b+`<rect x="8" y="46" width="134" height="26" rx="6" stroke="${I}" stroke-width="2"/><path d="M${x-134*parts[parts.length-1]/2} 84v10" stroke="${V}" stroke-width="2"/><circle cx="${x-134*parts[parts.length-1]/2}" cy="100" r="5" fill="${V}"/>`)},
+  file:()=>svg(150,118,`<rect x="8" y="14" width="86" height="64" rx="6" fill="${W}" stroke="${I}" stroke-width="1.8"/><rect x="18" y="24" width="40" height="6" rx="2" fill="${I}"/><path d="M18 42h66M18 52h66M18 62h40" stroke="${G}" stroke-width="3"/><path d="M78 60l30-30a8 8 0 0 1 12 12L92 70a5 5 0 0 1-8-8l24-24" stroke="${V}" stroke-width="3"/><rect x="100" y="66" width="38" height="44" rx="4" fill="${S}" stroke="${V}" stroke-width="1.8"/><path d="M108 76h22M108 86h22M108 96h12" stroke="${V}" stroke-width="2.4"/>`)
+  }})();
+/* per feature: [what the character asks], picture, [the answer in big], [one small line]; each text is zh, en, ja */
+const ILL={
+s1:[['pGL3 在哪？','Where is pGL3?','pGL3 はどこ？'],()=>VI.grid([8]),['−80 ℃ · 盒 3 · B4','−80 °C · Box 3 · B4','−80 ℃ · ボックス 3 · B4'],['Sheedy 从你的笔记里找到的','Sheedy found it in your notes','Sheedy がノートから見つけました']],
+pcr1:[['PCR 怎么配？','How do I set up this PCR?','PCR の組成は？'],()=>VI.recipe([['Buffer','10 µL'],['dNTP','4 µL'],['Primer F + R','1 + 1 µL'],['Enzyme','0.5 µL']]),['产物 1,735 bp','Product: 1,735 bp','産物 1,735 bp'],['点质粒、选引物，配方和程序就有了','Pick the plasmid and primers; the mix and program are ready','プラスミドとプライマーを選ぶだけ']],
+gel1:[['切出来该多大？','What bands should I see?','バンドは何 kb？'],()=>VI.gel(),['2.9 kb + 1.2 kb','2.9 kb + 1.2 kb','2.9 kb + 1.2 kb'],['切之前，先看预期条带','See the expected bands before you cut','切る前に予想バンドを確認']],
+cells:[['还有 TM3 吗？','Any TM3 left?','TM3 は残ってる？'],()=>VI.grid([1,6,7]),['还有 3 管','3 vials left','残り 3 本'],['液氮罐 · 架 2 · 盒 1','LN2 tank · Rack 2 · Box 1','液体窒素 · ラック 2 · ボックス 1']],
+track:[['今天第几天了？','Which day is it?','今日は何日目？'],()=>VI.days(),['第 3 天 · 明天传代','Day 3 · passage tomorrow','3 日目 · 明日継代'],['手机上记一下，到点提醒你','Log it on your phone; it reminds you','スマホで記録、時間になったらお知らせ']],
+tf1:[['每孔加多少？','How much per well?','1 ウェルに何 µL？'],()=>VI.recipe([['Medium','165 µL'],['Reagent','9.9 µL'],['DNA','3.3 µg']]),['24 孔板 × 6 孔','24-well plate × 6 wells','24 ウェル × 6'],['选板子和试剂，用量就算好了','Pick the plate and reagent; amounts are worked out','プレートと試薬を選ぶと量を計算']],
+st1:[['该用哪种检验？','Which test do I use?','どの検定を使う？'],()=>VI.bars(),['图和 P 值一起出来','Figure and P value together','図と P 値を一度に'],['先检验数据，再推荐统计方法','It checks the data, then suggests the test','データを確認してから検定を提案']],
+dash:[['这个结果怎么来的？','How did I get this result?','この結果はどこから？'],()=>VI.chain(),['质粒 → 细胞 → 结果','Plasmid → cells → result','プラスミド → 細胞 → 結果'],['照常记笔记，材料自己连起来','Just keep notes; the materials link up','いつも通り記録するだけでつながる']],
+sl1:[['组会 PPT 还没做…','Lab meeting slides…','ミーティングの資料が…'],()=>VI.slide(),['选笔记，出幻灯片','Pick notes, get slides','ノートを選ぶとスライドに'],['配图用自带的元件画','Draw the figures with built-in parts','図は付属のパーツで描ける']],
+m_pl_all:[['毕业生的质粒呢？','Where is the graduate’s plasmid?','卒業生のプラスミドは？'],()=>VI.list(-1),['都在你的库里','Already in your library','もう自分のライブラリに'],['每一条写着来自谁、哪天同步','Each one says who shared it and when','誰がいつ共有したかも記録']],
+m_pl_zhou:[['他留下了哪些？','What did they leave behind?','何を残していった？'],()=>VI.list(1),['按成员一筛就有','Filter by member','メンバーで絞り込むだけ'],['放在哪也写着','Where it is stored is there too','保管場所もわかる']],
+m_mat:[['培养基谁用完的？','Who finished the medium?','培地を使い切ったのは？'],()=>VI.list(0),['谁用过 · 最近哪天','Who used it · when last','誰が · 最後はいつ'],['用量是估算，写明了请核对','Amounts are estimates and marked so','使用量は推定で、そう明記']],
+m_act:[['三周了，做到哪了？','Three weeks. How far along?','3 週間、どこまで？'],()=>VI.cal(),['这个月哪几天做了实验','Which days had experiments','今月、実験した日'],['选成员和月份就能看，不用催','Pick a member and a month; no chasing','メンバーと月を選ぶだけ']],
+m_dbg:[['哪一步出了错？','Which step went wrong?','どこで間違えた？'],()=>VI.bars(),['统计方法 · 汇合度','The test · the confluency','検定 · コンフルエンシー'],['两样都有记录，回头能查','Both are on record','どちらも記録に残っています']],
+m_cons:[['枪头还剩几盒？','How many tip boxes left?','チップは残り何箱？'],()=>VI.meter([.72,.28]),['还剩多少 · 哪天用完','What is left · when it runs out','残り · なくなる日'],['估不出来就写「估不出」','If it cannot tell, it says so','推定できないときはそう表示']],
+m_rec:[['上次买的哪个货号？','Which catalog no. last time?','前回の型番は？'],()=>VI.list(2),['货号对上，带出上次价格','Matched, with the last price','型番を照合、前回の価格も'],['到货时填个位置，直接入库','On arrival, add a location: in stock','届いたら場所を入れて在庫に']],
+m_view:[['那张发票呢？','Where is that invoice?','あの請求書は？'],()=>VI.file(),['原件就附在订单上','The original is on the order','原本は注文に添付'],['存在你的电脑上，不联网','Stored on your computer, offline','自分のパソコンに保存、オフライン']],
+m_budget:[['课题还剩多少钱？','How much is left on the grant?','予算はあといくら？'],()=>VI.meter([.5,.2,.3]),['已花 · 已订 · 还剩','Spent · on order · left','支出 · 発注済み · 残り'],['正式数字以学校财务为准','Official figures: your finance office','正式な数字は大学の経理で']]
+};
+Object.values(ILL).forEach(r=>[0,2,3].forEach(i=>{JA[r[i][0]]=r[i][2]}));
+Object.assign(JA,{'过了！':'クリア！','刚才这一段，Pasero 是这样帮你的：':'今の場面、Pasero ならこうします：','继续':'つづける','看真实界面 ▾':'実際の画面を見る ▾','收起截图 ▴':'スクリーンショットを閉じる ▴'});
+const featKey=s=>s.ill||KEYS(s)[0]||'';
+function illHtml(s){const r=ILL[featKey(s)];if(!r)return '';const t=i=>L([r[i][0],r[i][1]]);
+  return `<div class="mix" role="img" aria-label="${String(L(s.cap)).replace(/"/g,'&quot;')}"><div class="who2"><img src="${SPR[ROLE[G.role||'stu'].hero][0]}" alt=""><div class="bub">${t(0)}</div></div>
+  <div class="win"><div class="wbar"><i></i><i></i><i></i></div><div class="ans">${r[1]()}<div><b>${t(2)}</b><small>${t(3)}</small></div></div></div></div>`}
+function shotsHtml(s){const ks=KEYS(s);if(!ks.length)return '';
+  return `<button class="real" id="real" aria-expanded="false">${L(T.real)}</button><div class="shotbox" id="shotbox" hidden>${ks.map(k=>{const e=SH(k);return `<img${e[3]?' class="m"':''} data-src="${e[0]}" width="${e[1]}" height="${e[2]}" alt="${String(L(s.cap)).replace(/"/g,'&quot;')}">`}).join('')}</div>`}
+function bindShots(){const b=document.getElementById('real'),sb=document.getElementById('shotbox');if(!b||!sb)return;
+  b.onclick=e=>{e.stopPropagation();const open=sb.hidden;sb.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=L(open?T.realhide:T.real);
+    if(open)sb.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})};
+  sb.onclick=()=>sb.classList.toggle('zoom')}
+let passAt=0;
+function renderPass(){const s=SEG();passAt=performance.now();
+  showOver(`<div class="ggrow passrow"><span class="gg">${L(T.passed)}</span><span class="line">${L(T.passline)}</span></div>
+  ${illHtml(s)}${shotsHtml(s)}
+  <div class="btns"><button class="btn" id="goon">${L(T.goon)}</button></div>`);
+  bindShots();document.getElementById('goon').onclick=e=>{e.stopPropagation();passGo(true)}}
+function passGo(force){if(G.mode!=='pass')return;if(!force&&performance.now()-passAt<700)return;hideOver();clearStage()}
 function showShot(){}
-function renderGG(){const s=SEG(),ks=KEYS(s),sh=ks.length;
+function renderGG(){const s=SEG();G.seen[featKey(s)]=1;
   showOver(`<div class="ggrow"><span class="gg">GG</span><span class="line">${L(G.ggLine)}</span></div>
-  <div class="cap"><small>${L(T.inp)}</small>${L(s.cap)}</div>
-  <div class="shotbox" id="shotbox">${sh?ks.map(k=>{const e=SH(k);return `<img${e[3]?' class="m"':''} src="${e[0]}" width="${e[1]}" height="${e[2]}" alt="${L(s.cap)}">`}).join(''):`<div class="todo">${L(T.todo)}</div>`}</div>
-  ${sh?`<div class="tip">${L(sh>1?T.zoomtip2:T.zoomtip)}</div>`:''}
+  ${illHtml(s)||`<div class="cap"><small>${L(T.inp)}</small>${L(s.cap)}</div>`}${shotsHtml(s)}
   <div class="btns"><button class="btn" id="again">${L(T.again)}</button><button class="btn l" id="help">${L(T.help)}</button></div>`);
-  const sb=document.getElementById('shotbox');sb.onclick=()=>sb.classList.toggle('zoom');
+  bindShots();
   document.getElementById('again').onclick=e=>{e.stopPropagation();resetStage(false)};document.getElementById('help').onclick=e=>{e.stopPropagation();resetStage(true)}}
 function spawn(){
   const s=SEG();let type;
@@ -311,11 +381,12 @@ function spawn(){
   G.obs.push({type,x:W+4,w:o.w,h:o.h,y:o.fly?GY-29-o.h:GY-o.h,fly:!!o.fly,k:Math.random()<.5,s:[seq[Math.floor(Math.random()*4)],seq[Math.floor(Math.random()*4)]]});
   const minGap=G.speed*.78*(s.gap||1)+o.w;G.next=minGap+Math.random()*G.speed*.75;
 }
-function setRole(r){G.role=r;if(r){ST=ROLE[r].st;hero.src=SPR[ROLE[r].hero][0]}G.mode='idle';G.stage=0;G.seg=0;G.dist=0;G.total=0;G.deaths=0;G.obs=[];G.puffs=[];G.usedP=ST.map(()=>0);P.y=GY-24;P.vy=0;P.on=true;hideBanner();ui()}
+function setRole(r){G.seen={};G.role=r;if(r){ST=ROLE[r].st;hero.src=SPR[ROLE[r].hero][0]}G.mode='idle';G.stage=0;G.seg=0;G.dist=0;G.total=0;G.deaths=0;G.obs=[];G.puffs=[];G.usedP=ST.map(()=>0);P.y=GY-24;P.vy=0;P.on=true;hideBanner();ui()}
 function jump(){if(G.mode==='idle'){if(G.role)start();return}if(G.mode==='run'&&P.on){P.vy=-292;P.on=false;sfx('jump')}}
-function start(){G.stage=0;G.seg=0;G.total=0;G.deaths=0;G.usedP=ST.map(()=>0);sfx('start');resetStage(false)}
+function start(){G.seen={};G.stage=0;G.seg=0;G.total=0;G.deaths=0;G.usedP=ST.map(()=>0);sfx('start');resetStage(false)}
 function gg(){sfx('gg');G.mode='gg';G.deaths++;const s=SEG();G.ggLine=s.gg[Math.floor(Math.random()*s.gg.length)];renderGG();ui()}
 function clearStage(){const st=ST[G.stage];
+  const fk=featKey(SEG());if(fk&&ILL[fk]&&!G.seen[fk]){G.seen[fk]=1;G.mode='pass';sfx('seg');renderPass();ui();return}
   if(G.seg<st.segs.length-1){G.seg++;sfx('seg');resetStage(false,true);return}
   sfx('clear');
   G.mode='banner';G.bannerT=2.4;showBanner(`<b>${L(T.cleared)} ${T.stage(G.stage+1)} · ${L(st.n)}</b><span class="p">${L(T.pasero)}${L(st.sum)}</span>`,2.4);ui()}
@@ -379,9 +450,10 @@ function ui(light){
   if(G.mode==='idle'&&!G.role){showOver(`<h1>${L(T.h1)}</h1><div class="line" style="flex:none">${L(T.pick)}</div><div class="roles">${['stu','pi'].map(r=>`<button class="role" data-role="${r}"><img src="${SPR[ROLE[r].hero][0]}" alt="">${L(ROLE[r].name)}<small>${L(ROLE[r].does)}</small></button>`).join('')}</div><div class="sub">${L(T.demo)}</div>`,'s');document.querySelectorAll('.role').forEach(b=>b.onclick=e=>{e.stopPropagation();sfx('seg');setRole(b.dataset.role)})}
   if(G.mode==='idle'&&G.role){const ro=ROLE[G.role];showOver(`<div class="who"><img src="${SPR[ro.hero][0]}" alt="">${L(ro.day)}</div><div class="line" style="flex:none">${L(ro.goal)}</div><div class="sub" style="font-size:14px">${L(T.rule)}</div><button class="btn" id="go">${L(T.start)}</button><div class="sub">${L(T.hint)}</div><div class="sub">${L(T.sndhint)}</div><button class="linkbtn" id="back">${L(T.back)}</button>`,'s');document.getElementById('go').onclick=e=>{e.stopPropagation();start()};document.getElementById('back').onclick=e=>{e.stopPropagation();setRole(null)}}
   if(G.mode==='gg'&&document.getElementById('over').dataset.l!==lang)renderGG();
+  if(G.mode==='pass'&&document.getElementById('over').dataset.l!==lang)renderPass();
   document.getElementById('over').dataset.l=lang;
 }
-addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){if(e.target.closest&&e.target.closest('button,a'))return;e.preventDefault();if(G.mode==='gg'){resetStage(false)}else if(G.mode!=='done')jump()}});
+addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){if(e.target.closest&&e.target.closest('button,a'))return;e.preventDefault();if(G.mode==='gg'){resetStage(false)}else if(G.mode==='pass'){passGo(false)}else if(G.mode!=='done')jump()}});
 document.getElementById('frame').addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.over'))return;e.preventDefault();jump()});
 document.getElementById('snd').onclick=e=>{e.stopPropagation();SND.on=!SND.on;try{localStorage.setItem('pasero-run-sound',SND.on?'1':'0')}catch(err){}if(SND.on)sfx('seg');ui()};
 document.getElementById('lang-zh').onclick=()=>{lang='zh';keepLang();ui();if(G.mode==='done')finish()};document.getElementById('lang-en').onclick=()=>{lang='en';keepLang();ui();if(G.mode==='done')finish()};document.getElementById('lang-ja').onclick=()=>{lang='ja';keepLang();ui();if(G.mode==='done')finish()};
