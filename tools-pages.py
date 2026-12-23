@@ -139,7 +139,7 @@ def page(slug, titles, desc, body, scripts=(), noindex=False, csp=None):
     with open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf8') as f:
         f.write(doc)
 
-def tool_page(slug, eyebrow, h1, lead, body, cta_args, scripts, desc, noindex=False, csp=None, compact=False):
+def tool_page(slug, eyebrow, h1, lead, body, cta_args, scripts, desc, noindex=False, csp=None, compact=True):
     x = BY[slug]; n = x['name']
     crumb = ('<nav class="tl-crumb" aria-label="Breadcrumb"><a href="index.html">' +
              t('Free lab tools', '免费实验工具', '無料の実験ツール') + '</a> / ' + t(*n) + '</nav>')
@@ -500,7 +500,7 @@ tool_page('figure', ('Figures', '科研作图', '作図'),
               '同一块画布也在 Pasero 里。Pasero 是为分子生物学做的实验记录软件：直接用你的质粒库和引物库出图，所有图都保存好，下次组会直接插进 PPT。',
               '同じキャンバスが、分子生物学のための実験ノート Pasero にも入っています。自分のプラスミドやプライマーから図を作り、すべての図を保存し、次のラボミーティングのスライドにそのまま使えます。')),
   ['figure-page.js'],
-  'Free gene structure and plasmid map maker. Draw a gene to scale from its name, an Ensembl, NCBI or UCSC link, or a GenBank record, with gRNAs and primers marked. Draw circular or linear plasmid maps from a GenBank or SnapGene file or 26 common vectors. Download PNG or SVG. Runs in your browser, no sign-up.')
+  'Free gene structure and plasmid map maker. Draw a gene to scale from its name, an Ensembl, NCBI or UCSC link, or a GenBank record, with gRNAs and primers marked. Draw circular or linear plasmid maps from a GenBank or SnapGene file or 26 common vectors. Download PNG or SVG. Runs in your browser, no sign-up.', compact=False)
 # the figure page says what it keeps instead of the calculator wording
 with open(os.path.join(OUT, 'figure.html'), encoding='utf8') as f:
     _doc = f.read()

@@ -260,11 +260,15 @@
   $('pList').addEventListener('click', function (ev) {
     var c = ev.target.closest('button[data-copy]'), p = ev.target.closest('button[data-print]'), a = ev.target.closest('button[data-adapt]');
     if (c) P.copy(plainText(BASICS[+c.getAttribute('data-copy')]), c);
-    if (p) printText(loc(BASICS[+p.getAttribute('data-print')]).title, plainText(BASICS[+p.getAttribute('data-print')]));
+    if (p) printText(BASICS[+p.getAttribute('data-print')]);
     if (a) openBasic(BASICS[+a.getAttribute('data-adapt')]);
   });
-  function printText(title, text) {
-    var doc = '<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>body{font-family:"Noto Sans SC","Noto Sans JP",system-ui,sans-serif;color:#14241f;margin:32px 40px;font-size:12.5pt;line-height:1.6}pre{white-space:pre-wrap;font:inherit}</style></head><body><pre>' + esc(text) + '</pre></body></html>';
+  function printText(b) {
+    var x = loc(b), title = x.title;
+    var inner = '<h1>' + esc(title) + '</h1><p class="sum">' + esc(x.summary) + '</p>' + (x.vars ? '<div class="vars">' + fmt(x.vars) + '</div>' : '') +
+      '<h4>' + esc(T('Procedure', '步骤', '手順')) + '</h4>' + fmt(x.steps) + (x.notes ? '<h4>' + esc(T('Notes', '注意事项', '注意点')) + '</h4>' + fmt(x.notes) : '') +
+      '<p class="src">' + esc(T('Generic template: adjust volumes, times and conditions to your kit and lab SOPs.', '通用模板：用量、时间和条件请按试剂盒说明书和本实验室规范调整。', '汎用テンプレート：量・時間・条件はキットの説明書と研究室の規定に合わせて調整してください。')) + '</p>';
+    var doc = '<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>body{font-family:"Noto Sans SC","Noto Sans JP",system-ui,sans-serif;color:#14241f;margin:32px 40px;font-size:11.5pt;line-height:1.6}h1{font-size:19pt;margin:0 0 4px}h4{font-size:12pt;margin:16px 0 4px}h5{font-size:11pt;margin:10px 0 2px;color:#62756b}.sum{color:#62756b;margin:0 0 12px}.vars{background:#f4f7f5;border-radius:8px;padding:4px 14px}ol,ul{margin:4px 0;padding-left:1.4em}p{margin:4px 0}.src{margin-top:16px;color:#62756b;font-size:10pt}' + P.BRAND_CSS + '</style></head><body>' + inner + P.brandHtml() + '</body></html>';
     var frame = document.createElement('iframe');
     frame.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0';
     document.body.appendChild(frame);
@@ -477,8 +481,8 @@
 
   /* ---------------- export ---------------- */
   function printable() {
-    return '<!doctype html><html><head><meta charset="utf-8"><title>' + esc($('pTitle').value) + '</title><style>body{font-family:"Noto Sans SC","Noto Sans JP",system-ui,sans-serif;color:#14241f;margin:32px 40px;font-size:12.5pt;line-height:1.6}h1{font-size:20pt;margin:0}.c{color:#62756b;margin:2px 0 14px}pre{white-space:pre-wrap;font:inherit}</style></head><body><h1>' +
-      esc($('pTitle').value) + '</h1><p class="c">' + esc($('pCat').value) + '</p><pre>' + esc($('pBody').value) + '</pre></body></html>';
+    return '<!doctype html><html><head><meta charset="utf-8"><title>' + esc($('pTitle').value) + '</title><style>body{font-family:"Noto Sans SC","Noto Sans JP",system-ui,sans-serif;color:#14241f;margin:32px 40px;font-size:12.5pt;line-height:1.6}h1{font-size:20pt;margin:0}.c{color:#62756b;margin:2px 0 14px}pre{white-space:pre-wrap;font:inherit}' + P.BRAND_CSS + '</style></head><body><h1>' +
+      esc($('pTitle').value) + '</h1><p class="c">' + esc($('pCat').value) + '</p><pre>' + esc($('pBody').value) + '</pre>' + P.brandHtml() + '</body></html>';
   }
   $('pWord').addEventListener('click', function () {
     P.save(new Blob(['﻿' + printable()], { type: 'application/msword' }), (($('pTitle').value || 'protocol').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 80) || 'protocol') + '.doc');

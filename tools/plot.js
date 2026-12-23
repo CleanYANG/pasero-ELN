@@ -401,7 +401,7 @@
       var cv = document.createElement('canvas'); cv.width = Math.round(fig.w * scale); cv.height = Math.round(fig.h * scale);
       var ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0, cv.width, cv.height);
       URL.revokeObjectURL(url);
-      cv.toBlob(function (b) { P.save(b, 'pasero-plot.png'); }, 'image/png');
+      P.brandCanvas(cv, function (b) { P.save(b, 'pasero-plot.png'); });
     };
     img.src = url;
   }
