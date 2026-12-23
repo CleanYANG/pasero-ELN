@@ -189,6 +189,7 @@ html,body{height:100%}
   #propsHead div{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
   #propsHead div::-webkit-scrollbar{display:none}
   #propsHead button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;height:34px;padding:0 13px;font-size:13px;white-space:nowrap}
+  #propsHead button.del{color:#b3261e;border-color:#e3b5b1;font-weight:600}
   #propsHead button.done{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
   #propsIn{width:auto;padding:4px 16px 18px;font-size:14px}
   #propsIn .row,#propsIn .gmark{min-height:40px;font-size:14px}
@@ -253,7 +254,7 @@ html,body{height:100%}
       <div id="stage"><div id="stageInner"><div id="canvasWrap"><canvas id="c"></canvas></div></div><div id="toast"></div><div id="busy"></div></div>
       <div id="zoombar"><button id="zoomOut" data-tip="zout">−</button><button id="zoomv" data-tip="z100">100%</button><button id="zoomIn" data-tip="zin">+</button><i></i><button id="zoomFit" data-tip="fit"></button></div>
     </div>
-    <div id="props"><div id="propsHead"><div></div><button type="button" class="done"></button></div><div id="propsIn"></div></div>
+    <div id="props"><div id="propsHead"><div></div><button type="button" class="del"></button><button type="button" class="done"></button></div><div id="propsIn"></div></div>
   </div>
 <nav id="mnav"><button type="button" data-nav="gene"></button><button type="button" data-nav="plasmid"></button><button type="button" data-nav="icons"></button><button type="button" data-nav="style"></button></nav>
 </div>
