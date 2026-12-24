@@ -728,7 +728,7 @@ const GT = {
         gWhichGene: "Which gene is it from? It is looked for there (exact match)", gFindIn: "Find in this gene", gManual: "Or type exon positions (optional), e.g. 1-96, 2501-2560",
         gNotInGene: g => `Not found in ${g} or 5 kb around it. It has to match exactly.`, gMrna: "Which mRNA",
         gPastePrivacy: "What you paste is read on this computer and not sent. “Find in this gene” sends only the gene name.",
-        gLibWeb: "Coming to the Pasero app: pick sequences from your plasmid and primer libraries to draw and mark.", gLibSoon: "Coming in the next version: pick sequences from your plasmid and primer libraries here.", gLibEmpty: "Plasmids and primers with sequences appear here.",
+        gLibWeb: "Coming to the Pasero app: pick sequences from your plasmid and primer libraries to draw and mark.", gLibSearch: "Search your library", gLibPlasmids: "Plasmids", gLibPrimers: "Primers", gLibNo: "Nothing with this name.", gLibSoon: "Coming in the next version: pick sequences from your plasmid and primer libraries here.", gLibEmpty: "Plasmids and primers with sequences appear here.",
         gSource: "Source · open the same region to check", gPastedSrc: "your pasted sequence", gAuto: "Auto",
         gWidth: (cm, a4) => `Figure width ${cm} cm (at ${a4 ? "A4" : "slide"} size)`, gIntrons: "Introns", gReal: "True length", gComp: "Compressed",
         gSize: "Height and text", gS: "Small", gM: "Medium", gL: "Large", gShow: "Show", gNums: "Exon numbers", gUtr: "Separate UTRs", gEnds: "5′ / 3′",
@@ -757,7 +757,7 @@ const GT = {
         gWhichGene: "这是哪个基因？在这个基因里找它（要完全一致）", gFindIn: "在这个基因里找", gManual: "或者自己填外显子位置（可选），如 1-96, 2501-2560",
         gNotInGene: g => `在 ${g} 和前后 5 kb 里没找到这段序列，需要完全一致。`, gMrna: "用哪个 mRNA",
         gPastePrivacy: "粘贴的内容只在这台电脑上读取，不发送。「在这个基因里找」只发送基因名。",
-        gLibWeb: "即将在 Pasero 里提供：从你的质粒库、引物库里直接选序列来画、来标注。", gLibSoon: "下一版加入：在这里直接从质粒库、引物库选序列。", gLibEmpty: "质粒库、引物库里有序列的条目会出现在这里。",
+        gLibWeb: "即将在 Pasero 里提供：从你的质粒库、引物库里直接选序列来画、来标注。", gLibSearch: "搜索你的库", gLibPlasmids: "质粒", gLibPrimers: "引物", gLibNo: "没有这个名字的条目。", gLibSoon: "下一版加入：在这里直接从质粒库、引物库选序列。", gLibEmpty: "质粒库、引物库里有序列的条目会出现在这里。",
         gSource: "来源 · 打开同一段核对", gPastedSrc: "你粘贴的序列", gAuto: "自动",
         gWidth: (cm, a4) => `图宽 ${cm} cm（按${a4 ? " A4 " : "幻灯片"}实际尺寸）`, gIntrons: "内含子", gReal: "真实长度", gComp: "压缩",
         gSize: "高度和字号", gS: "小", gM: "中", gL: "大", gShow: "显示", gNums: "外显子编号", gUtr: "区分 UTR", gEnds: "5′ / 3′",
@@ -786,7 +786,7 @@ const GT = {
         gWhichGene: "どの遺伝子の配列ですか？その中で探します（完全一致）", gFindIn: "この遺伝子で探す", gManual: "またはエキソンの位置を入力（任意）、例：1-96, 2501-2560",
         gNotInGene: g => `${g} とその前後 5 kb に見つかりません。完全一致が必要です。`, gMrna: "どの mRNA",
         gPastePrivacy: "貼った内容はこのパソコンで読むだけで送信しません。「この遺伝子で探す」は遺伝子名だけを送ります。",
-        gLibWeb: "Pasero アプリに追加予定：プラスミド・プライマーのライブラリから配列を選んで描画・表示。", gLibSoon: "次のバージョンで追加：ここでプラスミド・プライマーのライブラリから配列を選べます。", gLibEmpty: "配列のあるプラスミドとプライマーがここに表示されます。",
+        gLibWeb: "Pasero アプリに追加予定：プラスミド・プライマーのライブラリから配列を選んで描画・表示。", gLibSearch: "ライブラリを検索", gLibPlasmids: "プラスミド", gLibPrimers: "プライマー", gLibNo: "この名前の項目はありません。", gLibSoon: "次のバージョンで追加：ここでプラスミド・プライマーのライブラリから配列を選べます。", gLibEmpty: "配列のあるプラスミドとプライマーがここに表示されます。",
         gSource: "出典 · 同じ領域を開いて確認", gPastedSrc: "貼り付けた配列", gAuto: "自動",
         gWidth: (cm, a4) => `図の幅 ${cm} cm（${a4 ? "A4" : "スライド"}の実寸）`, gIntrons: "イントロン", gReal: "実際の長さ", gComp: "圧縮",
         gSize: "高さと文字", gS: "小", gM: "中", gL: "大", gShow: "表示", gNums: "エキソン番号", gUtr: "UTR を区別", gEnds: "5′ / 3′",
@@ -1600,21 +1600,40 @@ function findPastedInGene() {
 function renderLib(box) {
   if (!S.libraryWired) { box.appendChild(el("div", "gcard", tr("gLibSoon"))); return; }
   if (!S.library.length) { box.appendChild(el("div", "empty", tr("gLibEmpty"))); return; }
-  S.library.forEach(item => {
-    const b = el("button", "gchoice"); b.type = "button";
-    b.append(el("b", "", item.name || ""), document.createTextNode(item.kind ? " · " + item.kind : ""));
-    b.onclick = () => {
-      if (item.kind === "primer") {
-        const line = `${item.name} ${item.seq}`;
-        if (!String(S.gene.hlText || "").split("\n").includes(line)) S.gene.hlText = (S.gene.hlText ? S.gene.hlText.replace(/\s+$/, "") + "\n" : "") + line;
-        toast(tr("primerAdded")(item.name));
-        return;
-      }
-      if (item.map) { addPlasmidToCanvas(item.map); return; }
-      S.gene.mode = "paste"; S.gene.paste = item.genbank || item.seq || ""; S.gene.pasted = null; renderGenePanel();
-    };
-    box.appendChild(b);
-  });
+  const wrap = el("div", "gp"), inp = el("input"), list = el("div", "gp");
+  inp.type = "search"; inp.value = S.libQ || ""; inp.placeholder = tr("gLibSearch"); inp.setAttribute("aria-label", tr("gLibSearch"));
+  const use = item => {
+    if (item.kind === "primer") {
+      const line = `${item.name} ${item.seq}`;
+      if (!String(S.gene.hlText || "").split("\n").includes(line)) S.gene.hlText = (S.gene.hlText ? S.gene.hlText.replace(/\s+$/, "") + "\n" : "") + line;
+      toast(tr("primerAdded")(item.name));
+      return;
+    }
+    if (item.map) { addPlasmidToCanvas(item.map); return; }
+    S.gene.mode = "paste"; S.gene.paste = item.genbank || item.seq || ""; S.gene.pasted = null; renderGenePanel();
+  };
+  const paint = () => {
+    list.innerHTML = "";
+    const q = String(S.libQ || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const match = x => !q || String(x.name || "").toLowerCase().replace(/[^a-z0-9]/g, "").includes(q);
+    let shown = 0;
+    [["plasmid", tr("gLibPlasmids")], ["primer", tr("gLibPrimers")]].forEach(([kind, title]) => {
+      const items = S.library.filter(x => (kind === "primer" ? x.kind === "primer" : x.kind !== "primer") && match(x));
+      if (!items.length) return;
+      shown += items.length;
+      list.appendChild(el("div", "ph", `${title} · ${items.length}`));
+      items.slice(0, 300).forEach(item => {
+        const b = el("button", "gchoice"); b.type = "button";
+        b.append(el("b", "", item.name || ""), document.createTextNode(item.kind === "primer" && item.seq ? ` \u00b7 ${item.seq.length} nt` : item.map && item.map.len ? ` \u00b7 ${item.map.len.toLocaleString("en")} bp` : ""));
+        b.onclick = () => use(item);
+        list.appendChild(b);
+      });
+    });
+    if (!shown) list.appendChild(el("div", "gread warn", tr("gLibNo")));
+  };
+  inp.oninput = () => { S.libQ = inp.value; paint(); };
+  paint();
+  wrap.append(inp, list); box.appendChild(wrap);
 }
 
 /* ---- the properties panel for a selected gene */
@@ -1735,11 +1754,11 @@ function bindGeneProps(o0) {
 /* ------------------------------------------------------------------ plasmid map (circular or linear) */
 // One group on the canvas; its data (features, sites, primers, what is shown, colours) travels with it in plasmidData,
 // so it is redrawn whenever something is ticked, renamed or recoloured. Colours left empty follow the figure style.
-Object.assign(T.en, { pmap: "Plasmid map", pView: "Shape", pCircle: "Circular", pLinear: "Linear", pSize: "Size", pFont: "Label size", pFeats: "Features", pSites: "Single cutters", pPrimers: "Primers",
+Object.assign(T.en, { pAuto: "Find elements", pAutoNone: "Nothing new was found.", pAutoAdded: n => `${n} elements added.`, pLw: "Line width", pBw: "Ring width", pHlDup: "That stretch is already highlighted.", pPrimPh: "Name, or paste a sequence", pPrimGo: "Mark", pPrimOne: "primer", pPrimShort: "At least 10 bases.", pPrimNo: "No primer of that name in your library.", pPrimNoSeq: "Not found on this plasmid (both strands were searched).", pPrimDup: "That primer is already on the map.", pPrimNote: "Type a name to search your primer library, or paste the sequence itself.", pPrimNoteWeb: "Paste a primer sequence; it is searched on both strands.", pmap: "Plasmid map", pView: "Shape", pCircle: "Circular", pLinear: "Linear", pSize: "Size", pFont: "Label size", pFeats: "Features", pSites: "Single cutters", pPrimers: "Primers",
   pNone: "None found.", pTicks: "Position ticks", pShowAll: "All", pHideAll: "None", pHl: "Highlight a region", pHlPos: "Position", pHlEnz: "Enzymes", pHlSeq: "Sequence", pHlFrom: "From", pHlTo: "To", pHlName: "Name", pHlColor: "Colour", pHlAdd: "Add highlight", pHlDefault: "Region", pHlNoSeq: "No sequence for this map. Open the plasmid’s own file to search by sequence.", pHlNotFound: "Not found in this plasmid, on either strand.", pHlBad: "Check the positions.", pHlShort: "Paste at least 8 bases.", pHlSame: "Pick two different enzymes.", pHlMany: n => `Found ${n} places. All are highlighted.`, pHlOpt: "optional", pCm: "Colours", pCmStyle: "Figure style", pCmType: "By element", pKinds: { prom: "Promoter", cds: "Coding", res: "Resistance", ori: "Origin", term: "Terminator", tag: "Tag", other: "Other" }, pNoSeq: "This plasmid has no sequence.", pPlaced: "Plasmid map added. Tick, rename or recolour its parts on the right." });
-Object.assign(T.zh, { pmap: "质粒图", pView: "形状", pCircle: "环状", pLinear: "线性", pSize: "大小", pFont: "标注字号", pFeats: "特征", pSites: "单一切点的酶", pPrimers: "引物",
+Object.assign(T.zh, { pAuto: "自动识别", pAutoNone: "没有找到新的元件。", pAutoAdded: n => `加了 ${n} 个元件。`, pLw: "线条粗细", pBw: "环宽", pHlDup: "这一段已经标过了。", pPrimPh: "名字，或贴序列", pPrimGo: "标上去", pPrimOne: "引物", pPrimShort: "至少 10 个碱基。", pPrimNo: "引物库里没有这个名字。", pPrimNoSeq: "这条质粒上找不到（正反两条链都找过）。", pPrimDup: "这个引物已经在图上了。", pPrimNote: "打名字从引物库里搜，或者直接贴序列。", pPrimNoteWeb: "贴引物序列，正反两条链都会找。", pmap: "质粒图", pView: "形状", pCircle: "环状", pLinear: "线性", pSize: "大小", pFont: "标注字号", pFeats: "特征", pSites: "单一切点的酶", pPrimers: "引物",
   pNone: "没有。", pTicks: "位置刻度", pShowAll: "全选", pHideAll: "全不选", pHl: "高亮一段", pHlPos: "按位置", pHlEnz: "按酶切", pHlSeq: "贴序列", pHlFrom: "从", pHlTo: "到", pHlName: "名字", pHlColor: "颜色", pHlAdd: "加上高亮", pHlDefault: "区域", pHlNoSeq: "这张图里没有序列。打开这个质粒自己的文件，才能按序列找。", pHlNotFound: "这个质粒的两条链上都没找到。", pHlBad: "位置不对，检查一下。", pHlShort: "至少贴 8 个碱基。", pHlSame: "要选两个不同的酶。", pHlMany: n => `找到 ${n} 处，都标上了。`, pHlOpt: "可不填", pCm: "配色", pCmStyle: "跟着画风", pCmType: "按元件类型", pKinds: { prom: "启动子", cds: "编码区", res: "抗性", ori: "复制起点", term: "终止子", tag: "标签", other: "其他" }, pNoSeq: "这个质粒没有序列。", pPlaced: "质粒图已加到画布。右边可以勾选、改名、换颜色。" });
-Object.assign(T.ja, { pmap: "プラスミドマップ", pView: "形", pCircle: "環状", pLinear: "直線", pSize: "サイズ", pFont: "ラベルの大きさ", pFeats: "フィーチャー", pSites: "1 か所だけ切る酵素", pPrimers: "プライマー",
+Object.assign(T.ja, { pAuto: "要素を検出", pAutoNone: "新しい要素はありません。", pAutoAdded: n => `${n} 件追加しました。`, pLw: "線の太さ", pBw: "リングの太さ", pHlDup: "この範囲はすでにハイライトしています。", pPrimPh: "名前、または配列", pPrimGo: "表示", pPrimOne: "プライマー", pPrimShort: "10 塩基以上。", pPrimNo: "その名前のプライマーはありません。", pPrimNoSeq: "このプラスミドに見つかりません（両鎖を検索）。", pPrimDup: "すでに図にあります。", pPrimNote: "名前でプライマーライブラリを検索、または配列を貼り付け。", pPrimNoteWeb: "プライマー配列を貼り付けてください。両鎖を検索します。", pmap: "プラスミドマップ", pView: "形", pCircle: "環状", pLinear: "直線", pSize: "サイズ", pFont: "ラベルの大きさ", pFeats: "フィーチャー", pSites: "1 か所だけ切る酵素", pPrimers: "プライマー",
   pNone: "ありません。", pTicks: "位置の目盛り", pShowAll: "すべて", pHideAll: "なし", pHl: "領域をハイライト", pHlPos: "位置", pHlEnz: "酵素", pHlSeq: "配列", pHlFrom: "開始", pHlTo: "終了", pHlName: "名前", pHlColor: "色", pHlAdd: "ハイライトを追加", pHlDefault: "領域", pHlNoSeq: "この図には配列がありません。プラスミドのファイルを開くと配列で探せます。", pHlNotFound: "このプラスミドのどちらの鎖にも見つかりません。", pHlBad: "位置を確認してください。", pHlShort: "8 塩基以上を貼り付けてください。", pHlSame: "異なる酵素を 2 つ選んでください。", pHlMany: n => `${n} か所見つかり、すべて表示しました。`, pHlOpt: "任意", pCm: "配色", pCmStyle: "図のスタイル", pCmType: "種類ごと", pKinds: { prom: "プロモーター", cds: "コード領域", res: "耐性", ori: "複製起点", term: "ターミネーター", tag: "タグ", other: "その他" }, pNoSeq: "このプラスミドには配列がありません。", pPlaced: "プラスミドマップを追加しました。右側で表示・名前・色を変えられます。" });
 const ENZYMES = { EcoRI: "GAATTC", BamHI: "GGATCC", HindIII: "AAGCTT", XhoI: "CTCGAG", NotI: "GCGGCCGC", XbaI: "TCTAGA", SalI: "GTCGAC", KpnI: "GGTACC", SacI: "GAGCTC", NheI: "GCTAGC",
   NcoI: "CCATGG", NdeI: "CATATG", PstI: "CTGCAG", SpeI: "ACTAGT", EcoRV: "GATATC", SmaI: "CCCGGG", AgeI: "ACCGGT", BglII: "AGATCT", ClaI: "ATCGAT", ApaI: "GGGCCC", MluI: "ACGCGT",
@@ -1772,6 +1791,54 @@ function featColor(d, f) {
   return k === "res" || RESIST.test(f.n) ? S.style.accent : k === "ori" ? "#ffffff" : S.style.tint;
 }
 /* Turn what Python sends ({name, len, seq?, features, primers?, sites?}) into the object's data. */
+/* Find the common elements of a plasmid, the same way tools/make_web_vectors.py does for the built-in vectors:
+   a coding sequence by its translation (start to stop, expected length), any other element by both of its ends at the
+   expected distance. What is not found whole is left out, never guessed. */
+const AUTO_EL = [["ori","rep_origin","TTGAGATCCTTTTTTTCTGCG","GGCGGAGCCTATGGAAA",585,593],["f1 ori","rep_origin","ACGCGCCCTGTAGCGGCGCATTAAG","GCGAATTTTAACAAAATATTAACG",400,460],["f1 ori","rep_origin","ACGCGCCCTGTAGCGGCGCATTAAG","GAGCTGATTTAACAAAAATTTAACGCGAAT",400,445],["CMV enhancer","enhancer","GACATTGATTATTGACTAG","ATTAGTCATCGCTATTACCATG",290,390],["CMV enhancer","enhancer","CGTTACATAACTTACGGTAAATGG","ATTAGTCATCGCTATTACCATG",300,308],["CMV promoter","promoter","GTGATGCGGTTTTGGCAGTACA","GGAGGTCTATATAAGCAGAGCT",185,210],["HSV TK promoter","promoter","AAATGAGTCTTCGGACCTCGCGGGGG","GACCCTGCAGCGACCCGCTTAA",700,770],["ccdB","cds","CAGTTTAAGGTTTACACC","CTGATGTTCTGGGGAATATAA",290,306],["SV40 promoter","promoter","CTGTGGAATGTGTGTCAGTTAGGGTG","GCCTAGGCTTTTGCAAA",190,360],["SV40 promoter","promoter","GCGCAGCACCATGGCCTGAAATAAC","GCCTAGGCTTTTGCAAA",300,430],["AmpR promoter","promoter","CGCGGAACCCCTATTTGTTTATTTTTC","CAATAATATTGAAAAAGGAAGAGT",100,110],["bGH poly(A)","polya_signal","CTGTGCCTTCTAGTTGCCAGCC","GGATGCGGTGGGCTCTATGG",200,230],["SV40 poly(A)","polya_signal","AACTTGTTTATTGCAGCTTATAATGG","CAAACTCATCAATGTATCTTA",118,126],["HSV TK poly(A)","polya_signal","GGGGGAGGCTAACTGAAACACGG","CAATACCGGAAGGAACCC",46,50],["T7 promoter","promoter","TAATACGACTCACTATAGG","",19,19],["T3 promoter","promoter","AATTAACCCTCACTAAAGG","",19,19],["SP6 promoter","promoter","ATTTAGGTGACACTATAG","",18,18],["HA tag","cds","TACCCATACGATGTTCCAGATTACGCT","",27,27],["FLAG tag","cds","GATTACAAGGATGACGACGATAAG","",24,24]];
+const AUTO_PROT = [["AmpR","MSIQHFRVALIPFFAAFCLPVFA","LIKHW",861,861],["KanR / NeoR","MIEQDGLHAGSPAAWVERLF","RLLDEFF",795,795],["EGFP","MVSKGEELFTGVVPILVELDGDVNG","GMDELYK",720,720],["luc","MEDAKNIKKGPAPFYPLEDGTAGEQ","",1650,1656],["Rluc","MTSKVYDPEQRKRMI","",936,936],["hRluc","MASKVYDPEQRKRMI","",936,936],["PuroR","MTEYKPTVRLATRDDVPRAV","TRKPGA",600,600],["lacZα","MTMI","",300,600]];
+const AUTO_CODE = "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG";
+function autoFeatures(seq, circular) {
+  const L = seq.length; if (L < 100) return [];
+  const mod = (v, n) => ((v % n) + n) % n;
+  const out = [], place = (i, n, strand) => { if (strand < 0) i = L - (i + n); return [mod(i, L) + 1, mod(i + n - 1, L) + 1]; };
+  const base = c => "TCAG".indexOf(c);
+  [[1, seq], [-1, revComp(seq)]].forEach(([strand, one]) => {
+    const ring = circular === false ? one : one + one;
+    AUTO_EL.forEach(([name, kind, first, last, low, high]) => {
+      for (let i = ring.indexOf(first); i >= 0 && i < L; i = ring.indexOf(first, i + 1)) {
+        const win = ring.slice(i, i + high), at = last ? win.lastIndexOf(last) : -1;
+        const size = !last ? first.length : at >= 0 ? at + last.length : 0;
+        if (size >= low && size <= high) { const [s, e] = place(i, size, strand); out.push({ name, type: kind, start: s, end: e, strand }); }
+      }
+    });
+    for (let i = ring.indexOf("ATG"); i >= 0 && i < L; i = ring.indexOf("ATG", i + 1)) {
+      let prot = "", stop = false;
+      for (let at = i; at + 3 <= ring.length && at < i + Math.min(L, 1900); at += 3) {
+        const a = base(ring[at]), b = base(ring[at + 1]), c = base(ring[at + 2]);
+        if (a < 0 || b < 0 || c < 0) { prot = ""; break; }
+        const aa = AUTO_CODE[(a * 4 + b) * 4 + c];
+        if (aa === "*") { stop = true; break; }
+        prot += aa;
+      }
+      if (!stop || !prot) continue;
+      const size = (prot.length + 1) * 3;
+      AUTO_PROT.forEach(([name, head, tail, low, high]) => {
+        if (!prot.startsWith(head) || !prot.endsWith(tail) || size < low || size > high) return;
+        const n = name === "lacZ\u03b1" && size > 390 ? 357 : size;   // pBluescript (+): the frame runs on into the f1 ori
+        const [s, e] = place(i, n, strand); out.push({ name, type: "cds", start: s, end: e, strand });
+      });
+    }
+    const TET = "TCCCTATCAGTGATAGAGA", tet = [];
+    for (let i = one.indexOf(TET); i >= 0; i = one.indexOf(TET, i + 1)) tet.push(i);
+    if (tet.length >= 5) { const [s, e] = place(tet[0], tet[tet.length - 1] + TET.length - tet[0], strand); out.push({ name: `TRE (${tet.length}\u00d7 tetO)`, type: "promoter", start: s, end: e, strand: 0 }); }
+  });
+  const span = f => mod(f.end - f.start, L) + 1, keep = [];
+  out.sort((a, b) => span(b) - span(a)).forEach(f => {
+    if (!keep.some(k => k.name === f.name && mod(f.start - k.start, L) + span(f) <= span(k))) keep.push(f);
+  });
+  const clean = keep.some(f => f.name === "ccdB") ? keep.filter(f => f.name !== "lacZ\u03b1") : keep;   // TOPO vectors: lacZ\u03b1 is fused to ccdB
+  return clean.sort((a, b) => a.start - b.start);
+}
 function newPlasmidData(m) {
   const len = +m.len || String(m.seq || "").length;
   const feats = (m.features || []).filter(f => +f.start >= 1 && +f.end >= 1 && +f.start <= len && +f.end <= len).map(f => ({
@@ -1796,7 +1863,7 @@ function siteGroups(sites, L) {
   close(); return out;
 }
 function buildPlasmidGroup(d) {
-  const ink = S.style.ink, accent = S.style.accent, tint = S.style.tint, lw = S.style.lw;
+  const ink = S.style.ink, accent = S.style.accent, tint = S.style.tint, lw = +d.lw > 0 ? +d.lw : S.style.lw;
   const parts = [], fs = d.fs || 22, L = Math.max(1, d.len);
   const P = (path, fill, stroke, w, op) => parts.push(new fabric.Path(path, { fill: fill || "", stroke: stroke || null, strokeWidth: stroke ? (w || lw) : 0, opacity: op == null ? 1 : op, strokeLineJoin: "round", strokeLineCap: "round", objectCaching: false }));
   const TXT = (text, x, y, o) => parts.push(new fabric.Text(String(text), Object.assign({ left: x, top: y, originX: "center", originY: "center", fontSize: fs, fontFamily: FONT, fill: ink }, o || {})));
@@ -1804,7 +1871,7 @@ function buildPlasmidGroup(d) {
   const feats = d.feats.filter(f => f.on), sites = d.sites.filter(x => x.on), primers = d.primers.filter(x => x.on);
   const labels = [];  // {text, a (circle) | x (linear), r0, small}
   if (d.view !== "linear") {
-    const R = d.r || 220, bw = Math.max(14, R * 0.085), TAU = Math.PI * 2;
+    const R = d.r || 220, bw = +d.bw > 0 ? Math.max(3, +d.bw) : Math.max(14, R * 0.085), TAU = Math.PI * 2;
     const ang = p => ((p - 1) / L) * TAU, pt = (r, a) => [r * Math.sin(a), -r * Math.cos(a)], f2 = v => v.toFixed(2);
     const arc = (r, a0, a1, sweep) => { const [x, y] = pt(r, sweep ? a1 : a0); return `A${f2(r)} ${f2(r)} 0 ${Math.abs(a1 - a0) > Math.PI ? 1 : 0} ${sweep} ${f2(x)} ${f2(y)}`; };
     (d.hl || []).forEach(x => {  // highlighted regions sit behind everything: a tinted sector with a line at each edge
@@ -1883,7 +1950,7 @@ function buildPlasmidGroup(d) {
     const nameObj = parts[parts.length - 2], room = (R - bw * 2) * 1.8 - (d.ticks ? fs * 2.6 : 0);
     if (nameObj.width > room) nameObj.set({ scaleX: room / nameObj.width, scaleY: room / nameObj.width });
   } else {
-    const W = (d.r || 220) * 5.4, h = Math.max(18, (d.r || 220) * 0.1), X = p => -W / 2 + ((p - 1) / L) * W;
+    const W = (d.r || 220) * 5.4, h = +d.bw > 0 ? Math.max(3, +d.bw) : Math.max(18, (d.r || 220) * 0.1), X = p => -W / 2 + ((p - 1) / L) * W;
     (d.hl || []).forEach(x => {
       const parts2 = x.e >= x.s ? [[x.s, x.e]] : [[x.s, L], [1, x.e]];
       parts2.forEach(([s0, e0], i) => {
@@ -1958,18 +2025,29 @@ function plasmidPropsHtml(o) {
   h += row(tr("pView"), `<select id="pmView"><option value="circle">${esc(tr("pCircle"))}</option><option value="linear">${esc(tr("pLinear"))}</option></select>`)
      + row(tr("pSize"), `<input type="number" id="pmR" min="80" max="900" step="10" value="${Math.round(d.r)}">`)
      + row(tr("pFont"), `<input type="number" id="pmFs" min="8" max="80" value="${Math.round(d.fs)}">`)
+     + row(tr("pLw"), `<input type="number" id="pmLw" min="0.5" max="12" step="0.5" value="${(+d.lw > 0 ? +d.lw : S.style.lw)}">`)
+     + row(tr("pBw"), `<input type="number" id="pmBw" min="3" max="200" step="1" value="${Math.round(+d.bw > 0 ? +d.bw : (d.view === "linear" ? Math.max(18, (d.r || 220) * 0.1) : Math.max(14, (d.r || 220) * 0.085)))}">`)
      + row(tr("pTicks"), `<input type="checkbox" id="pmTicks" ${d.ticks ? "checked" : ""}>`)
      + row(tr("pCm"), `<select id="pmCm"><option value="style">${esc(tr("pCmStyle"))}</option><option value="type"${d.cm === "type" ? " selected" : ""}>${esc(tr("pCmType"))}</option></select>`);
   if (d.cm === "type") Object.keys(KIND_COLORS).filter(k => d.feats.some(f => f.on && !f.c && featKind(f) === k)).forEach(k => { h += row(esc(tr("pKinds")[k]), `<input type="color" data-kind="${k}" value="${toHex((d.tc || {})[k] || KIND_COLORS[k])}">`); });
-  const list = (title, key, items, color) => {
-    let s = `<div class="ph">${esc(title)} <small style="font-weight:400">· <a href="#" data-all="${key}:1">${esc(tr("pShowAll"))}</a> / <a href="#" data-all="${key}:0">${esc(tr("pHideAll"))}</a></small></div>`;
+  const list = (title, key, items, color, extra) => {
+    let s = `<div class="ph">${esc(title)} <small style="font-weight:400">· <a href="#" data-all="${key}:1">${esc(tr("pShowAll"))}</a> / <a href="#" data-all="${key}:0">${esc(tr("pHideAll"))}</a>${extra || ""}</small></div>`;
     if (!items.length) return s + `<div class="gsmall">${esc(tr("pNone"))}</div>`;
     return s + items.map((x, i) => `<div class="gmark"><input type="checkbox" data-on="${key}:${i}" ${x.on ? "checked" : ""}>`
       + (color ? `<input type="color" data-col="${i}" value="${toHex(featColor(d, x))}">` : "")
       + `<input type="text" data-name="${key}:${i}" value="${esc(x.n)}" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:6px;padding:2px 5px;font-size:12px">`
       + (key === "sites" ? `<small>${x.p}</small>` : "") + `</div>`).join("");
   };
-  return h + plasmidHlHtml(d, esc) + list(tr("pFeats"), "feats", d.feats, true) + list(tr("pSites"), "sites", d.sites) + list(tr("pPrimers"), "primers", d.primers);
+  const auto = d.seq ? ` · <a href="#" data-auto="1">${esc(tr("pAuto"))}</a>` : "";
+  return h + plasmidHlHtml(d, esc) + list(tr("pFeats"), "feats", d.feats, true, auto) + list(tr("pSites"), "sites", d.sites)
+    + list(tr("pPrimers"), "primers", d.primers) + primerAddHtml(esc);
+}
+/* Mark one more primer: type its name to look it up in the primer library, or paste the sequence itself. */
+function primerAddHtml(esc) {
+  return `<div class="row" style="margin-top:6px"><input type="text" id="pmPrimQ" spellcheck="false" autocomplete="off" placeholder="${esc(tr("pPrimPh"))}" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:12px">`
+    + `<button class="pill" id="pmPrimGo" style="flex:none">${esc(tr("pPrimGo"))}</button></div>`
+    + `<div id="pmPrimHits"></div><div class="gread warn" id="pmPrimMsg"></div>`
+    + `<div class="gsmall">${esc(S.library && S.library.some(x => x.kind === "primer") ? tr("pPrimNote") : tr("pPrimNoteWeb"))}</div>`;
 }
 /* Highlight a region: by base position, between two enzymes, or by a pasted sequence. */
 function plasmidHlHtml(d, esc) {
@@ -1997,6 +2075,8 @@ function bindPlasmidProps(o0) {
   $("pmFs").onchange = e => { d().fs = Math.max(8, Math.min(80, +e.target.value || 22)); redo(); };
   $("pmCm").onchange = e => { d().cm = e.target.value; redo(true); };
   box.querySelectorAll("input[data-kind]").forEach(el => el.oninput = () => { (d().tc = d().tc || {})[el.dataset.kind] = el.value; redo(); });
+  $("pmLw").onchange = e => { d().lw = Math.max(0.5, Math.min(12, +e.target.value || S.style.lw)); redo(); };
+  $("pmBw").onchange = e => { d().bw = Math.max(3, Math.min(200, +e.target.value || 0)); redo(); };
   $("pmTicks").onchange = e => { d().ticks = e.target.checked; redo(); };
   box.querySelectorAll("input[data-on]").forEach(el => el.onchange = () => { const [k, i] = el.dataset.on.split(":"); d()[k][+i].on = el.checked; redo(); });
   box.querySelectorAll("input[data-col]").forEach(el => el.oninput = () => { d().feats[+el.dataset.col].c = el.value; redo(); });
@@ -2027,27 +2107,88 @@ function bindPlasmidProps(o0) {
     if (S.hlErr) { renderProps(); return; }
     const name = ($("hlN").value || "").trim().slice(0, 40), color = $("hlC").value;
     data.hl = data.hl || [];
-    found.forEach(([x, y], i) => data.hl.push({ n: (name || auto || `${x}–${y}`) + (name && found.length > 1 ? ` ${i + 1}` : ""), s: x, e: y, c: color }));
-    if (found.length > 1) toast(tr("pHlMany")(found.length));
+    const fresh = found.filter(([x, y]) => !data.hl.some(z => z.s === x && z.e === y));
+    if (!fresh.length) { S.hlErr = tr("pHlDup"); renderProps(); return; }
+    fresh.forEach(([x, y], i) => data.hl.push({ n: (name || auto || `${x}–${y}`) + (name && fresh.length > 1 ? ` ${i + 1}` : ""), s: x, e: y, c: color }));
+    if (fresh.length > 1) toast(tr("pHlMany")(fresh.length));
     redo(true);
   };
+  if ($("pmPrimGo")) {
+    const inp = $("pmPrimQ"), hits = $("pmPrimHits"), msg = $("pmPrimMsg");
+    const bases = t => String(t || "").toUpperCase().replace(/U/g, "T").replace(/[^A-Z]/g, "");
+    // "AmpR-F GTAAAACGACGG" names the primer; bases alone (spaces and digits are ignored) are the primer itself
+    const asSeq = t => {
+      const parts = String(t || "").trim().split(/\s+/), last = bases(parts[parts.length - 1]);
+      if (parts.length > 1 && last.length >= 10 && !/[^ACGTN]/.test(last)) {
+        const head = parts.slice(0, -1).join(" "), hb = bases(head);
+        if (!hb || /[^ACGTN]/.test(hb)) return { name: head.slice(0, 40), seq: last };
+      }
+      const all = bases(t);
+      return all && !/[^ACGTN]/.test(all) ? { name: "", seq: all } : null;
+    };
+    const mark = (name, seq) => {
+      const data = d(), q = bases(seq); msg.textContent = "";
+      if (q.length < 10) { msg.textContent = tr("pPrimShort"); return; }
+      const known = (S.vectors || []).find(v => v.name === data.name && v.len === data.len), sq = data.seq || (known && known.seq) || "";
+      if (!sq) { msg.textContent = tr("pHlNoSeq"); return; }
+      const mk = primersOn({ seq: sq, len: data.len, circular: data.circ !== false }, [{ name: name || tr("pPrimOne"), seq: q }]);
+      if (!mk.found.length) { msg.textContent = tr("pPrimNoSeq"); return; }
+      const f = mk.found[0];
+      if (data.primers.some(x => x.s === f.start && x.e === f.end && x.d === f.strand)) { msg.textContent = tr("pPrimDup"); return; }
+      data.primers.push({ n: String(f.name).slice(0, 40), s: f.start, e: f.end, d: f.strand, on: true });
+      redo(true);
+    };
+    const names = t => {
+      const q = String(t || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+      return q ? (S.library || []).filter(x => x.kind === "primer" && String(x.name || "").toLowerCase().replace(/[^a-z0-9]/g, "").includes(q)) : [];
+    };
+    const paint = () => {
+      hits.innerHTML = ""; msg.textContent = "";
+      const t = inp.value.trim(); if (!t || asSeq(t)) return;
+      const found = names(t);
+      if (!found.length) { msg.textContent = tr("pPrimNo"); return; }
+      found.slice(0, 8).forEach(x => { const b = el("button", "gchoice"); b.type = "button"; b.style.marginTop = "4px";
+        b.append(el("b", "", x.name), document.createTextNode(` \u00b7 ${x.seq.length} nt`));
+        b.onclick = () => mark(x.name, x.seq); hits.appendChild(b); });
+    };
+    inp.oninput = paint;
+    inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); $("pmPrimGo").click(); } };
+    $("pmPrimGo").onclick = () => {
+      const t = inp.value.trim(); if (!t) return;
+      const m = asSeq(t);
+      if (m) { mark(m.name, m.seq); return; }
+      const found = names(t);
+      if (found.length) { paint(); hits.querySelector("button").click(); return; }
+      paint();  // nothing by that name; if it was meant to be a sequence, say what is missing
+      if (!/[^ACGTN]/.test(bases(t))) msg.textContent = tr("pPrimShort");
+    };
+  }
+  box.querySelectorAll("a[data-auto]").forEach(a2 => a2.onclick = ev => {
+    ev.preventDefault();
+    const data = d(), named = new Set(data.feats.map(f => String(f.n).toLowerCase()));
+    const add = autoFeatures(data.seq, data.circ).filter(f => !named.has(f.name.toLowerCase()));
+    if (!add.length) { toast(tr("pAutoNone")); return; }
+    add.forEach(f => data.feats.push({ n: f.name.slice(0, 60), t: f.type, s: f.start, e: f.end, d: f.strand, on: true, c: "" }));
+    toast(tr("pAutoAdded")(add.length));
+    redo(true);
+  });
   box.querySelectorAll("a[data-all]").forEach(el => el.onclick = ev => { ev.preventDefault(); const [k, v] = el.dataset.all.split(":"); d()[k].forEach(x => x.on = v === "1"); redo(true); });
 }
 
 /* ---- the plasmid tab (web): common vectors, or the person's own file read in the browser */
 Object.assign(T.en, { plasmid: "Plasmid", ppVec: "Common vectors", ppOwn: "My plasmid", ppSearch: "Search vectors", ppNoVec: "No vector with this name. Open your own file instead.", ppOpen: "Open a file (.gb, .dna)", ppDrop: "or drop it here",
   ppPaste: "Or paste a GenBank record or a sequence", ppSmall: "Read on this computer. Your sequence is not uploaded.", ppSeen: (n, bp, c, f) => `${n} · ${bp} bp · ${c ? "circular" : "linear"} · ${f} features`,
-  ppNoFeat: "No features in it. Only the ring and the enzymes can be drawn; a GenBank or SnapGene file brings the features.", ppPrim: "Mark primers (optional)", ppNoPrim: n => `Not found in this plasmid: ${n}`, ppBad: "This file could not be read. Use a GenBank (.gb) or SnapGene (.dna) file.",
+  ppAuto: n => `Found ${n} common elements`, ppAutoNote: "An element is listed only when it was found whole. What was not found is left out, never guessed.", ppNoFeat: "No features in it. Only the ring and the enzymes can be drawn; a GenBank or SnapGene file brings the features.", ppPrim: "Mark primers (optional)", ppNoPrim: n => `Not found in this plasmid: ${n}`, ppBad: "This file could not be read. Use a GenBank (.gb) or SnapGene (.dna) file.",
   ppPlace: "Draw plasmid map", ppVecNote: "Features are drawn from their positions. Check them against your own sequence before cloning.", stHead: "What do you want to draw?", stGene: "A gene, to scale", stGeneSub: "Type a gene name", stPlasmid: "A plasmid map", stPlasmidSub: "Pick a vector or open your file" });
 Object.assign(T.zh, { plasmid: "质粒", ppVec: "常用载体", ppOwn: "我的质粒", ppSearch: "搜载体", ppNoVec: "没有这个载体，可以打开你自己的文件。", ppOpen: "打开文件（.gb、.dna）", ppDrop: "或者拖到这里",
   ppPaste: "或者粘贴 GenBank 记录、序列", ppSmall: "在这台电脑上读取，序列不会上传。", ppSeen: (n, bp, c, f) => `${n} · ${bp} bp · ${c ? "环状" : "线性"} · ${f} 个特征`,
-  ppNoFeat: "里面没有特征，只能画圆环和酶切位点；GenBank 或 SnapGene 文件会带上特征。", ppPrim: "标出引物（可不填）", ppNoPrim: n => `这个质粒上没有找到：${n}`, ppBad: "读不了这个文件。请用 GenBank（.gb）或 SnapGene（.dna）文件。",
+  ppAuto: n => `识别到 ${n} 个常见元件`, ppAutoNote: "只有整段对上的才列出来；对不上的不标，也不猜。", ppNoFeat: "里面没有特征，只能画圆环和酶切位点；GenBank 或 SnapGene 文件会带上特征。", ppPrim: "标出引物（可不填）", ppNoPrim: n => `这个质粒上没有找到：${n}`, ppBad: "读不了这个文件。请用 GenBank（.gb）或 SnapGene（.dna）文件。",
   ppPlace: "画质粒图", ppVecNote: "按特征的位置画出。克隆前请和你自己的序列核对。", stHead: "想画什么？", stGene: "基因，按真实比例", stGeneSub: "输入基因名", stPlasmid: "质粒图谱", stPlasmidSub: "选常用载体，或打开你的文件" });
 Object.assign(T.ja, { plasmid: "プラスミド", ppVec: "よく使うベクター", ppOwn: "自分のプラスミド", ppSearch: "ベクターを検索", ppNoVec: "このベクターはありません。自分のファイルを開いてください。", ppOpen: "ファイルを開く（.gb、.dna）", ppDrop: "ここにドロップもできます",
   ppPaste: "または GenBank・配列を貼り付け", ppSmall: "このパソコンで読み込みます。配列は送信されません。", ppSeen: (n, bp, c, f) => `${n} · ${bp} bp · ${c ? "環状" : "直線"} · フィーチャー ${f} 件`,
-  ppNoFeat: "フィーチャーがありません。描けるのは環と制限酵素だけです。GenBank や SnapGene のファイルならフィーチャーも入ります。", ppPrim: "プライマーを表示（任意）", ppNoPrim: n => `このプラスミドに見つかりません：${n}`, ppBad: "このファイルは読めません。GenBank（.gb）か SnapGene（.dna）を使ってください。",
+  ppAuto: n => `よくある要素を ${n} 件検出`, ppAutoNote: "全体が一致したものだけを表示します。見つからないものは推測せず、載せません。", ppNoFeat: "フィーチャーがありません。描けるのは環と制限酵素だけです。GenBank や SnapGene のファイルならフィーチャーも入ります。", ppPrim: "プライマーを表示（任意）", ppNoPrim: n => `このプラスミドに見つかりません：${n}`, ppBad: "このファイルは読めません。GenBank（.gb）か SnapGene（.dna）を使ってください。",
   ppPlace: "プラスミドマップを描く", ppVecNote: "フィーチャーの位置から描いています。クローニング前に自分の配列と確認してください。", stHead: "何を描きますか？", stGene: "遺伝子を縮尺どおりに", stGeneSub: "遺伝子名を入力", stPlasmid: "プラスミドマップ", stPlasmidSub: "ベクターを選ぶ、またはファイルを開く" });
-S.pp = { mode: "vec", q: "", paste: "", map: null, error: "", primers: "" };
+S.pp = { mode: "vec", q: "", paste: "", map: null, error: "", primers: "", auto: null };
 S.hlMode = "pos"; S.hlErr = "";
 /* GenBank / EMBL record → the same data the desktop app sends for a library plasmid */
 function mapFromFlat(p) {
@@ -2130,7 +2271,7 @@ function renderPlasmidPanel() {
   open.onclick = () => file.click();
   const read = async f => {
     if (!f) return;
-    W.error = ""; W.map = null; W.paste = "";
+    W.error = ""; W.map = null; W.paste = ""; W.auto = null;
     try { const buf = f.size < 2e7 ? await f.arrayBuffer() : new ArrayBuffer(0); W.map = mapFromSnapGene(buf, f.name) || mapFromText(new TextDecoder().decode(buf), f.name); } catch (e) { W.map = null; }
     if (!W.map) W.error = tr("ppBad");
     renderPlasmidPanel();
@@ -2146,14 +2287,31 @@ function renderPlasmidPanel() {
     if (W.error) rest.appendChild(el("div", "gread warn", W.error));
     if (W.map) {
       const m = W.map; rest.appendChild(el("div", "gread", tr("ppSeen")(m.name, m.len.toLocaleString("en"), m.circular !== false, m.features.length)));
-      if (!m.features.length) rest.appendChild(el("div", "gsmall", tr("ppNoFeat")));
+      if (W.auto == null && m.seq) {  // a plain sequence brings no annotation, so the common elements are looked for
+        const named = new Set(m.features.map(f => String(f.name).toLowerCase()));
+        W.auto = autoFeatures(m.seq, m.circular).filter(f => !named.has(f.name.toLowerCase())).map(f => Object.assign({ on: true }, f));
+      }
+      const auto = W.auto || [];
+      if (!m.features.length && !auto.length) rest.appendChild(el("div", "gsmall", tr("ppNoFeat")));
+      if (auto.length) {
+        rest.appendChild(el("div", "gl", tr("ppAuto")(auto.length)));
+        auto.forEach(f => {
+          const line = el("label", "gmark"), cb = el("input"); cb.type = "checkbox"; cb.checked = f.on;
+          cb.onchange = () => { f.on = cb.checked; };
+          line.append(cb, el("span", "", f.name), el("small", "", `${f.start}\u2013${f.end}`));
+          rest.appendChild(line);
+        });
+        rest.appendChild(el("div", "gsmall", tr("ppAutoNote")));
+      }
       const l = el("label", "gl", tr("ppPrim")), pt = el("textarea"), go = el("button", "pill primary gplace", tr("ppPlace")), note = el("div", "gsmall"); l.htmlFor = "ppP"; pt.id = "ppP"; pt.rows = 2; pt.spellcheck = false; pt.value = W.primers; pt.placeholder = "F GTAAAACGACGGCCAGT"; pt.oninput = () => { W.primers = pt.value; }; go.type = "button";
-      go.onclick = () => { const mk = primersOn(m, parseMarks(W.primers)); note.textContent = mk.missing.length ? tr("ppNoPrim")(mk.missing.join(", ")) : ""; addPlasmidToCanvas(Object.assign({}, m, { primers: m.primers.concat(mk.found) })); if (note.textContent) toast(note.textContent); };
+      go.onclick = () => { const mk = primersOn(m, parseMarks(W.primers)); note.textContent = mk.missing.length ? tr("ppNoPrim")(mk.missing.join(", ")) : "";
+        addPlasmidToCanvas(Object.assign({}, m, { features: m.features.concat(auto.filter(f => f.on)), primers: m.primers.concat(mk.found) }));
+        if (note.textContent) toast(note.textContent); };
       if (m.seq) rest.append(l, pt); rest.append(go, note);
     }
     rest.appendChild(el("div", "gsmall", tr("ppSmall")));
   };
-  ta.oninput = () => { W.paste = ta.value; clearTimeout(timer); timer = setTimeout(() => { W.map = ta.value.trim() ? mapFromText(ta.value, "") : null; W.error = ta.value.trim() && !W.map ? tr("ppBad") : ""; paint(); }, 250); };
+  ta.oninput = () => { W.paste = ta.value; clearTimeout(timer); timer = setTimeout(() => { W.map = ta.value.trim() ? mapFromText(ta.value, "") : null; W.auto = null; W.error = ta.value.trim() && !W.map ? tr("ppBad") : ""; paint(); }, 250); };
   paint();
 }
 
