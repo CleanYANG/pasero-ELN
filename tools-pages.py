@@ -382,9 +382,14 @@ body = '<div class="tl-grid">' + card_(('1 · Count', '1 · 计数', '1 · 計�
   '<div class="tl-field"><span class="tl-label">' + t('Method', '方式', '方法') + '</span>' +
   seg('mode', [('hemo', ('Hemocytometer', '血球计数板', '血球計算盤')), ('direct', ('I already have cells/mL', '已有细胞浓度', '細胞数/mL がわかっている'))], 'hemo') + '</div>' +
   '<div id="hemoBox" class="tl-fields">' +
-  '<div class="tl-field"><label class="tl-label" for="live">' + t('Live cells in each large square', '每个大方格的活细胞数', '各大区画の生細胞数') + '</label>'
+  '<div class="tl-field"><label class="tl-label" for="chamber">' + t('Counting chamber', '计数板', '計算盤') + '</label>'
+  '<select id="chamber" class="tl-select" style="width:100%;max-width:100%"></select><small id="chamberHint"></small></div>' +
+  '<div class="tl-field" id="customBox" hidden><label class="tl-label" for="sqVol">' + t('Volume of one counted square', '数的每一格的体积', '数える 1 区画の容積') + '</label>'
+  '<span class="tl-in">' + inp('sqVol', '0.1') + unit('µL') + '</span>' +
+  t('Area × depth: 1 mm² × 0.1 mm = 0.1 µL.', '面积 × 深度：1 mm² × 0.1 mm = 0.1 µL。', '面積 × 深さ：1 mm² × 0.1 mm = 0.1 µL。', tag='small') + '</div>' +
+  '<div class="tl-field"><label class="tl-label" for="live">' + t('Live cells in each counted square', '数的每一格里的活细胞数', '数えた各区画の生細胞数') + '</label>'
   '<input id="live" class="tl-text" inputmode="decimal" autocomplete="off" spellcheck="false" value="48 52 45 50">' +
-  t('Separate counts with spaces or commas — usually the 4 corner squares.', '用空格或逗号隔开，通常数四个角的大方格。', 'スペースかカンマで区切って入力（通常は四隅の 4 区画）。', tag='small') + '</div>' +
+  t('One number per square, separated by spaces or commas.', '每格一个数，用空格或逗号隔开。', '1 区画につき 1 つ、スペースかカンマで区切って入力。', tag='small') + '</div>' +
   '<div class="tl-field"><label class="tl-label" for="dead">' + t('Dead (blue) cells in the same squares, optional', '同样方格里的死细胞（蓝色），可选', '同じ区画の死細胞（青）、任意') + '</label>'
   '<input id="dead" class="tl-text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3 2 4 3"></div>' +
   field(('Dilution factor', '稀释倍数', '希釈倍率'), inp('df', '2') + unit('×'),
@@ -411,7 +416,7 @@ tool_page('cell-seeding-calculator', ('Cell culture', '细胞培养', '細胞培
          ('Pasero tracks each culture from thaw to freeze: passage number, days in culture, vials and where they are, with a reminder when it’s time to split.',
           'Pasero 记录每瓶细胞从复苏到冻存的全过程：代数、培养天数、冻存支数和位置，该传代时还会提醒你。',
           'Pasero は細胞を融解から凍結まで記録します。継代数、培養日数、凍結本数と保管場所、継代のタイミングもお知らせ。')),
-  ['cells.js'], 'Free cell counting and seeding calculator: hemocytometer counts to cells/mL and viability, then volumes for 96-, 24-, 12-, 6-well plates and dishes. Runs in your browser; nothing is uploaded.')
+  ['cells.js'], 'Free cell counting and seeding calculator: hemocytometer counts (Improved Neubauer, Bürker-Türk, Thoma, Fuchs-Rosenthal or your own chamber) to cells/mL and viability, then volumes for 96-, 24-, 12-, 6-well plates and dishes. Runs in your browser; nothing is uploaded.')
 
 # ======================= 9. Paste to plot ================================
 PLOT_SAMPLE = ("siControl\tsiTP53 #1\tsiTP53 #2\tsiTP53 + rescue\n"

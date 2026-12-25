@@ -15,6 +15,44 @@
     ['t75', { en: 'T75 flask', zh: 'T75 培养瓶', ja: 'T75 フラスコ' }, 1, 12, 'mL'],
     ['custom', { en: 'Other', zh: '其他', ja: 'その他' }, null, null, null]
   ];
+  /* Every chamber's ruling is built on 1 mm²; what changes is the depth and which squares you count.
+     vol = µL in one counted square. Hint says which squares people usually count. */
+  var CHAMBERS = [
+    ['neubauer', { en: 'Improved Neubauer (1 mm²)', zh: 'Improved Neubauer（1 mm² 大格）', ja: '改良ノイバウエル（1 mm²）' }, 0.1,
+      { en: 'Depth 0.1 mm, so one large square holds 0.1 µL. Usually the 4 corner squares.', zh: '深 0.1 mm，一个大格 0.1 µL。通常数四个角的大格。', ja: '深さ 0.1 mm、大区画 1 つで 0.1 µL。通常は四隅の 4 区画。' }],
+    ['burker', { en: 'Bürker-Türk / Bürker (1 mm²)', zh: 'Bürker-Türk / Bürker（1 mm² 大格）', ja: 'ビュルケル・チュルク（1 mm²）' }, 0.1,
+      { en: 'Depth 0.1 mm, so one large square holds 0.1 µL.', zh: '深 0.1 mm，一个大格 0.1 µL。', ja: '深さ 0.1 mm、大区画 1 つで 0.1 µL。' }],
+    ['fuchs', { en: 'Fuchs-Rosenthal (0.2 mm deep)', zh: 'Fuchs-Rosenthal（深 0.2 mm）', ja: 'フックス・ローゼンタール（深さ 0.2 mm）' }, 0.2,
+      { en: 'One square holds 0.2 µL. Counting 4 squares (often along the diagonal) and adding them up, the sum × 1.25 is cells per µL.',
+        zh: '一格 0.2 µL。数 4 格（常数对角线上的 4 格）加起来，总数 × 1.25 就是每 µL 的细胞数。',
+        ja: '1 区画 0.2 µL。4 区画（対角線上が多い）を数えて合計すると、合計 × 1.25 が 1 µL あたりの細胞数。' }],
+    ['small', { en: 'Centre 0.2 mm squares', zh: '中央 0.2 mm 中格', ja: '中央 0.2 mm 区画' }, 0.004,
+      { en: 'Neubauer or Thoma centre squares: 0.2 × 0.2 mm × 0.1 mm = 0.004 µL per square. For small or dense cells (yeast, bacteria, red blood cells); usually 5 squares.',
+        zh: 'Neubauer 或 Thoma 中央的中格：0.2 × 0.2 mm × 0.1 mm，每格 0.004 µL。用于很小或很密的细胞（酵母、细菌、红细胞），通常数 5 格。',
+        ja: 'ノイバウエル／トーマ中央の区画：0.2 × 0.2 mm × 0.1 mm、1 区画 0.004 µL。小さい・密な細胞（酵母、細菌、赤血球）向け、通常 5 区画。' }],
+    ['custom', { en: 'Other (enter volume)', zh: '其他（自己填体积）', ja: 'その他（容積を入力）' }, null,
+      { en: 'Check the volume printed on your chamber or its manual.', zh: '体积看计数板上的标注或说明书。', ja: '計算盤の刻印や説明書で容積を確認してください。' }]
+  ];
+  var chamber = $('chamber');
+  function chamberRow() { return CHAMBERS.filter(function (c) { return c[0] === chamber.value; })[0] || CHAMBERS[0]; }
+  function fillChambers() {
+    var v = chamber.value;
+    if (!v) { try { v = localStorage.getItem('pasero.cells.chamber') || ''; } catch (e) { v = ''; } }
+    chamber.innerHTML = CHAMBERS.map(function (c) { return '<option value="' + c[0] + '">' + P.esc(T(c[1])) + '</option>'; }).join('');
+    chamber.value = CHAMBERS.some(function (c) { return c[0] === v; }) ? v : 'neubauer';
+    showChamber();
+  }
+  function showChamber() {
+    var c = chamberRow();
+    $('chamberHint').textContent = T(c[3]);
+    $('customBox').hidden = c[0] !== 'custom';
+  }
+  chamber.addEventListener('change', function () {
+    try { localStorage.setItem('pasero.cells.chamber', chamber.value); } catch (e) { /* private mode */ }
+    showChamber(); render();
+  });
+  function squareVolume() { var c = chamberRow(); return c[2] != null ? c[2] : P.val('sqVol'); } /* µL */
+
   var plate = $('plate');
   function fillPlates() {
     var v = plate.value || '24';
@@ -39,25 +77,32 @@
       out.innerHTML = '';
       return d > 0 ? { perMl: d } : null;
     }
-    var live = counts('live'), dead = counts('dead'), df = P.val('df');
-    if (!live.length || !(df > 0)) {
-      out.innerHTML = '<p class="tl-note">' + P.esc(T('Enter the live counts and the dilution factor.', '请填写活细胞计数和稀释倍数。', '生細胞のカウントと希釈倍率を入力してください。')) + '</p>';
+    var live = counts('live'), dead = counts('dead'), df = P.val('df'), sq = squareVolume();
+    if (!live.length || !(df > 0) || !(sq > 0)) {
+      out.innerHTML = '<p class="tl-note">' + P.esc(T('Enter the live counts, the dilution factor and the chamber.', '请填写活细胞计数、稀释倍数，并选好计数板。', '生細胞のカウント、希釈倍率、計算盤を入力してください。')) + '</p>';
       return null;
     }
     var mLive = live.reduce(function (a, b) { return a + b; }, 0) / live.length;
-    var perMl = mLive * df * 1e4;
+    var factor = 1e3 / sq;                 /* cells per square → cells per mL */
+    var perMl = mLive * df * factor;
+    var how = P.fmt(df, 3) + ' ÷ ' + P.fmt(sq, 4) + ' µL';
     var html = '<div class="tl-big" style="margin-top:6px"><span class="k">' + P.esc(T('Live cells', '活细胞', '生細胞')) + '</span><span class="v">' + cellsText(perMl) +
       '<small>' + P.esc(T('cells/mL', '个/mL', '個/mL')) + '</small></span><span class="s">' +
-      P.esc(T('Mean ' + P.fmt(mLive, 4) + ' per square × ' + P.fmt(df, 3) + ' × 10⁴', '每格平均 ' + P.fmt(mLive, 4) + ' 个 × ' + P.fmt(df, 3) + ' × 10⁴', '1 区画平均 ' + P.fmt(mLive, 4) + ' 個 × ' + P.fmt(df, 3) + ' × 10⁴')) + '</span></div>';
+      P.esc(T('= ' + cellsText(perMl / 1e3) + ' cells/µL · mean ' + P.fmt(mLive, 4) + ' per square × ' + how,
+              '= ' + cellsText(perMl / 1e3) + ' 个/µL · 每格平均 ' + P.fmt(mLive, 4) + ' 个 × ' + how,
+              '= ' + cellsText(perMl / 1e3) + ' 個/µL · 1 区画平均 ' + P.fmt(mLive, 4) + ' 個 × ' + how)) + '</span></div>';
     var warn = '';
     if (dead.length) {
       var mDead = dead.reduce(function (a, b) { return a + b; }, 0) / dead.length;
       var via = mLive / (mLive + mDead) * 100;
       html += '<dl class="tl-kv"><dt>' + T('Viability', '活率', '生存率') + '</dt><dd>' + P.fixed(via, 1) + ' %</dd>' +
-        '<dt>' + T('Total cells', '总细胞', '総細胞数') + '</dt><dd>' + cellsText((mLive + mDead) * df * 1e4) + ' ' + P.esc(T('cells/mL', '个/mL', '個/mL')) + '</dd></dl>';
+        '<dt>' + T('Total cells', '总细胞', '総細胞数') + '</dt><dd>' + cellsText((mLive + mDead) * df * factor) + ' ' + P.esc(T('cells/mL', '个/mL', '個/mL')) + '</dd></dl>';
       if (via < 80) warn = T('Viability below 80%. Check the culture before seeding an experiment.', '活率低于 80%，铺板做实验前先检查一下细胞状态。', '生存率が 80% 未満です。実験に使う前に細胞の状態を確認してください。');
     }
-    if (mLive < 20 || mLive > 200) warn = (warn ? warn + ' ' : '') + T('Counts are most reliable at about 20–200 cells per square; adjust the dilution if you are far outside that.',
+    var total = live.reduce(function (a, b) { return a + b; }, 0);
+    if (total < 100) warn = (warn ? warn + ' ' : '') + T('Fewer than 100 cells counted in all; count more squares for a steadier number.',
+      '一共数到的不到 100 个，多数几格结果会更稳。', '合計 100 個未満です。区画を増やすと安定します。');
+    if (sq === 0.1 && (mLive < 20 || mLive > 200)) warn = (warn ? warn + ' ' : '') + T('Counts are most reliable at about 20–200 cells per square; adjust the dilution if you are far outside that.',
       '每格约 20–200 个细胞时计数最准，偏离太多建议调整稀释倍数。', '1 区画 20〜200 個程度が最も正確です。大きく外れる場合は希釈を調整してください。');
     out.innerHTML = html + '<p class="tl-warn">' + P.esc(warn) + '</p>';
     return { perMl: perMl };
@@ -93,6 +138,7 @@
     out.innerHTML = html;
   }
   fillPlates();
-  P.onLang(fillPlates);
+  fillChambers();
+  P.onLang(function () { fillPlates(); fillChambers(); });
   P.live('main', render);
 })();
