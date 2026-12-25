@@ -69,6 +69,31 @@
     return String($(id).value || '').split(/[\s,;，、]+/).map(P.num).filter(function (x) { return isFinite(x) && x >= 0; });
   }
   function cellsText(x) { return P.fmt(x, 3); }
+  function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+
+  /* Choices a lab makes once (how they write the count, whether they dilute) are remembered. */
+  function remember(name, v) { try { localStorage.setItem('pasero.cells.' + name, v); } catch (e) { /* private mode */ } }
+  function restoreSeg(name) {
+    var v; try { v = localStorage.getItem('pasero.cells.' + name); } catch (e) { v = null; }
+    var box = document.querySelector('[data-seg="' + name + '"]'); if (!v || !box) return;
+    var b = box.querySelector('button[data-v="' + v + '"]'); if (!b) return;
+    box.querySelectorAll('button[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+  }
+  restoreSeg('entry'); restoreSeg('dil');
+  var entry = P.seg('entry', function (v) { remember('entry', v); showEntry(); render(); });
+  var dil = P.seg('dil', function (v) { remember('dil', v); $('dfBox').hidden = v !== 'other'; render(); });
+  function showEntry() {
+    var total = entry() !== 'each';
+    $('squaresBox').hidden = !total;
+    $('liveHint').textContent = total
+      ? T('The number on the tally counter after counting all the squares.', '数完所有格子后计数器上的数字。', '全区画を数え終えたときのカウンターの数字。')
+      : T('One number per square, separated by spaces or commas.', '每格一个数，用空格或逗号隔开。', '1 区画につき 1 つ、スペースかカンマで区切って入力。');
+    if (total) {  /* switching from per-square lists: keep the totals */
+      ['live', 'dead'].forEach(function (id) { var c = counts(id); if (c.length > 1) $(id).value = P.plain ? P.plain(sum(c)) : String(sum(c)); });
+    }
+  }
+  $('dfBox').hidden = dil() !== 'other';
+  function dilution() { var v = dil(); return v === 'other' ? P.val('df') : Number(v || 1); }
 
   function count() {
     var out = $('countOut');
@@ -77,39 +102,47 @@
       out.innerHTML = '';
       return d > 0 ? { perMl: d } : null;
     }
-    var live = counts('live'), dead = counts('dead'), df = P.val('df'), sq = squareVolume();
-    if (!live.length || !(df > 0) || !(sq > 0)) {
-      out.innerHTML = '<p class="tl-note">' + P.esc(T('Enter the live counts, the dilution factor and the chamber.', '请填写活细胞计数、稀释倍数，并选好计数板。', '生細胞のカウント、希釈倍率、計算盤を入力してください。')) + '</p>';
+    var each = entry() === 'each';
+    var live = counts('live'), dead = counts('dead'), df = dilution(), sq = squareVolume();
+    var n = each ? live.length : Math.round(P.val('squares'));
+    if (!live.length || !(n >= 1) || !(df > 0) || !(sq > 0)) {
+      out.innerHTML = '<p class="tl-note">' + P.esc(T('Enter the live count, how many squares, and the chamber.', '请填写活细胞数、数了几格，并选好计数板。', '生細胞数、区画数、計算盤を入力してください。')) + '</p>';
       return null;
     }
-    var mLive = live.reduce(function (a, b) { return a + b; }, 0) / live.length;
-    var factor = 1e3 / sq;                 /* cells per square → cells per mL */
-    var perMl = mLive * df * factor;
-    var how = P.fmt(df, 3) + ' ÷ ' + P.fmt(sq, 4) + ' µL';
+    var sLive = sum(live), sDead = dead.length ? sum(dead) : null;
+    var counted = n * sq;                  /* µL of sample actually looked at */
+    var perUl = sLive * df / counted, perMl = perUl * 1e3;
+    var how = P.fmt(sLive, 6) + ' ÷ (' + n + ' × ' + P.fmt(sq, 4) + ' µL)' + (df !== 1 ? ' × ' + P.fmt(df, 3) : '');
     var html = '<div class="tl-big" style="margin-top:6px"><span class="k">' + P.esc(T('Live cells', '活细胞', '生細胞')) + '</span><span class="v">' + cellsText(perMl) +
       '<small>' + P.esc(T('cells/mL', '个/mL', '個/mL')) + '</small></span><span class="s">' +
-      P.esc(T('= ' + cellsText(perMl / 1e3) + ' cells/µL · mean ' + P.fmt(mLive, 4) + ' per square × ' + how,
-              '= ' + cellsText(perMl / 1e3) + ' 个/µL · 每格平均 ' + P.fmt(mLive, 4) + ' 个 × ' + how,
-              '= ' + cellsText(perMl / 1e3) + ' 個/µL · 1 区画平均 ' + P.fmt(mLive, 4) + ' 個 × ' + how)) + '</span></div>';
+      P.esc(T('= ' + cellsText(perUl) + ' cells/µL · ' + how, '= ' + cellsText(perUl) + ' 个/µL · ' + how, '= ' + cellsText(perUl) + ' 個/µL · ' + how)) + '</span></div>';
     var warn = '';
-    if (dead.length) {
-      var mDead = dead.reduce(function (a, b) { return a + b; }, 0) / dead.length;
-      var via = mLive / (mLive + mDead) * 100;
+    if (sDead !== null) {
+      var via = sLive / (sLive + sDead) * 100;
       html += '<dl class="tl-kv"><dt>' + T('Viability', '活率', '生存率') + '</dt><dd>' + P.fixed(via, 1) + ' %</dd>' +
-        '<dt>' + T('Total cells', '总细胞', '総細胞数') + '</dt><dd>' + cellsText((mLive + mDead) * df * factor) + ' ' + P.esc(T('cells/mL', '个/mL', '個/mL')) + '</dd></dl>';
+        '<dt>' + T('Total cells', '总细胞', '総細胞数') + '</dt><dd>' + cellsText((sLive + sDead) * df / counted * 1e3) + ' ' + P.esc(T('cells/mL', '个/mL', '個/mL')) + '</dd></dl>';
       if (via < 80) warn = T('Viability below 80%. Check the culture before seeding an experiment.', '活率低于 80%，铺板做实验前先检查一下细胞状态。', '生存率が 80% 未満です。実験に使う前に細胞の状態を確認してください。');
     }
-    var total = live.reduce(function (a, b) { return a + b; }, 0);
-    if (total < 100) warn = (warn ? warn + ' ' : '') + T('Fewer than 100 cells counted in all; count more squares for a steadier number.',
+    if (sLive < 100) warn = (warn ? warn + ' ' : '') + T('Fewer than 100 cells counted in all; count more squares for a steadier number.',
       '一共数到的不到 100 个，多数几格结果会更稳。', '合計 100 個未満です。区画を増やすと安定します。');
-    if (sq === 0.1 && (mLive < 20 || mLive > 200)) warn = (warn ? warn + ' ' : '') + T('Counts are most reliable at about 20–200 cells per square; adjust the dilution if you are far outside that.',
-      '每格约 20–200 个细胞时计数最准，偏离太多建议调整稀释倍数。', '1 区画 20〜200 個程度が最も正確です。大きく外れる場合は希釈を調整してください。');
+    if (sq === 0.1 && (sLive / n > 200)) warn = (warn ? warn + ' ' : '') + T('More than 200 cells per square is hard to count; dilute and count again.',
+      '每格超过 200 个很难数准，建议稀释后再数。', '1 区画 200 個を超えると数えにくいので、希釈して数え直してください。');
     out.innerHTML = html + '<p class="tl-warn">' + P.esc(warn) + '</p>';
     return { perMl: perMl };
   }
 
+  function need(c) {
+    var out = $('needOut'), want = P.val('need');
+    if (!c || !(want > 0)) { out.innerHTML = ''; return; }
+    var ul = want / (c.perMl / 1e3);
+    out.innerHTML = '<div class="tl-big"><span class="k">' + P.esc(T('Take', '取', '取る量')) + '</span><span class="v">' + P.fmt(ul, 4) + '<small>µL</small></span><span class="s">' +
+      P.esc(T(cellsText(want) + ' cells ÷ ' + cellsText(c.perMl / 1e3) + ' cells/µL', cellsText(want) + ' 个 ÷ ' + cellsText(c.perMl / 1e3) + ' 个/µL', cellsText(want) + ' 個 ÷ ' + cellsText(c.perMl / 1e3) + ' 個/µL')) +
+      '</span></div>' + (ul < 2 ? '<p class="tl-warn">' + P.esc(T('Less than 2 µL is hard to pipette accurately; dilute the cells first.', '不到 2 µL 很难移准，建议先稀释细胞。', '2 µL 未満は正確に量りにくいので、先に希釈してください。')) + '</p>' : '');
+  }
+
   function render() {
     var c = count(), out = $('seedOut');
+    need(c);
     var wells = Math.round(P.val('wells')), cpw = P.val('cpw'), vpw = P.val('vpw') * ($('vpwU').value === 'mL' ? 1e-3 : 1e-6), extra = P.val('extra');
     if (!(extra >= 0)) extra = 0;
     if (!c) { out.innerHTML = '<p class="tl-note">' + P.esc(T('Count the cells first.', '请先完成细胞计数。', 'まず細胞を数えてください。')) + '</p>'; return; }
@@ -139,6 +172,7 @@
   }
   fillPlates();
   fillChambers();
-  P.onLang(function () { fillPlates(); fillChambers(); });
+  showEntry();
+  P.onLang(function () { fillPlates(); fillChambers(); showEntry(); });
   P.live('main', render);
 })();

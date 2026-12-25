@@ -387,17 +387,26 @@ body = '<div class="tl-grid">' + card_(('1 · Count', '1 · 计数', '1 · 計�
   '<div class="tl-field" id="customBox" hidden><label class="tl-label" for="sqVol">' + t('Volume of one counted square', '数的每一格的体积', '数える 1 区画の容積') + '</label>'
   '<span class="tl-in">' + inp('sqVol', '0.1') + unit('µL') + '</span>' +
   t('Area × depth: 1 mm² × 0.1 mm = 0.1 µL.', '面积 × 深度：1 mm² × 0.1 mm = 0.1 µL。', '面積 × 深さ：1 mm² × 0.1 mm = 0.1 µL。', tag='small') + '</div>' +
-  '<div class="tl-field"><label class="tl-label" for="live">' + t('Live cells in each counted square', '数的每一格里的活细胞数', '数えた各区画の生細胞数') + '</label>'
-  '<input id="live" class="tl-text" inputmode="decimal" autocomplete="off" spellcheck="false" value="48 52 45 50">' +
-  t('One number per square, separated by spaces or commas.', '每格一个数，用空格或逗号隔开。', '1 区画につき 1 つ、スペースかカンマで区切って入力。', tag='small') + '</div>' +
-  '<div class="tl-field"><label class="tl-label" for="dead">' + t('Dead (blue) cells in the same squares, optional', '同样方格里的死细胞（蓝色），可选', '同じ区画の死細胞（青）、任意') + '</label>'
-  '<input id="dead" class="tl-text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3 2 4 3"></div>' +
-  field(('Dilution factor', '稀释倍数', '希釈倍率'), inp('df', '2') + unit('×'),
-        ('2 for a 1:1 mix with trypan blue.', '与台盼蓝 1:1 混合时为 2。', 'トリパンブルーと 1:1 で混ぜた場合は 2。'), 'df') + '</div>' +
+  '<div class="tl-field"><span class="tl-label">' + t('How you wrote down the count', '怎么记的数', 'カウントの記録方法') + '</span>' +
+  seg('entry', [('total', ('Total on the tally counter', '计数器上的总数', 'カウンターの合計')), ('each', ('Each square separately', '每格分别记', '区画ごと'))], 'total') + '</div>' +
+  '<div class="tl-row">' +
+  field(('Live cells', '活细胞', '生細胞'), inp('live', '195'), fid='live') +
+  '<div class="tl-field" id="squaresBox"><label for="squares" class="tl-label">' + t('Squares counted', '数了几格', '数えた区画数') + '</label><span class="tl-in">' + inp('squares', '4', mode='numeric') + '</span></div>' +
+  '</div>' +
+  '<small id="liveHint"></small>' +
+  field(('Dead (blue) cells, optional', '死细胞（蓝色），可选', '死細胞（青）、任意'), inp('dead', '12'), fid='dead') +
+  '<div class="tl-field"><span class="tl-label">' + t('Before loading the chamber', '上板前', 'チャンバーに入れる前') + '</span>' +
+  seg('dil', [('1', ('Not diluted', '没有稀释', '希釈なし')), ('2', ('Trypan blue 1:1 (×2)', '台盼蓝 1:1（×2）', 'トリパンブルー 1:1（×2）')), ('other', ('Other', '其他', 'その他'))], '1') + '</div>' +
+  '<div id="dfBox" hidden>' + field(('Dilution factor', '稀释倍数', '希釈倍率'), inp('df', '2') + unit('×'),
+        ('How many times the cells were diluted before counting, e.g. 10 µL cells + 30 µL dye = 4.', '数之前细胞被稀释了几倍，例如 10 µL 细胞 + 30 µL 染料 = 4。', '数える前に何倍に希釈したか。例：細胞 10 µL + 色素 30 µL = 4。'), 'df') + '</div>' +
+  '</div>' +
   '<div id="directBox" class="tl-fields" hidden>' +
   field(('Live cells per mL', '活细胞浓度', '生細胞数'), inp('direct', '1.2e6') + unit('cells/mL'),
         ('From an automated counter. 1.2e6 means 1.2 × 10⁶.', '来自自动细胞计数仪。1.2e6 表示 1.2 × 10⁶。', '自動セルカウンターの値など。1.2e6 は 1.2 × 10⁶。'), 'direct') + '</div>' +
-  '<div id="countOut" data-copy></div></div>') + \
+  '<div id="countOut" data-copy></div>' +
+  field(('Cells you need', '要取多少细胞', '必要な細胞数'), inp('need', '5e4'),
+        ('5e4 means 50,000.', '5e4 表示 50,000。', '5e4 は 50,000。'), 'need') +
+  '<div id="needOut" data-copy></div></div>') + \
   card_(('2 · Seed', '2 · 铺板', '2 · 播種'),
   '<div class="tl-fields">' +
   '<div class="tl-field"><label class="tl-label" for="plate">' + t('Vessel', '培养器皿', '培養容器') + '</label><select id="plate" class="tl-select"></select></div>' +
