@@ -46,12 +46,73 @@
     var c = chamberRow();
     $('chamberHint').textContent = T(c[3]);
     $('customBox').hidden = c[0] !== 'custom';
+    drawGrid();
+    if (typeof showEntry === 'function' && entry) showEntry();
   }
   chamber.addEventListener('change', function () {
     try { localStorage.setItem('pasero.cells.chamber', chamber.value); } catch (e) { /* private mode */ }
     showChamber(); render();
   });
   function squareVolume() { var c = chamberRow(); return c[2] != null ? c[2] : P.val('sqVol'); } /* µL */
+
+  /* ---- the counting grid: what each chamber looks like under the microscope, and which squares were counted.
+     cells = squares you can pick (n × n), sub = finer lines drawn inside each, pick = the usual choice. */
+  var GRIDS = {
+    neubauer: { n: 3, sub: function (r, c) { return r === 1 && c === 1 ? 5 : 4; }, pick: [[0, 0], [0, 2], [2, 0], [2, 2]] },
+    burker: { n: 3, sub: function () { return 4; }, pick: [[0, 0], [0, 2], [2, 0], [2, 2]] },
+    fuchs: { n: 4, sub: function () { return 4; }, pick: [[0, 0], [1, 1], [2, 2], [3, 3]] },
+    small: { n: 5, sub: function () { return 4; }, pick: [[0, 0], [0, 4], [2, 2], [4, 0], [4, 4]] }
+  };
+  var picked = {};
+  function pickKey(id) { return 'pasero.cells.grid.' + id; }
+  function loadPick(id) {
+    if (picked[id]) return picked[id];
+    var v = null; try { v = JSON.parse(localStorage.getItem(pickKey(id)) || 'null'); } catch (e) { v = null; }
+    picked[id] = Array.isArray(v) && v.length ? v : GRIDS[id].pick.map(function (p) { return p[0] + ',' + p[1]; });
+    return picked[id];
+  }
+  function gridSquares() { var g = GRIDS[chamberRow()[0]]; return g ? loadPick(chamberRow()[0]).length : null; }
+  function drawGrid() {
+    var id = chamberRow()[0], g = GRIDS[id], box = $('gridBox');
+    box.hidden = !g;
+    if (!g) return;
+    var on = loadPick(id), W = 300, pad = 6, size = (W - 2 * pad) / g.n, out = [];
+    for (var r = 0; r < g.n; r++) for (var c = 0; c < g.n; c++) {
+      var x = pad + c * size, y = pad + r * size, k = r + ',' + c, sel = on.indexOf(k) >= 0, sub = g.sub(r, c);
+      out.push('<g data-k="' + k + '" role="button" tabindex="0" aria-pressed="' + sel + '" style="cursor:pointer">' +
+        '<rect x="' + x + '" y="' + y + '" width="' + size + '" height="' + size + '" fill="' + (sel ? '#d9efe5' : '#ffffff') + '" stroke="none"/>');
+      for (var i = 1; i < sub; i++) {
+        var d = size * i / sub;
+        out.push('<line x1="' + (x + d) + '" y1="' + y + '" x2="' + (x + d) + '" y2="' + (y + size) + '" stroke="#c9d6cf" stroke-width="0.7"/>' +
+                 '<line x1="' + x + '" y1="' + (y + d) + '" x2="' + (x + size) + '" y2="' + (y + d) + '" stroke="#c9d6cf" stroke-width="0.7"/>');
+      }
+      if (sel) out.push('<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="' + (size - 4) + '" height="' + (size - 4) + '" fill="none" stroke="#16876c" stroke-width="3" rx="2"/>' +
+        '<text x="' + (x + size / 2) + '" y="' + (y + size / 2 + 7) + '" text-anchor="middle" font-size="' + Math.min(22, size / 3) + '" font-weight="700" fill="#16876c">' + (on.indexOf(k) + 1) + '</text>');
+      out.push('</g>');
+    }
+    for (var l = 0; l <= g.n; l++) {  /* the bold lines that mark the squares you count */
+      var p = pad + l * size;
+      out.push('<line x1="' + p + '" y1="' + pad + '" x2="' + p + '" y2="' + (W - pad) + '" stroke="#5b6b62" stroke-width="2"/>' +
+               '<line x1="' + pad + '" y1="' + p + '" x2="' + (W - pad) + '" y2="' + p + '" stroke="#5b6b62" stroke-width="2"/>');
+    }
+    $('grid').innerHTML = out.join('');
+    var vol = chamberRow()[2];
+    $('gridNote').textContent = T(on.length + ' squares × ' + P.fmt(vol, 4) + ' µL = ' + P.fmt(on.length * vol, 4) + ' µL counted',
+      '已选 ' + on.length + ' 格 × ' + P.fmt(vol, 4) + ' µL = 共数了 ' + P.fmt(on.length * vol, 4) + ' µL',
+      on.length + ' 区画 × ' + P.fmt(vol, 4) + ' µL = 計 ' + P.fmt(on.length * vol, 4) + ' µL');
+  }
+  function toggle(k) {
+    var id = chamberRow()[0], on = loadPick(id).slice(), i = on.indexOf(k);
+    if (i >= 0) { if (on.length > 1) on.splice(i, 1); } else on.push(k);
+    picked[id] = on;
+    try { localStorage.setItem(pickKey(id), JSON.stringify(on)); } catch (e) { /* private mode */ }
+    drawGrid(); render();
+  }
+  $('grid').addEventListener('click', function (ev) { var g = ev.target.closest('g[data-k]'); if (g) toggle(g.getAttribute('data-k')); });
+  $('grid').addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    var g = ev.target.closest('g[data-k]'); if (g) { ev.preventDefault(); toggle(g.getAttribute('data-k')); }
+  });
 
   var plate = $('plate');
   function fillPlates() {
@@ -84,7 +145,7 @@
   var dil = P.seg('dil', function (v) { remember('dil', v); $('dfBox').hidden = v !== 'other'; render(); });
   function showEntry() {
     var total = entry() !== 'each';
-    $('squaresBox').hidden = !total;
+    $('squaresBox').hidden = !total || gridSquares() !== null;
     $('liveHint').textContent = total
       ? T('The number on the tally counter after counting all the squares.', '数完所有格子后计数器上的数字。', '全区画を数え終えたときのカウンターの数字。')
       : T('One number per square, separated by spaces or commas.', '每格一个数，用空格或逗号隔开。', '1 区画につき 1 つ、スペースかカンマで区切って入力。');
@@ -104,7 +165,8 @@
     }
     var each = entry() === 'each';
     var live = counts('live'), dead = counts('dead'), df = dilution(), sq = squareVolume();
-    var n = each ? live.length : Math.round(P.val('squares'));
+    var n = each ? live.length : (gridSquares() !== null ? gridSquares() : Math.round(P.val('squares')));
+    var mismatch = each && gridSquares() !== null && live.length !== gridSquares();
     if (!live.length || !(n >= 1) || !(df > 0) || !(sq > 0)) {
       out.innerHTML = '<p class="tl-note">' + P.esc(T('Enter the live count, how many squares, and the chamber.', '请填写活细胞数、数了几格，并选好计数板。', '生細胞数、区画数、計算盤を入力してください。')) + '</p>';
       return null;
@@ -127,6 +189,8 @@
       '一共数到的不到 100 个，多数几格结果会更稳。', '合計 100 個未満です。区画を増やすと安定します。');
     if (sq === 0.1 && (sLive / n > 200)) warn = (warn ? warn + ' ' : '') + T('More than 200 cells per square is hard to count; dilute and count again.',
       '每格超过 200 个很难数准，建议稀释后再数。', '1 区画 200 個を超えると数えにくいので、希釈して数え直してください。');
+    if (mismatch) warn = (warn ? warn + ' ' : '') + T('You entered ' + live.length + ' numbers but marked ' + gridSquares() + ' squares on the grid; the numbers you entered are used.',
+      '填了 ' + live.length + ' 个数，图上选了 ' + gridSquares() + ' 格；按填的数计算。', live.length + ' 個の値に対し図では ' + gridSquares() + ' 区画を選択しています。入力した値で計算します。');
     out.innerHTML = html + '<p class="tl-warn">' + P.esc(warn) + '</p>';
     return { perMl: perMl };
   }

@@ -384,6 +384,9 @@ body = '<div class="tl-grid">' + card_(('1 · Count', '1 · 计数', '1 · 計�
   '<div id="hemoBox" class="tl-fields">' +
   '<div class="tl-field"><label class="tl-label" for="chamber">' + t('Counting chamber', '计数板', '計算盤') + '</label>'
   '<select id="chamber" class="tl-select" style="width:100%;max-width:100%"></select><small id="chamberHint"></small></div>' +
+  '<div class="tl-field" id="gridBox"><span class="tl-label">' + t('Squares you counted — tap to change', '数了哪几格（点格子可以改）', '数えた区画（タップで変更）') + '</span>'
+  '<svg id="grid" role="group" viewBox="0 0 300 300" style="width:100%;max-width:300px;height:auto;display:block;touch-action:manipulation"></svg>'
+  '<small id="gridNote"></small></div>' +
   '<div class="tl-field" id="customBox" hidden><label class="tl-label" for="sqVol">' + t('Volume of one counted square', '数的每一格的体积', '数える 1 区画の容積') + '</label>'
   '<span class="tl-in">' + inp('sqVol', '0.1') + unit('µL') + '</span>' +
   t('Area × depth: 1 mm² × 0.1 mm = 0.1 µL.', '面积 × 深度：1 mm² × 0.1 mm = 0.1 µL。', '面積 × 深さ：1 mm² × 0.1 mm = 0.1 µL。', tag='small') + '</div>' +
