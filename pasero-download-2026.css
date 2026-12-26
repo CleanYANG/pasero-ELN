@@ -256,16 +256,21 @@ body>header .navlinks .pasero-lang-trigger{
 .dl-say p{position:relative;white-space:pre-line;margin:0;padding:14px 18px;max-width:17em;background:#fff;border:1px solid var(--dl-line);border-radius:16px;color:var(--dl-ink);font-size:15px;line-height:1.6!important}
 .dl-say p::before{content:'';position:absolute;left:-7px;top:50%;width:12px;height:12px;margin-top:-6px;background:#fff;border:solid var(--dl-line);border-width:0 0 1px 1px;transform:rotate(45deg)}
 @media (min-width:1100px){
- .dl-one>.dl-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:48px;align-items:center}
+ .dl-one>.dl-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center}
  .dl-one{padding-top:clamp(28px,3.5vw,56px)}
- .dl-one h1{font-size:clamp(40px,3.7vw,54px)}
+ .dl-one h1{font-size:clamp(36px,3.3vw,48px)}
  html[lang="zh-CN"] .dl-one h1{font-size:clamp(48px,4.8vw,70px)}
  html[lang="ja"] .dl-one h1{font-size:clamp(38px,3.7vw,52px)}
- .dl-one-art{display:block;position:relative;padding-top:138px}
- .dl-one-art .dl-sheedy{position:absolute;right:52px;top:0}
+ .dl-one-art{display:block;position:relative;padding-top:78px}
+ /* Moonwalk along the top edge of the window: 8 frames, 28 px a cycle, so the planted foot does not slip. */
+ .dl-walk{position:absolute;right:36px;top:0;width:64px;height:80px;animation:dl-walk 24s infinite}
+ .dl-moon{display:block;width:64px;height:80px;background:url(assests/sheedy-moonwalk.png) 0 0/512px 80px no-repeat;image-rendering:pixelated;animation:dl-moon 1s steps(8) infinite,dl-turn 24s step-end infinite}
  .dl-window{aspect-ratio:20/11;overflow:hidden;background:#fff;border:1px solid var(--dl-line);border-radius:18px;box-shadow:0 18px 44px rgba(36,65,46,.12)}
  .dl-window img{display:block;width:100%;height:auto}
  .dl-window img[hidden]{display:none}
  .dl-say{display:none}
 }
-@media (prefers-reduced-motion:reduce){.dl-sheedy,.dl-say .dl-sheedy{animation:none}}
+@keyframes dl-walk{0%{transform:none;animation-timing-function:steps(96)}50%{transform:translateX(-336px);animation-timing-function:steps(96)}100%{transform:none}}
+@keyframes dl-moon{to{background-position:-512px 0}}
+@keyframes dl-turn{0%{transform:none}50%{transform:scaleX(-1)}}
+@media (prefers-reduced-motion:reduce){.dl-walk,.dl-moon,.dl-sheedy,.dl-say .dl-sheedy{animation:none}}
