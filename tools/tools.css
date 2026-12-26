@@ -285,3 +285,16 @@ textarea.tl-proto-q{min-height:80px;font-family:'DM Sans','Noto Sans SC','Noto S
 .tl-proto-none{padding:18px 4px;color:var(--dl-muted)}
 #pMore{margin-top:clamp(24px,3vw,40px)}
 #pMore h2{font-size:19px!important;margin:0 0 4px!important}
+
+/* After an export: small card, bottom right (bottom of the screen on phones) */
+.tl-offer{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;gap:14px;align-items:flex-end;width:min(390px,calc(100vw - 24px));box-sizing:border-box;padding:18px 40px 18px 16px;background:#fff;border:1px solid var(--dl-line,#dfe7e1);border-radius:18px;box-shadow:0 18px 44px rgba(20,36,31,.2);animation:tl-offer .25s ease-out}
+.tl-offer>div{min-width:0}
+.tl-offer strong{display:block;font-size:16px;color:var(--dl-ink,#14241f)}
+.tl-offer p{text-wrap:balance;margin:4px 0 12px!important;font-size:14px!important;line-height:1.6!important;color:var(--dl-muted,#5b6b62)}
+.tl-offer a{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--dl-cta,#13241d);color:#fff!important;font-weight:700;font-size:14px;text-decoration:none}
+.tl-offer button{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;background:none;color:var(--dl-muted,#5b6b62);font-size:22px;line-height:1;cursor:pointer}
+.tl-offer a:focus-visible,.tl-offer button:focus-visible{outline:2px solid #8f70b5;outline-offset:2px}
+.tl-offer-sheedy{flex:none;width:53px;height:70px;background:url(../assests/sheedy-pixel.png) 0 0/106px 70px no-repeat;image-rendering:pixelated}
+@keyframes tl-offer{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:560px){.tl-offer{right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){.tl-offer{animation:none}}

@@ -21,7 +21,7 @@
   frame.addEventListener('load', function () {
     try {
       var d = frame.contentDocument; if (!d || d.getElementById('paseroQr')) return;
-      var s = d.createElement('script'); s.id = 'paseroQr'; s.src = '../figure-qr.js?v=20261223q'; d.body.appendChild(s);
+      var s = d.createElement('script'); s.id = 'paseroQr'; s.src = '../figure-qr.js?v=20261226q'; d.body.appendChild(s);
     } catch (e) { /* frame not ready */ }
   });
   frame.src = 'figure/app.html?lang=' + current;
@@ -32,6 +32,10 @@
     size();
     try { frame.contentWindow.postMessage({ type: 'pasero-lang', lang: l }, location.origin); } catch (e) { /* frame not ready */ }
   }
+  window.addEventListener('message', function (e) {
+    if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data || e.data.type !== 'pasero-exported') return;
+    if (window.PTools) window.PTools.offer('figure');
+  });
   document.addEventListener('pasero:language', tell);
   if (window.MutationObserver && document.body) {
     new MutationObserver(tell).observe(document.body, { attributes: true, attributeFilter: ['data-pasero-language'] });

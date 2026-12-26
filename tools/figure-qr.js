@@ -27,7 +27,12 @@
     var qr = new fabric.Image(img, { left: w - 10, top: h - 10 - lift, originX: 'right', originY: 'bottom',
       scaleX: q / img.width, scaleY: q / img.height, selectable: false, evented: false });
     qr.canvas = c; objs.push(qr);
-    try { return run(); } finally { var i = objs.indexOf(qr); if (i >= 0) objs.splice(i, 1); }
+    try { return run(); } finally {
+      var i = objs.indexOf(qr); if (i >= 0) objs.splice(i, 1);
+      // the mark is there only during an export: tell the page around the canvas, which offers Pasero
+      setTimeout(function () { var t = document.getElementById('toast'); if (t) t.classList.remove('show'); }, 0);  // the card replaces the canvas's own note
+      clearTimeout(withQr.t); withQr.t = setTimeout(function () { try { parent.postMessage({ type: 'pasero-exported' }, location.origin); } catch (e) {} }, 700);
+    }
   }
   ['toDataURL', 'toSVG'].forEach(function (name) {
     var orig = fabric.StaticCanvas.prototype[name];

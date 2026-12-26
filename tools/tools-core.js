@@ -84,6 +84,7 @@
   /* Clipboard (local only) ------------------------------------------- */
   function copy(text, btn) {
     function done() {
+      offer('copy');
       if (!btn) return;
       var old = btn.getAttribute('data-label') || btn.textContent;
       btn.setAttribute('data-label', old);
@@ -108,7 +109,45 @@
     var a = document.createElement('a');
     a.href = url; a.download = name; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
+    offer('save');
   }
+
+  /* After an export: a small card that offers Pasero. The file is already saved, nothing is held back.
+     Copying shows it once per visit; closing it ends it for this visit (this tab's sessionStorage). */
+  var card = null, timer = 0;
+  function visit(key, v) {
+    try { if (v) sessionStorage.setItem(key, v); return sessionStorage.getItem(key); } catch (e) { return null; }
+  }
+  function closeOffer(byHand) {
+    clearTimeout(timer);
+    if (card) { card.remove(); card = null; }
+    if (byHand) visit('pasero-offer-closed', '1');
+  }
+  function offer(kind) {
+    if (visit('pasero-offer-closed')) return;
+    if (kind === 'copy') { if (visit('pasero-offer-copy')) return; visit('pasero-offer-copy', '1'); }
+    closeOffer();
+    var title = kind === 'copy' ? T('Copied!', '复制好了！', 'コピーしました！')
+      : kind === 'print' ? T('Ready to print!', '方案准备好了！', '印刷の準備ができました！')
+      : T('Exported!', '导出好了！', '書き出しました！');
+    card = document.createElement('aside');
+    card.className = 'tl-offer'; card.setAttribute('role', 'status');
+    card.innerHTML = '<span class="tl-offer-sheedy" aria-hidden="true"></span><div><strong>' + title + '</strong><p>' +
+      (kind === 'figure' ? T('Want to keep several figures, or drop the watermark? You can in Pasero.', '想保存多张图、去掉水印？<br>在 Pasero 里都可以', '複数の図を保存したい、透かしを消したい。Pasero ならできます。')
+        : T('Keep it in Pasero: figures, data and lab notes in one place, so you never dig through folders again.',
+        '存进 Pasero，和实验笔记放一起，<br>下次不用翻文件夹',
+        'Pasero なら、図もデータも実験ノートもひとつに。もうフォルダを探し回りません。')) +
+      '</p><a href="../download.html?src=tool-prompt" target="_blank" rel="noopener">' + T('Download Pasero free', '免费下载 Pasero', 'Pasero を無料でダウンロード') +
+      '</a></div><button type="button" aria-label="' + T('Close', '关闭', '閉じる') + '">×</button>';
+    card.querySelector('button').onclick = function () { closeOffer(true); };
+    card.querySelector('a').onclick = function () { setTimeout(closeOffer, 300); };
+    function wait() { clearTimeout(timer); timer = setTimeout(closeOffer, 20000); }
+    card.onmouseenter = card.onfocusin = function () { clearTimeout(timer); };
+    card.onmouseleave = wait;
+    document.body.appendChild(card);
+    wait();
+  }
+  onLang(function () { closeOffer(); });
 
 
   /* Pasero mark on everything a tool lets you download: "Made with Pasero · pasero.app" plus a QR code to the site
@@ -201,6 +240,6 @@
   window.PTools = {
     lang: lang, T: T, onLang: onLang, num: num, val: val, fmt: fmt, plain: plain, fixed: fixed, sup: sup,
     U: U, bestMass: bestMass, bestVol: bestVol, bestMolar: bestMolar,
-    copy: copy, save: save, esc: esc, MARK: MARK, brandCanvas: brandCanvas, brandHtml: brandHtml, BRAND_CSS: BRAND_CSS, parseTable: parseTable, live: live, seg: seg
+    copy: copy, save: save, offer: offer, esc: esc, MARK: MARK, brandCanvas: brandCanvas, brandHtml: brandHtml, BRAND_CSS: BRAND_CSS, parseTable: parseTable, live: live, seg: seg
   };
 })();

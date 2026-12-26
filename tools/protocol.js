@@ -273,7 +273,7 @@
     frame.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0';
     document.body.appendChild(frame);
     frame.srcdoc = doc;
-    frame.onload = function () { try { frame.contentWindow.focus(); frame.contentWindow.print(); } finally { setTimeout(function () { frame.remove(); }, 2000); } };
+    frame.onload = function () { try { frame.contentWindow.focus(); frame.contentWindow.print(); } finally { setTimeout(function () { frame.remove(); }, 2000); P.offer('print'); } };
   }
   (function () { var id = decodeURIComponent(location.hash.slice(1)); if (id && BASICS.some(function (b) { return b.id === id; })) open[id] = true; })();
   placeholderQ(); renderList();
@@ -492,7 +492,7 @@
     frame.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0';
     document.body.appendChild(frame);
     frame.srcdoc = printable();
-    frame.onload = function () { try { frame.contentWindow.focus(); frame.contentWindow.print(); } finally { setTimeout(function () { frame.remove(); }, 2000); } };
+    frame.onload = function () { try { frame.contentWindow.focus(); frame.contentWindow.print(); } finally { setTimeout(function () { frame.remove(); }, 2000); P.offer('print'); } };
   });
   $('pCopy').addEventListener('click', function () { P.copy(current(), $('pCopy')); });
 
