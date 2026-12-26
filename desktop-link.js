@@ -100,7 +100,7 @@
 
   // Only on a phone or tablet, only after a mobile download was tapped, only once.
   document.addEventListener('click', (event) => {
-    const link = event.target && event.target.closest && event.target.closest('#platform-mobile a.dl-btn');
+    const link = event.target && event.target.closest && event.target.closest('#platform-mobile a.dl-btn, #one-main.release-download');
     if (!link || link.getAttribute('aria-disabled') === 'true' || !link.getAttribute('href')) return;
     if (!onPhone() || store.get(SEEN)) return;
     // after the download or the App Store has had the tap; it is there when they come back to the page
