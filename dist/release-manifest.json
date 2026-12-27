@@ -1,5 +1,5 @@
 {
-  "version": "1.2.34",
+  "version": "1.2.35",
   "trial": {
     "id": "pasero_public_trial_2026",
     "startsAt": "2026-11-10T00:00:00+09:00",
@@ -12,25 +12,25 @@
   },
   "files": {
     "windows": {
-      "filename": "Pasero-Windows-1.2.34-Setup.exe",
-      "bytes": 165450934,
-      "sha256": "035648c4b7f0c2147a9be0fc5939916e09de2129237ee4a9a2fdefb0a6e65e15",
-      "url": "https://github.com/CleanYANG/pasero-ELN/releases/download/v1.2.34/Pasero-Windows-1.2.34-Setup.exe",
+      "filename": "Pasero-Windows-1.2.35-Setup.exe",
+      "bytes": 165733544,
+      "sha256": "2c0c1dd36e6f8ddc3d86db44cb6ea2f7ead183acf7a480d56faa55c14d1216df",
+      "url": "https://github.com/CleanYANG/pasero-ELN/releases/download/v1.2.35/Pasero-Windows-1.2.35-Setup.exe",
       "verified": true
     },
     "android": {
-      "filename": "Pasero-Android-1.2.30.apk",
-      "bytes": 143586795,
-      "sha256": "eb6fdc13f75f63083d204177e1273d2d37f47192192a906c7718acc5b6c59845",
-      "url": "https://github.com/CleanYANG/pasero-ELN/releases/download/v1.2.34/Pasero-Android-1.2.30.apk",
+      "filename": "Pasero-Android-1.2.31.apk",
+      "bytes": 128269567,
+      "sha256": "c52ed8f56901367f29ebb03a993e012e180632f5a342647b65c42e0fe5dad6a8",
+      "url": "https://github.com/CleanYANG/pasero-ELN/releases/download/v1.2.35/Pasero-Android-1.2.31.apk",
       "verified": true,
-      "version": "1.2.30"
+      "version": "1.2.31"
     },
     "macos": {
-      "filename": "Pasero-macOS-1.2.34-AppleSilicon.dmg",
-      "bytes": 258896274,
-      "sha256": "266f8b4e2601439390dd78941dc1e6ad123058849c6a135f9a2b90f5acf4b375",
-      "url": "https://github.com/CleanYANG/pasero-ELN/releases/download/v1.2.34/Pasero-macOS-1.2.34-AppleSilicon.dmg",
+      "filename": "Pasero-macOS-1.2.35-AppleSilicon.dmg",
+      "bytes": 273121709,
+      "sha256": "163f18a4bfde1b6c832713d03d73535dc8ebc2246ba721debc09435b0f1044bc",
+      "url": "https://github.com/CleanYANG/pasero-ELN/releases/download/v1.2.35/Pasero-macOS-1.2.35-AppleSilicon.dmg",
       "verified": true
     }
   }
