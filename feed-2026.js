@@ -50,6 +50,48 @@
     q.addEventListener('input', run);
   }
 
+  // Feed: waterfall layout. Each card spans as many 4px rows as its height, so columns stagger
+  // while the reading order stays 1, 2, 3… left to right. Arrows go only between side-by-side neighbours.
+  if (grid) {
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.fd-card'));
+    function layout() {
+      grid.querySelectorAll('.fd-arrow').forEach(function (a) { a.remove(); });
+      // Pinterest-style: each card goes, in order, into the column that is shortest so far.
+      // Without this script the cards simply stay in the CSS grid.
+      var wide = window.innerWidth >= 900, cols = wide ? 4 : 2, gap = wide ? 16 : 10;
+      var W = grid.clientWidth, cw = (W - gap * (cols - 1)) / cols, h = [];
+      for (var k = 0; k < cols; k++) h.push(0);
+      grid.classList.add('fd-masonry');
+      cards.forEach(function (c) {
+        var col = h.indexOf(Math.min.apply(null, h));
+        c.style.width = cw + 'px';
+        c.style.left = col * (cw + gap) + 'px';
+        c.style.top = h[col] + 'px';
+        h[col] += c.offsetHeight + gap + 4;
+      });
+      grid.style.height = Math.max.apply(null, h) + 'px';
+      var g = grid.getBoundingClientRect();
+      for (var i = 0; i < 8; i++) {
+        var a = cards[i].getBoundingClientRect(), b = cards[i + 1].getBoundingClientRect();
+        if (Math.abs(b.left - a.right) > 40) continue;                 // next card starts a new row: the number shows the order
+        var top = Math.max(a.top, b.top), bottom = Math.min(a.bottom, b.bottom);
+        if (bottom - top < 40) continue;
+        var el = document.createElement('span');
+        el.className = 'fd-arrow'; el.setAttribute('aria-hidden', 'true'); el.textContent = '→';
+        el.style.left = ((a.right + b.left) / 2 - g.left) + 'px';
+        el.style.top = (Math.min(top + 60, (top + bottom) / 2) - g.top) + 'px';
+        grid.appendChild(el);
+      }
+    }
+    var t0;
+    function later() { clearTimeout(t0); t0 = setTimeout(layout, 60); }
+    layout();
+    window.addEventListener('resize', later);
+    window.addEventListener('load', layout);
+    if (document.fonts) document.fonts.ready.then(layout);
+    new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+
   // Detail: swipeable gallery with a counter and thumbnails.
   var slides = document.getElementById('fd-slides');
   if (slides) {
