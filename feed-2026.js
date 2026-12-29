@@ -71,7 +71,7 @@
       });
       grid.style.height = Math.max.apply(null, h) + 'px';
       var g = grid.getBoundingClientRect();
-      for (var i = 0; i < 8; i++) {
+      for (var i = 0; grid.getAttribute('data-arrows') !== 'off' && i < cards.length - 1; i++) {
         var a = cards[i].getBoundingClientRect(), b = cards[i + 1].getBoundingClientRect();
         if (Math.abs(b.left - a.right) > 40) continue;                 // next card starts a new row: the number shows the order
         var top = Math.max(a.top, b.top), bottom = Math.min(a.bottom, b.bottom);
