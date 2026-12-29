@@ -200,3 +200,5 @@ a.fd-tool:hover{border-color:#cdbfe6}
 .fd-tools-lead{margin:0 2px 18px}
 .fd-tool-art svg{max-height:118px}
 .fd-tools-lead{max-width:none}
+.fd-tool-note{display:block;margin:-8px 12px 12px;text-align:center;font-size:12px;color:#7658b0}
+.fd-tool:has(.fd-tool-note) .fd-tool-name{padding-bottom:10px}
