@@ -313,3 +313,10 @@ a.fd-tab-link:hover{color:var(--purd)}
 }
 @media (min-width:900px){.fs-role-strip .fs-stage{flex:none}}
 @media (min-width:900px){.fs-role-strip .fs-stage{grid-template-columns:170px minmax(0,1fr);gap:14px;padding:8px}}
+/* 12-29 17:37, phones: no tinted frames either; each screenshot gets a purple or green outline (no tilt) */
+@media (max-width:899px){
+  .fs-stage{background:none!important;padding:0;gap:12px}
+  .fs-stage img{border:2px solid #7658b0;border-radius:12px;box-shadow:none}
+  .fs-stage img.fs-plain{border:0}
+  .fs-role-hero .fs-tile:nth-child(1) img,.fs-role-cards .fs-tile:nth-child(2) img,.fs-role-cards~.fs-role-cards .fs-tile img{border-color:#16876c}
+}
