@@ -202,3 +202,121 @@ a.fd-tool:hover{border-color:#cdbfe6}
 .fd-tools-lead{max-width:none}
 .fd-tool-note{display:block;margin:-8px 12px 12px;text-align:center;font-size:12px;color:#7658b0}
 .fd-tool:has(.fd-tool-note) .fd-tool-name{padding-bottom:10px}
+
+/* ---------- picture story on a detail page (12-29): cropped screenshots on soft brand tints ---------- */
+.fs-story{margin-top:24px;padding:0 16px 8px}
+.fs-blk{margin:0 0 34px}
+.fs-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.fs-head h2{margin:0;font-family:inherit;font-size:21px;font-weight:500;letter-spacing:0}
+.fs-head p{margin:0;font-size:13px;color:var(--muted)}
+.fs-grid{display:grid;gap:22px}
+.fs-tile{margin:0}
+.fs-stage{border-radius:18px;padding:14px;display:grid;gap:10px;align-items:center}
+.fs-stage img{display:block;width:100%;height:auto;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(20,36,31,.05),0 6px 18px rgba(20,36,31,.06)}
+.fs-stage img.fs-plain{box-shadow:none}
+.fs-tile figcaption{margin:9px 2px 0;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.fs-tile figcaption b{font-size:14px;font-weight:500;width:100%}
+.fs-chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-family:'DM Sans','LXGW WenKai Lite','LXGW WenKai',sans-serif}
+.fs-chip::before{content:"";width:4px;height:4px;border-radius:50%;background:#9aa59f;flex:none}
+@media (min-width:900px){
+  .fs-story{grid-column:1/-1;padding:0;margin-top:56px}
+  .fs-blk{margin-bottom:48px}
+  .fs-head h2{font-size:26px}.fs-head p{font-size:14px}
+  .fs-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+  .fs-5{grid-column:span 5}.fs-7{grid-column:span 7}.fs-12{grid-column:span 12}
+  .fs-stage{border-radius:20px;padding:22px}
+  .fs-pair{grid-template-columns:1fr 1.7fr;gap:24px}
+  .fs-tile figcaption b{width:auto;margin-right:4px;font-size:15px}
+}
+a.fd-tab-link{display:inline-flex;align-items:center;text-decoration:none}
+a.fd-tab-link:hover{color:var(--purd)}
+
+/* 12-29 17:06: story pages have no gallery; thinner frame round each screenshot */
+.fs-stage{padding:8px;border-radius:14px}
+.fs-stage img{border-radius:8px}
+.fd-nogallery .fd-head{padding-top:4px}
+@media (min-width:900px){
+  .fs-stage{padding:10px;border-radius:16px}
+  .fd-detail.fd-nogallery{min-height:0}
+  .fd-nogallery .fd-head{grid-column:1/-1;max-width:760px}
+  .fd-nogallery .fs-story{margin-top:36px}
+}
+@media (min-width:900px){
+  .fd-nogallery .fd-head{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:end}
+  .fd-nogallery .fd-head>*{grid-column:1}
+  .fd-nogallery .fd-head>.fd-head-cta{grid-column:2;grid-row:1/span 4;align-self:center;margin-top:0;justify-content:flex-end}
+}
+/* 12-29 17:13: frames in one row are the same height; each screenshot sits centred in its frame */
+.fs-stage{justify-items:center}
+.fs-stage img{width:auto;max-width:100%}
+@media (min-width:900px){
+  .fs-grid{align-items:stretch}
+  .fs-tile{display:flex;flex-direction:column}
+  .fs-stage{flex:1;align-content:center}
+  .fs-stage picture{display:grid;justify-items:center;width:100%}
+}
+@media (min-width:900px){.fs-tile figcaption{min-height:40px;align-content:flex-start}}
+
+/* 12-29 17:19, computer only: one big visual (hero), then small cards, then a slim Sheedy strip. Phones keep the stacked story. */
+@media (min-width:900px){
+  .fs-story{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px 24px;align-items:start}
+  .fs-story>.fs-blk{grid-column:1/-1;margin:0}
+  .fs-role-hero{order:1}
+  .fs-role-hero .fs-stage img{max-height:340px}
+  /* the two "cards" blocks dissolve into one row of small cards */
+  .fs-story>.fs-role-cards{display:contents}
+  .fs-role-cards>.fs-head{display:none}
+  .fs-role-cards>.fs-grid{display:contents}
+  .fs-role-cards .fs-tile{grid-column:span 4;order:2}
+  .fs-role-cards .fs-stage{background:#f6f8f5!important;height:190px;flex:none;padding:14px;overflow:hidden}
+  .fs-role-cards .fs-stage img{max-height:162px;object-fit:contain}
+  .fs-role-cards .fs-tile figcaption b{width:100%;font-size:16px;margin:2px 0}
+  .fs-role-strip{order:3;margin-top:12px!important}
+  .fs-role-strip>.fs-head{display:none}
+  .fs-role-strip .fs-stage{grid-template-columns:300px minmax(0,1fr);padding:18px 28px;gap:36px}
+  .fs-role-strip .fs-stage img{max-height:190px}
+  .fs-role-strip .fs-stage img.fs-plain{mix-blend-mode:multiply;background:transparent}
+}
+/* 12-29 17:23, computer only: frames go neutral; the only colour left is a pale cream behind Sheedy */
+@media (min-width:900px){
+  .fs-role-hero .fs-stage,.fs-role-cards .fs-stage{background:#f7f8f6!important}
+  .fs-role-strip .fs-stage{background:#fffaea!important}
+  .fs-stage img{box-shadow:0 1px 2px rgba(20,36,31,.04),0 4px 14px rgba(20,36,31,.05)}
+}
+/* 12-29 17:26, computer only: no frames at all; each screenshot gets a thin ink outline and a slightly different tilt */
+@media (min-width:900px){
+  .fs-role-hero .fs-stage,.fs-role-cards .fs-stage,.fs-role-strip .fs-stage{background:none!important;overflow:visible}
+  .fs-stage img{border:1.5px solid #14241f;border-radius:12px;box-shadow:none}
+  .fs-stage img.fs-plain{border:0}
+  .fs-role-hero .fs-tile:nth-child(1) img{transform:rotate(-1.6deg)}
+  .fs-role-hero .fs-tile:nth-child(2) img{transform:rotate(1deg)}
+  .fs-role-cards .fs-tile img{transform:rotate(-1.2deg)}
+  .fs-role-cards~.fs-role-cards .fs-tile img{transform:rotate(-.7deg)}
+  .fs-role-cards .fs-tile:nth-child(2) img{transform:rotate(1.4deg)}
+  .fs-role-strip .fs-stage img:not(.fs-plain){transform:rotate(.8deg)}
+  .fs-role-strip .fs-stage img.fs-plain{transform:rotate(-2deg)}
+}
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){.fs-stage img{transition:transform .2s}.fs-tile:hover .fs-stage img{transform:rotate(0)}}
+/* 12-29 17:32, computer only: outlines in Pasero purple and green; a bento grid so tracking and Sheedy get room */
+@media (min-width:900px){
+  .fs-stage img{border-width:2px;border-color:#7658b0}
+  .fs-role-hero .fs-tile:nth-child(1) img,.fs-role-cards .fs-tile:nth-child(2) img,.fs-role-cards~.fs-role-cards .fs-tile img{border-color:#16876c}
+  .fs-role-cards .fs-stage{height:280px}
+  .fs-role-cards .fs-stage img{max-height:250px}
+  .fs-role-cards .fs-tile:nth-child(1){grid-column:span 4;order:2}
+  .fs-role-cards~.fs-role-cards .fs-tile{grid-column:span 8;order:3}
+  .fs-story>.fs-role-strip{grid-column:span 8;order:4;margin-top:0!important}
+  .fs-role-cards .fs-tile:nth-child(2){grid-column:span 4;order:5}
+  .fs-role-strip .fs-stage{height:280px;grid-template-columns:210px minmax(0,1fr);gap:20px;padding:14px}
+  .fs-role-strip .fs-stage img{max-height:250px}
+  .fs-role-strip .fs-tile figcaption b{width:100%;font-size:16px;margin:2px 0}
+}
+@media (min-width:900px){.fs-role-strip .fs-stage{flex:none}}
+@media (min-width:900px){.fs-role-strip .fs-stage{grid-template-columns:170px minmax(0,1fr);gap:14px;padding:8px}}
+/* 12-29 17:37, phones: no tinted frames either; each screenshot gets a purple or green outline (no tilt) */
+@media (max-width:899px){
+  .fs-stage{background:none!important;padding:0;gap:12px}
+  .fs-stage img{border:2px solid #7658b0;border-radius:12px;box-shadow:none}
+  .fs-stage img.fs-plain{border:0}
+  .fs-role-hero .fs-tile:nth-child(1) img,.fs-role-cards .fs-tile:nth-child(2) img,.fs-role-cards~.fs-role-cards .fs-tile img{border-color:#16876c}
+}
