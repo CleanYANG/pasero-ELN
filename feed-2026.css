@@ -256,3 +256,24 @@ a.fd-tab-link:hover{color:var(--purd)}
   .fs-stage picture{display:grid;justify-items:center;width:100%}
 }
 @media (min-width:900px){.fs-tile figcaption{min-height:40px;align-content:flex-start}}
+
+/* 12-29 17:19, computer only: one big visual (hero), then small cards, then a slim Sheedy strip. Phones keep the stacked story. */
+@media (min-width:900px){
+  .fs-story{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px 24px;align-items:start}
+  .fs-story>.fs-blk{grid-column:1/-1;margin:0}
+  .fs-role-hero{order:1}
+  .fs-role-hero .fs-stage img{max-height:340px}
+  /* the two "cards" blocks dissolve into one row of small cards */
+  .fs-story>.fs-role-cards{display:contents}
+  .fs-role-cards>.fs-head{display:none}
+  .fs-role-cards>.fs-grid{display:contents}
+  .fs-role-cards .fs-tile{grid-column:span 4;order:2}
+  .fs-role-cards .fs-stage{background:#f6f8f5!important;height:190px;flex:none;padding:14px;overflow:hidden}
+  .fs-role-cards .fs-stage img{max-height:162px;object-fit:contain}
+  .fs-role-cards .fs-tile figcaption b{width:100%;font-size:16px;margin:2px 0}
+  .fs-role-strip{order:3;margin-top:12px!important}
+  .fs-role-strip>.fs-head{display:none}
+  .fs-role-strip .fs-stage{grid-template-columns:300px minmax(0,1fr);padding:18px 28px;gap:36px}
+  .fs-role-strip .fs-stage img{max-height:190px}
+  .fs-role-strip .fs-stage img.fs-plain{mix-blend-mode:multiply;background:transparent}
+}
