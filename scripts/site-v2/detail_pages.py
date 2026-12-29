@@ -20,15 +20,18 @@ def story(p):
         out += '<section class="fs-blk">' + '<div class="fs-head">' + t(*blk["h"], tag="h2") + t(*blk["sub"], tag="p") + '</div><div class="fs-grid">'
         for tile in blk["tiles"]:
             imgs = ""
+            ZH = p.get("zh", ())
             for img in tile["imgs"]:
                 name, mobile = (img, None) if isinstance(img, str) else img
-                src = f'{A}{p["dir"]}/{name}.webp'
+                base = f'{A}{p["dir"]}/'
                 plain = ' class="fs-plain"' if name == "sheedy" else ""
+                zh = f' data-src-zh="{base}{name}.zh.webp"' if name in ZH else ""
+                alt = f'alt="{tile["title"][0]}" data-en-alt="{tile["title"][0]}" data-zh-alt="{tile["title"][1]}" data-ja-alt="{tile["title"][2]}"'
+                tag = f'<img{plain} src="{base}{name}.webp" data-src-en="{base}{name}.webp"{zh} {alt} loading="lazy">'
                 if mobile:
-                    imgs += (f'<picture><source media="(max-width:899px)" srcset="{A}{p["dir"]}/{mobile}.webp">'
-                             f'<img{plain} src="{src}" alt="{tile["title"][0]}" data-en-alt="{tile["title"][0]}" data-zh-alt="{tile["title"][1]}" data-ja-alt="{tile["title"][2]}" loading="lazy"></picture>')
-                else:
-                    imgs += f'<img{plain} src="{src}" alt="{tile["title"][0]}" data-en-alt="{tile["title"][0]}" data-zh-alt="{tile["title"][1]}" data-ja-alt="{tile["title"][2]}" loading="lazy">'
+                    mzh = f' data-srcset-zh="{base}{mobile}.zh.webp"' if mobile in ZH else ""
+                    tag = f'<picture><source media="(max-width:899px)" srcset="{base}{mobile}.webp" data-srcset-en="{base}{mobile}.webp"{mzh}>{tag}</picture>'
+                imgs += tag
             pair = " fs-pair" if tile.get("pair") else ""
             out += (f'<figure class="fs-tile fs-{tile["span"]}"><div class="fs-stage{pair}" style="background:{blk["color"]}">{imgs}</div>'
                     '<figcaption>' + t(*tile["title"], tag="b") + "".join(t(*c, cls="fs-chip") for c in tile["chips"]) + '</figcaption></figure>')
@@ -55,14 +58,14 @@ def build(p):
     nxt_href, nxt = p["next"]
     num = p["num"]
     num_html = f'<span class="fd-num-s" aria-hidden="true">{num}</span>' if num else ''
-    body = (header() + '<main class="fd-detail">'
+    body = (header() + f'<main class="fd-detail{" fd-nogallery" if p.get("story") else ""}">'
             '<div class="fd-back"><a href="features.html" aria-label="Back to features">'
             '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>'
             + t(*p["feat"], cls="fd-back-title") + '</div>'
-            '<div class="fd-media"><div class="fd-gallery"><div class="fd-slides" id="fd-slides">' + slides + '</div>'
+            + ('' if p.get("story") else '<div class="fd-media"><div class="fd-gallery"><div class="fd-slides" id="fd-slides">' + slides + '</div>'
             f'<span class="fd-count" id="fd-count">1 / {len(gal)}</span></div>'
-            '<div class="fd-thumbs">' + thumbs + '</div></div>'
-            '<div class="fd-head"><div class="fd-head-row">' + num_html + t(*p["title"], tag="h1") + '</div>'
+            '<div class="fd-thumbs">' + thumbs + '</div></div>')
+            + '<div class="fd-head"><div class="fd-head-row">' + num_html + t(*p["title"], tag="h1") + '</div>'
             + t(*p["feat"], cls="fd-feat fd-feat-l")
             + t(*p["lead"], tag="p", cls="fd-lead")
             + f'<div class="fd-chips">{chips}</div>'
@@ -87,12 +90,12 @@ def G(slot, en, zh, ja):
 
 PAGES = {
     "feature-materials.html": dict(
-        dir="materials",
+        dir="materials", zh=("freezer", "tube", "label", "sheedy", "search", "search-m", "tracking", "tracking-m"),
         story=[
             dict(h=("Put it in", "放进去", "入れる"), sub=("Freezers, boxes, one tube per cell", "冰箱、盒子、一格一管", "冷凍庫・箱・1 マス 1 本"), color="#E9F4EE", tiles=[
-                dict(span=7, imgs=["freezer"], title=("Freezers", "冰箱", "冷凍庫"),
+                dict(span=5, imgs=["freezer"], title=("Freezers", "冰箱", "冷凍庫"),
                      chips=[("Shelf by shelf, boxes by number", "冰箱分层，盒子按编号放", "段ごとに、箱は番号順"), ("Tap + on an empty spot to add a box", "空位点 + 加盒子", "空きの + で箱を追加")]),
-                dict(span=5, imgs=[("box", "box-m")], title=("Boxes", "盒子", "箱"),
+                dict(span=7, imgs=["box-m"], title=("Boxes", "盒子", "箱"),
                      chips=[("One tube per cell, cap colour at a glance", "一格一管，管盖颜色一眼认", "1 マス 1 本、キャップの色でわかる"), ("The dot marks A1", "黑点 = A1，盒子不拿反", "黒点が A1")])]),
             dict(h=("Take it out", "拿出来", "取り出す"), sub=("Each tube's label and history", "每一管的标签和历史", "1 本ごとのラベルと履歴"), color="#F1ECFA", tiles=[
                 dict(span=5, imgs=["tube"], title=("Each tube", "每一管", "1 本ごと"),

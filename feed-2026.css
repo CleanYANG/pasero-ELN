@@ -230,3 +230,14 @@ a.fd-tool:hover{border-color:#cdbfe6}
 }
 a.fd-tab-link{display:inline-flex;align-items:center;text-decoration:none}
 a.fd-tab-link:hover{color:var(--purd)}
+
+/* 12-29 17:06: story pages have no gallery; thinner frame round each screenshot */
+.fs-stage{padding:8px;border-radius:14px}
+.fs-stage img{border-radius:8px}
+.fd-nogallery .fd-head{padding-top:4px}
+@media (min-width:900px){
+  .fs-stage{padding:10px;border-radius:16px}
+  .fd-detail.fd-nogallery{min-height:0}
+  .fd-nogallery .fd-head{grid-column:1/-1;max-width:760px}
+  .fd-nogallery .fs-story{margin-top:36px}
+}
