@@ -137,3 +137,14 @@ a.fd-card:hover .fd-title{color:var(--purd)}
   .fd-bar{display:none}
   .fd-detail{padding-bottom:40px}
 }
+
+/* 12-29 14:34: phone nav to the right; much less purple on the detail page */
+@media (max-width:800px){
+  body>header.fd-header>.nav{justify-content:space-between!important}
+  body>header.fd-header .navlinks{justify-content:flex-end!important;margin-left:auto!important}
+}
+.fd-gallery{background:#f6f8f5}
+.fd-sec-media{background:none;padding:0;border-radius:0}
+.fd-sec-media img{max-height:420px;border:1px solid #e3e9e4;border-radius:12px;box-shadow:none}
+.fd-sec-draw svg{border-radius:12px}
+@media (min-width:900px){.fd-sec-media{padding:0}.fd-gallery{background:#f6f8f5}}
