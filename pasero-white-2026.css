@@ -1,0 +1,14 @@
+/* 2026-12-29: whole site on a white page; Chinese headings in regular weight (English stays bold). */
+:root,.dl-page{--dl-bg:#ffffff;--cream:#ffffff}
+html,body,body.dl-page,body>header,.dl-page>header,body>header>.nav{background:#ffffff!important}
+html[lang="zh-CN"] :is(h1,h2,h3,h4,h5,h6),
+html[lang="zh-CN"] :is(h1,h2,h3,h4,h5,h6) *,
+html[lang="zh-CN"] :is(.fd-title,.fd-tool-name,.tl-tool-card strong,.tl-tool-card .tl-tc-name,.fd-tools-h,.fd-back-title){font-weight:400!important}
+/* "More free lab tools" at the foot of every tool page: picture + name cards, same as the tools page */
+.tl-icards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.tl-icards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(min-width:1000px){.tl-icards{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}}
+.tl-icard{display:flex;flex-direction:column;background:#fff;border:1px solid #e3e9e4;border-radius:14px;overflow:hidden;color:#14241f;text-decoration:none}
+.tl-icard:hover{border-color:#cdbfe6}
+.tl-icard svg{display:block;width:100%;height:auto;max-height:110px;padding:6px 10px 0;box-sizing:border-box}
+.tl-icard .tl-tc-name{padding:6px 12px 14px;font-size:15px;line-height:1.3;font-weight:700;text-align:center}
