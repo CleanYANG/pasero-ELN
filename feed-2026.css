@@ -246,3 +246,13 @@ a.fd-tab-link:hover{color:var(--purd)}
   .fd-nogallery .fd-head>*{grid-column:1}
   .fd-nogallery .fd-head>.fd-head-cta{grid-column:2;grid-row:1/span 4;align-self:center;margin-top:0;justify-content:flex-end}
 }
+/* 12-29 17:13: frames in one row are the same height; each screenshot sits centred in its frame */
+.fs-stage{justify-items:center}
+.fs-stage img{width:auto;max-width:100%}
+@media (min-width:900px){
+  .fs-grid{align-items:stretch}
+  .fs-tile{display:flex;flex-direction:column}
+  .fs-stage{flex:1;align-content:center}
+  .fs-stage picture{display:contents}
+}
+@media (min-width:900px){.fs-tile figcaption{min-height:40px;align-content:flex-start}}
