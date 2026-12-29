@@ -17,8 +17,9 @@ styles = styles.replace('<script src="source-tag.js?v=1"></script>', '')
 styles = re.sub(r'href="(?!https?:|#|\.\./)([^"]+)"', r'href="../\1"', styles)
 header = src[src.find('<header'):src.find('</header>') + 9]
 header = re.sub(r'(href|src)="(?!https?:|#|mailto:|\.\./)([^"]+)"', r'\1="../\2"', header)
-header = header.replace('<a href="../tools/index.html">Tools</a>', '<a href="index.html" aria-current="page">Tools</a>')
-assert 'Tools</a>' in header
+# 2026-12-29: the site nav (from privacy.html) points Tools at ../tools.html; mark it as the current page here.
+header = header.replace('<a href="../tools.html">', '<a href="../tools.html" aria-current="page">', 1)
+assert 'tools.html' in header and 'fd-header' in header
 footer = src[src.find('<footer'):src.find('</footer>') + 9]
 footer = footer.replace('href="download.html"', 'href="../download.html"')
 
@@ -111,11 +112,18 @@ def card(x):
     badge = t(*SOON, tag='em') if x.get('soon') else ''
     return (f'<a class="tl-tool-card" href="{x["slug"]}.html">{badge}' + t(*n, tag='strong') + t(*b) + '</a>')
 
+sys.path.insert(0, ROOT)
+from tools_icons import ICARDS  # picture + name cards, same as /tools.html (Master mix is left out on purpose)
+
+def icard(slug):
+    c = ICARDS[slug]
+    return f'<a class="tl-icard" href="{slug}.html">{c["svg"]}' + t(*c['name'], cls='tl-tc-name') + '</a>'
+
 def more(current):
-    cards = ''.join(card(x) for x in TOOLS if x['slug'] != current)
+    cards = ''.join(icard(s) for s in ICARDS if s != current)
     return ('<section class="tl-more" aria-labelledby="more-h">' +
             t('More free lab tools', '更多免费实验工具', 'ほかの無料ツール', tag='h2', attrs=' id="more-h"') +
-            f'<div class="tl-cards">{cards}</div></section>')
+            f'<div class="tl-icards">{cards}</div></section>')
 
 def cta(shot, eyebrow, h2, p):
     return (f'<aside class="tl-cta"><div><p class="dl-eyebrow">' + t(*eyebrow) + '</p>' + t(*h2, tag='h2') + t(*p, tag='p') +
@@ -634,7 +642,10 @@ hub = ('<div class="tl-head tl-hub-hero"><p class="dl-eyebrow">' + t('Free lab t
             'Pasero 是为分子生物学做的实验记录软件：实验笔记、质粒、细胞、数据分析和组会 PPT 都在一个地方，电脑和手机都能用。',
             'Pasero は分子生物学のための実験ノートです。ノート、プラスミド、細胞、データ解析、ラボミーティングの資料をひとつに。デスクトップでもスマホでも。')) +
        '<div style="height:clamp(30px,4vw,56px)"></div>')
-page('index', ('Free lab tools — Pasero', '免费实验工具 — 雀角 Pasero', '無料の実験ツール — 雀角 Pasero'),
-     'Free lab calculators for molecular biology: molarity, dilution, master mix, ligation, DNA concentration, primer Tm, qPCR ΔΔCt and cell seeding. Runs in your browser; nothing is uploaded.',
-     hub, [])
+# 2026-12-29: the tools hub moved to /tools.html (written by scripts/site-v2/site_gen.py); tools/index.html only forwards there.
+with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf8') as f:
+    f.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Free lab tools — Pasero</title>'
+            '<link rel="canonical" href="https://pasero.app/tools.html"><meta http-equiv="refresh" content="0; url=../tools.html">'
+            '<script>location.replace("../tools.html"+location.search+location.hash)</script></head>'
+            '<body><p><a href="../tools.html">Free lab tools</a></p></body></html>')
 print('ok', len(TOOLS) + 1, 'pages')
