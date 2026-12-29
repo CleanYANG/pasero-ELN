@@ -312,3 +312,4 @@ a.fd-tab-link:hover{color:var(--purd)}
   .fs-role-strip .fs-tile figcaption b{width:100%;font-size:16px;margin:2px 0}
 }
 @media (min-width:900px){.fs-role-strip .fs-stage{flex:none}}
+@media (min-width:900px){.fs-role-strip .fs-stage{grid-template-columns:170px minmax(0,1fr);gap:14px;padding:8px}}
