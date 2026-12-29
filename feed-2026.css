@@ -169,3 +169,10 @@ a.fd-card:hover .fd-title{color:var(--purd)}
   .fd-sec:last-child{margin-bottom:8px}
   body.fd-page:has(.fd-bar){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 }
+
+/* 12-29 14:48: nav text larger but regular weight; body copy uses the note text face from the app (DM Sans + LXGW WenKai) */
+@media (max-width:800px){
+  html body>header.fd-header .navlinks a:not(.btn),
+  html body>header.fd-header .navlinks a:not(.btn) span{font-weight:400!important}
+}
+.fd-desc,.fd-lead,.fd-sec p,.fd-soon,.fd-empty,.fd-motto{font-family:'DM Sans','LXGW WenKai Lite','LXGW WenKai',sans-serif}
