@@ -283,3 +283,17 @@ a.fd-tab-link:hover{color:var(--purd)}
   .fs-role-strip .fs-stage{background:#fffaea!important}
   .fs-stage img{box-shadow:0 1px 2px rgba(20,36,31,.04),0 4px 14px rgba(20,36,31,.05)}
 }
+/* 12-29 17:26, computer only: no frames at all; each screenshot gets a thin ink outline and a slightly different tilt */
+@media (min-width:900px){
+  .fs-role-hero .fs-stage,.fs-role-cards .fs-stage,.fs-role-strip .fs-stage{background:none!important;overflow:visible}
+  .fs-stage img{border:1.5px solid #14241f;border-radius:12px;box-shadow:none}
+  .fs-stage img.fs-plain{border:0}
+  .fs-role-hero .fs-tile:nth-child(1) img{transform:rotate(-1.6deg)}
+  .fs-role-hero .fs-tile:nth-child(2) img{transform:rotate(1deg)}
+  .fs-role-cards .fs-tile img{transform:rotate(-1.2deg)}
+  .fs-role-cards~.fs-role-cards .fs-tile img{transform:rotate(-.7deg)}
+  .fs-role-cards .fs-tile:nth-child(2) img{transform:rotate(1.4deg)}
+  .fs-role-strip .fs-stage img:not(.fs-plain){transform:rotate(.8deg)}
+  .fs-role-strip .fs-stage img.fs-plain{transform:rotate(-2deg)}
+}
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){.fs-stage img{transition:transform .2s}.fs-tile:hover .fs-stage img{transform:rotate(0)}}
