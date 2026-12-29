@@ -148,3 +148,10 @@ a.fd-card:hover .fd-title{color:var(--purd)}
 .fd-sec-media img{max-height:420px;border:1px solid #e3e9e4;border-radius:12px;box-shadow:none}
 .fd-sec-draw svg{border-radius:12px}
 @media (min-width:900px){.fd-sec-media{padding:0}.fd-gallery{background:#f6f8f5}}
+
+/* 12-29 14:40: on a computer the detail page is only the gallery and the intro beside it */
+@media (min-width:900px){
+  .fd-body{display:none}
+  .fd-detail{align-items:center;min-height:calc(100vh - 120px);align-content:start}
+  .fd-media{position:static}
+}
