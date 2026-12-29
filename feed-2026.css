@@ -202,3 +202,31 @@ a.fd-tool:hover{border-color:#cdbfe6}
 .fd-tools-lead{max-width:none}
 .fd-tool-note{display:block;margin:-8px 12px 12px;text-align:center;font-size:12px;color:#7658b0}
 .fd-tool:has(.fd-tool-note) .fd-tool-name{padding-bottom:10px}
+
+/* ---------- picture story on a detail page (12-29): cropped screenshots on soft brand tints ---------- */
+.fs-story{margin-top:24px;padding:0 16px 8px}
+.fs-blk{margin:0 0 34px}
+.fs-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.fs-head h2{margin:0;font-family:inherit;font-size:21px;font-weight:500;letter-spacing:0}
+.fs-head p{margin:0;font-size:13px;color:var(--muted)}
+.fs-grid{display:grid;gap:22px}
+.fs-tile{margin:0}
+.fs-stage{border-radius:18px;padding:14px;display:grid;gap:10px;align-items:center}
+.fs-stage img{display:block;width:100%;height:auto;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(20,36,31,.05),0 6px 18px rgba(20,36,31,.06)}
+.fs-stage img.fs-plain{box-shadow:none}
+.fs-tile figcaption{margin:9px 2px 0;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.fs-tile figcaption b{font-size:14px;font-weight:500;width:100%}
+.fs-chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-family:'DM Sans','LXGW WenKai Lite','LXGW WenKai',sans-serif}
+.fs-chip::before{content:"";width:4px;height:4px;border-radius:50%;background:#9aa59f;flex:none}
+@media (min-width:900px){
+  .fs-story{grid-column:1/-1;padding:0;margin-top:56px}
+  .fs-blk{margin-bottom:48px}
+  .fs-head h2{font-size:26px}.fs-head p{font-size:14px}
+  .fs-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+  .fs-5{grid-column:span 5}.fs-7{grid-column:span 7}.fs-12{grid-column:span 12}
+  .fs-stage{border-radius:20px;padding:22px}
+  .fs-pair{grid-template-columns:1fr 1.7fr;gap:24px}
+  .fs-tile figcaption b{width:auto;margin-right:4px;font-size:15px}
+}
+a.fd-tab-link{display:inline-flex;align-items:center;text-decoration:none}
+a.fd-tab-link:hover{color:var(--purd)}

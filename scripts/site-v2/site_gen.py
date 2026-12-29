@@ -46,11 +46,11 @@ def page(title_en, desc, body, extra_js=""):
             + HEAD_STYLE +
             '<link rel="stylesheet" href="pasero-language.css?v=20261026-ja2"><link rel="stylesheet" href="pasero-mobile-nav-2026.css?v=4">'
             '<link rel="stylesheet" href="pasero-download-2026.css?v=5"><link rel="stylesheet" href="pasero-ux-2026.css?v=5"><link rel="stylesheet" href="pasero-hero-2026.css?v=5"><link rel="stylesheet" href="pasero-zh-type.css?v=4">'
-            '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-regular.css"><link rel="stylesheet" href="feed-2026.css?v=3"><link rel="stylesheet" href="pasero-white-2026.css?v=1">'
+            '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-regular.css"><link rel="stylesheet" href="feed-2026.css?v=4"><link rel="stylesheet" href="pasero-white-2026.css?v=1">'
             '<script src="source-tag.js?v=1"></script><script src="/site-analytics.js?v=3"></script><script defer src="/_vercel/insights/script.js"></script>'
             '</head><body class="dl-page fd-page" id="top">' + body + FOOTER +
             '<script src="pasero-ja.js?v=20261108-tools"></script><script src="pasero-i18n.js?v=20261108-tools"></script>'
-            '<script src="feed-2026.js?v=2" defer></script>' + extra_js + '</body></html>')
+            '<script src="feed-2026.js?v=3" defer></script>' + extra_js + '</body></html>')
 
 
 # ---------------------------------------------------------------- 推荐页
@@ -104,10 +104,13 @@ def card(n, title, feat, desc, draw, bg, alt, cats, words, href):
 def feed():
     ring = open("/home/claude/canvas/cover_ring.html").read()
     ring_svg = ring[ring.index("<svg"):ring.index("</svg>") + 6]
-    tabs = [("all", ("Recommended", "推荐", "おすすめ")), ("plasmid", ("Plasmids", "质粒", "プラスミド")),
-            ("cells", ("Cells", "细胞", "細胞")), ("figures", ("Figures", "作图", "作図")), ("meeting", ("Lab meetings", "组会", "ミーティング"))]
-    tab_html = "".join(f'<button type="button" class="fd-tab" data-cat="{k}" aria-pressed="{str(k == "all").lower()}">'
-                       f'<span data-en="{v[0]}" data-zh="{v[1]}" data-ja="{v[2]}">{v[0]}</span></button>' for k, v in tabs)
+    # 12-29: "Recommended" stays here; every other tab opens that feature's picture page.
+    tabs = [("feature-materials.html", ("Storage", "库存管理", "保管")), ("feature-pcr.html", ("Plasmids", "质粒", "プラスミド")),
+            ("feature-cells.html", ("Cells", "细胞", "細胞")), ("feature-figure.html", ("Figures", "作图", "作図")),
+            ("feature-slides.html", ("Lab meetings", "组会", "ミーティング"))]
+    tab_html = ('<button type="button" class="fd-tab" data-cat="all" aria-pressed="true">'
+                '<span data-en="Recommended" data-zh="推荐" data-ja="おすすめ">Recommended</span></button>'
+                + "".join(f'<a class="fd-tab fd-tab-link" href="{h}"><span data-en="{v[0]}" data-zh="{v[1]}" data-ja="{v[2]}">{v[0]}</span></a>' for h, v in tabs))
     cards = "".join(card(*s) for s in STEPS)
     loop = ('<a href="feature-tracking.html" class="fd-card fd-loop" id="c8" data-cats="plasmid cells" data-words="材料追踪 回到 tracking 追跡">'
             '<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 20a24 24 0 1 1-3 20"/><path d="M10 6v15h15"/></svg>'

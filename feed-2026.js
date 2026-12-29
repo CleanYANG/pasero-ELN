@@ -26,7 +26,7 @@
   var grid = document.getElementById('fd-grid');
   if (grid) {
     var items = Array.prototype.slice.call(document.querySelectorAll('[data-cats]'));
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('.fd-tab'));
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('button.fd-tab'));
     var q = document.getElementById('fd-q'), empty = document.getElementById('fd-empty');
     var cat = 'all';
     function run() {
