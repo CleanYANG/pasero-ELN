@@ -253,6 +253,6 @@ a.fd-tab-link:hover{color:var(--purd)}
   .fs-grid{align-items:stretch}
   .fs-tile{display:flex;flex-direction:column}
   .fs-stage{flex:1;align-content:center}
-  .fs-stage picture{display:contents}
+  .fs-stage picture{display:grid;justify-items:center;width:100%}
 }
 @media (min-width:900px){.fs-tile figcaption{min-height:40px;align-content:flex-start}}
