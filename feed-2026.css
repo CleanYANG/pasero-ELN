@@ -297,3 +297,18 @@ a.fd-tab-link:hover{color:var(--purd)}
   .fs-role-strip .fs-stage img.fs-plain{transform:rotate(-2deg)}
 }
 @media (min-width:900px) and (prefers-reduced-motion:no-preference){.fs-stage img{transition:transform .2s}.fs-tile:hover .fs-stage img{transform:rotate(0)}}
+/* 12-29 17:32, computer only: outlines in Pasero purple and green; a bento grid so tracking and Sheedy get room */
+@media (min-width:900px){
+  .fs-stage img{border-width:2px;border-color:#7658b0}
+  .fs-role-hero .fs-tile:nth-child(1) img,.fs-role-cards .fs-tile:nth-child(2) img,.fs-role-cards~.fs-role-cards .fs-tile img{border-color:#16876c}
+  .fs-role-cards .fs-stage{height:280px}
+  .fs-role-cards .fs-stage img{max-height:250px}
+  .fs-role-cards .fs-tile:nth-child(1){grid-column:span 4;order:2}
+  .fs-role-cards~.fs-role-cards .fs-tile{grid-column:span 8;order:3}
+  .fs-story>.fs-role-strip{grid-column:span 8;order:4;margin-top:0!important}
+  .fs-role-cards .fs-tile:nth-child(2){grid-column:span 4;order:5}
+  .fs-role-strip .fs-stage{height:280px;grid-template-columns:210px minmax(0,1fr);gap:20px;padding:14px}
+  .fs-role-strip .fs-stage img{max-height:250px}
+  .fs-role-strip .fs-tile figcaption b{width:100%;font-size:16px;margin:2px 0}
+}
+@media (min-width:900px){.fs-role-strip .fs-stage{flex:none}}
