@@ -277,3 +277,9 @@ a.fd-tab-link:hover{color:var(--purd)}
   .fs-role-strip .fs-stage img{max-height:190px}
   .fs-role-strip .fs-stage img.fs-plain{mix-blend-mode:multiply;background:transparent}
 }
+/* 12-29 17:23, computer only: frames go neutral; the only colour left is a pale cream behind Sheedy */
+@media (min-width:900px){
+  .fs-role-hero .fs-stage,.fs-role-cards .fs-stage{background:#f7f8f6!important}
+  .fs-role-strip .fs-stage{background:#fffaea!important}
+  .fs-stage img{box-shadow:0 1px 2px rgba(20,36,31,.04),0 4px 14px rgba(20,36,31,.05)}
+}
