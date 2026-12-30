@@ -23,7 +23,7 @@ def build(title, current, main, extra_js=""):
     s = HEAD.replace("{TITLE}", title) + EXTRA
     s += '<body class="dl-page fd-page" id="top">' + SG.header(current) + main
     s += ('<script src="pasero-ja.js?v=20261108-tools"></script><script src="pasero-i18n.js?v=20261108-tools"></script>'
-          '<script src="feed-2026.js?v=9" defer></script>' + extra_js + '</body></html>')
+          '<script src="feed-2026.js?v=10" defer></script>' + extra_js + '</body></html>')
     return s
 
 
