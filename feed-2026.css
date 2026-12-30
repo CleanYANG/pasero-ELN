@@ -357,3 +357,11 @@ a.fd-tab-link:hover{color:var(--purd)}
   .fd-nogallery .fs-role-strip .fs-stage picture img{width:100%}
 }
 @media (min-width:900px){.fd-nogallery .fs-role-strip .fs-tile.fs-12{height:400px}}
+/* 12-30 14:04, computer only: the page takes the app's own green-grey; screenshots lose their shadow and edges so they sit in the white card like part of it */
+@media (min-width:900px){
+  html body.fd-page:has(.fd-nogallery),html body.fd-page:has(.fd-nogallery)>header,html body.fd-page:has(.fd-nogallery)>header>.nav{background:#eef2ee!important}
+  .fd-nogallery .fs-story .fs-stage img{box-shadow:none;border-radius:0;mix-blend-mode:multiply}
+  .fd-nogallery .fs-story .fs-tile{padding:30px 32px 0}
+  .fd-nogallery .fs-big{color:#13241d}
+  .fd-nogallery .fs-story .fs-tile figcaption b{color:#4c3c78}
+}
