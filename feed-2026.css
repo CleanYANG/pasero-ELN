@@ -423,3 +423,9 @@ a.fd-tab-link:hover{color:var(--purd)}
   .fd-nogallery .fs-reveal.is-in{opacity:1;transform:none!important}
 }
 @media (min-width:900px){.fd-nogallery .fs-story .fs-role-hero+.fs-role-cards .fs-tile{justify-content:center;padding-bottom:6px}}
+/* 12-30 14:27, phone only: no outlines; each screenshot sits inside a soft card, its white blending into the card */
+@media (max-width:899px){
+  .fd-nogallery .fs-story .fs-tile{background:#eef2ee;border-radius:22px;padding:18px 16px 16px;overflow:hidden}
+  .fd-nogallery .fs-story .fs-stage img{border:0!important;border-radius:0;box-shadow:none;mix-blend-mode:multiply}
+  .fd-nogallery .fs-story .fs-tile figcaption{margin-top:14px}
+}
