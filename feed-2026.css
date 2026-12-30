@@ -429,3 +429,32 @@ a.fd-tab-link:hover{color:var(--purd)}
   .fd-nogallery .fs-story .fs-stage img{border:0!important;border-radius:0;box-shadow:none;mix-blend-mode:multiply}
   .fd-nogallery .fs-story .fs-tile figcaption{margin-top:14px}
 }
+/* 12-30 14:38: Digest and PCR page. On a computer: drawn picture story (no screenshots); on a phone the page stays as it was */
+.ps{display:none}
+.fd-pstory .fd-head{padding-top:16px}
+@media (min-width:900px){
+  .fd-pstory .fd-media{display:none}
+  .fd-pstory .fd-head{padding-top:28px}
+  .fd-pstory .ps{display:block;grid-column:1/-1;margin-top:64px}
+  .ps-big{margin:0 0 32px;text-align:center;font-family:'Space Grotesk','DM Sans',sans-serif;font-size:56px;line-height:1.12;font-weight:600;color:#13241d;letter-spacing:-.01em}
+  html[lang="zh-CN"] .ps-big,html[lang="ja"] .ps-big{font-family:'DM Sans','Noto Sans SC','PingFang SC',sans-serif;font-weight:500}
+  html[lang="ja"] .ps-big{font-size:44px}
+  .ps-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+  .ps-card{margin:0;background:#fff;border-radius:28px;padding:28px 30px 30px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+  .ps-card figcaption b{display:block;font-size:20px;font-weight:600;color:#4c3c78;margin:0 0 6px}
+  html[lang="zh-CN"] .ps-card figcaption b,html[lang="ja"] .ps-card figcaption b{font-weight:500}
+  .ps-card figcaption span{display:block;font-size:15px;line-height:1.5;color:#6b7770}
+  .ps-art{margin-top:22px}
+  .ps-art svg{display:block;width:100%;height:auto}
+  .ps-hero{grid-column:span 7;grid-row:span 2;justify-content:flex-start;padding:34px 36px 30px}
+  .ps-hero .ps-art{margin:10px auto 0;width:88%}
+  .ps-pick,.ps-mix{grid-column:span 5}
+  .ps-plate{grid-column:span 7}
+  .ps-digest{grid-column:span 5}
+  .ps-sync{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:48px;padding:34px 56px}
+  .ps-sync figcaption{flex:none;max-width:22em}
+  .ps-sync figcaption b{font-size:26px}
+  .ps-sync .ps-art{margin:0;flex:0 1 480px}
+}
+@media (min-width:900px){.ps-big.fs-reveal,.ps-card.fs-reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.ps-big.fs-reveal.is-in,.ps-card.fs-reveal.is-in{opacity:1;transform:none}}
+@media (min-width:900px){.ps-hero{justify-content:space-between}.ps-hero .ps-art{width:100%;margin:auto 0}.ps-digest{justify-content:flex-start}.ps-plate{justify-content:flex-start}}

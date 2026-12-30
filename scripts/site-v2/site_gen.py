@@ -46,11 +46,11 @@ def page(title_en, desc, body, extra_js=""):
             + HEAD_STYLE +
             '<link rel="stylesheet" href="pasero-language.css?v=20261026-ja2"><link rel="stylesheet" href="pasero-mobile-nav-2026.css?v=4">'
             '<link rel="stylesheet" href="pasero-download-2026.css?v=5"><link rel="stylesheet" href="pasero-ux-2026.css?v=5"><link rel="stylesheet" href="pasero-hero-2026.css?v=5"><link rel="stylesheet" href="pasero-zh-type.css?v=4">'
-            '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-regular.css"><link rel="stylesheet" href="feed-2026.css?v=22"><link rel="stylesheet" href="pasero-white-2026.css?v=1">'
+            '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-regular.css"><link rel="stylesheet" href="feed-2026.css?v=23"><link rel="stylesheet" href="pasero-white-2026.css?v=1">'
             '<script src="source-tag.js?v=1"></script><script src="/site-analytics.js?v=3"></script><script defer src="/_vercel/insights/script.js"></script>'
             '</head><body class="dl-page fd-page" id="top">' + body + FOOTER +
             '<script src="pasero-ja.js?v=20261108-tools"></script><script src="pasero-i18n.js?v=20261108-tools"></script>'
-            '<script src="feed-2026.js?v=6" defer></script>' + extra_js + '</body></html>')
+            '<script src="feed-2026.js?v=7" defer></script>' + extra_js + '</body></html>')
 
 
 # ---------------------------------------------------------------- 推荐页
@@ -237,7 +237,8 @@ def detail():
         else:
             fig = f'<div class="fd-sec-media fd-sec-draw">{gen.svg(media[1](), media[2], media[3], 358, 190, "display:block;width:100%;height:auto")}</div>'
         secs += f'<section class="fd-sec">{fig}<div class="fd-sec-text">' + t(*h, tag="h2") + t(*p, tag="p") + '</div></section>'
-    body = (header() + '<main class="fd-detail">'
+    import pcr_art
+    body = (header() + '<main class="fd-detail fd-nogallery fd-pstory">'
             '<div class="fd-back"><a href="features.html" aria-label="Back to features">'
             '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>'
             + t("Digest and PCR", "酶切和 PCR", "制限酵素と PCR", cls="fd-back-title") + '</div>'
@@ -253,6 +254,7 @@ def detail():
             + f'<div class="fd-chips">{chips}</div>'
             + '<div class="fd-head-cta"><a href="download.html" class="fd-cta-dl">' + t("Free download", "免费下载", "無料ダウンロード") + '</a>'
             + '<a href="feature-sequencing.html" class="fd-cta-next">' + t("Next: 3 · Sequencing →", "下一个功能：3 · 做测序 →", "次へ：3 · シーケンス →") + '</a></div></div>'
+            + pcr_art.story(t) +
             '<div class="fd-body">' + t("Feature details", "功能详情", "機能の詳細", tag="p", cls="fd-body-label") + secs + '</div>'
             '</main>'
             '<nav class="fd-bar" aria-label="Page actions">'
