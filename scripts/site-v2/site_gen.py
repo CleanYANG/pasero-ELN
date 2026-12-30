@@ -50,7 +50,7 @@ def page(title_en, desc, body, extra_js=""):
             '<script src="source-tag.js?v=1"></script><script src="/site-analytics.js?v=3"></script><script defer src="/_vercel/insights/script.js"></script>'
             '</head><body class="dl-page fd-page" id="top">' + body + FOOTER +
             '<script src="pasero-ja.js?v=20261108-tools"></script><script src="pasero-i18n.js?v=20261108-tools"></script>'
-            '<script src="feed-2026.js?v=9" defer></script>' + extra_js + '</body></html>')
+            '<script src="feed-2026.js?v=10" defer></script>' + extra_js + '</body></html>')
 
 
 # ---------------------------------------------------------------- 推荐页
@@ -107,6 +107,7 @@ def feed():
     # 12-29: "Recommended" stays here; every other tab opens that feature's picture page.
     tabs = [("feature-materials.html", ("Storage", "库存管理", "保管")), ("feature-pcr.html", ("Plasmids", "质粒", "プラスミド")),
             ("feature-cells.html", ("Cells", "细胞", "細胞")), ("feature-protocol.html", ("Protocols", "Protocol", "プロトコル")),
+            ("feature-data.html", ("Data analysis", "数据分析", "データ解析")),
             ("feature-slides.html", ("Lab meetings", "组会", "ミーティング"))]
     tab_html = ('<button type="button" class="fd-tab" data-cat="all" aria-pressed="true">'
                 '<span data-en="Recommended" data-zh="推荐" data-ja="おすすめ">Recommended</span></button>'
