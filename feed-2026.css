@@ -513,3 +513,11 @@ html[lang="zh-CN"] .ps-card figcaption span.ps-hl,html[lang="ja"] .ps-card figca
   .ps-cell .ps-digest{justify-content:flex-start}
 }
 @media (max-width:899px){.ps-line .ps-art{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-right:-18px;padding-right:18px}.ps-line .ps-art svg{width:760px;max-width:none}}
+/* 12-30 16:13, phone: a small "swipe" hint over the cards that scroll sideways; it goes away once the card has been scrolled */
+.ps-swipe{display:none}
+@media (max-width:899px){
+  .ps-swipe{display:inline-flex;align-items:center;gap:6px;margin:12px 0 -4px;padding:5px 12px;border-radius:99px;background:#fff;color:#4c3c78;font-size:13px;font-weight:600;transition:opacity .4s}
+  html[lang="zh-CN"] .ps-swipe,html[lang="ja"] .ps-swipe{font-weight:500}
+  .ps-swipe.is-done{opacity:0}
+}
+@media (max-width:899px) and (prefers-reduced-motion:no-preference){.ps-swipe svg{animation:ps-nudge 1.4s ease-in-out infinite}@keyframes ps-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}}

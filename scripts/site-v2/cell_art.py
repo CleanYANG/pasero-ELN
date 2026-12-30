@@ -145,5 +145,6 @@ def story(t, base=""):
     out = '<div class="ps ps-cell">' + t(*BIG, tag="p", cls="ps-big") + '<div class="ps-grid">'
     for cls, draw, title, lines in CARDS:
         cap = t(*title, tag="b") + "".join(t(*ln[:3], cls=ln[3] if len(ln) > 3 else "") for ln in lines)
-        out += f'<figure class="ps-card {cls}"><figcaption>{cap}</figcaption><div class="ps-art">{draw()}</div></figure>'
+        swipe = (f'<span class="ps-swipe" aria-hidden="true">' + t("Swipe", "向右滑", "右へスワイプ") + '<svg width="18" height="12" viewBox="0 0 18 12"><path d="M1 6h14M11 1.5L15.5 6L11 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>') if "ps-line" in cls else ""
+        out += f'<figure class="ps-card {cls}"><figcaption>{cap}</figcaption>{swipe}<div class="ps-art">{draw()}</div></figure>'
     return out + '</div></div>'
