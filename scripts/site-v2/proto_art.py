@@ -16,26 +16,58 @@ def _chip(x, y, name, loc):
             + tx(x + 14, y + 25, name, 17, PURD, 700) + tx(x + 26 + len(name) * 11.6, y + 25, loc, 13.5, MUTED, 500), w)
 
 
+def _tube(cx, cy, fill, level=.5, pellet=False, k=1.0):
+    """A microcentrifuge tube centred on cx, cy."""
+    w, h = 22 * k, 62 * k
+    x0, y0 = cx - w / 2, cy - h / 2
+    body = f"M{x0:.1f} {y0:.1f}H{x0 + w:.1f}V{y0 + h * .55:.1f}L{cx:.1f} {y0 + h:.1f}L{x0:.1f} {y0 + h * .55:.1f}z"
+    ly = y0 + h * (1 - level * .85)
+    liquid = f"M{x0:.1f} {ly:.1f}H{x0 + w:.1f}V{y0 + h * .55:.1f}L{cx:.1f} {y0 + h:.1f}L{x0:.1f} {y0 + h * .55:.1f}z" if ly < y0 + h * .55 else f"M{x0 + w * .2:.1f} {y0 + h * .7:.1f}H{x0 + w * .8:.1f}L{cx:.1f} {y0 + h:.1f}z"
+    out = f'<path d="{body}" fill="#fff" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><path d="{liquid}" fill="{fill}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+    if pellet:
+        out += f'<path d="M{cx - w * .22:.1f} {y0 + h * .8:.1f}H{cx + w * .22:.1f}L{cx:.1f} {y0 + h - 3:.1f}z" fill="{INK}"/>'
+    return out + f'<path d="M{x0 - 5:.1f} {y0:.1f}H{x0 + w + 5:.1f}" stroke="{INK}" stroke-width="3.5" stroke-linecap="round"/>'
+
+
+def _step_icon(k, cx, cy):
+    s = f'stroke="{INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"'
+    disc = f'<circle cx="{cx}" cy="{cy}" r="46" fill="{(LAV, MINT, LAV, MINT)[k]}"/>'
+    if k == 0:   # resuspend: a tube with a pellet
+        return disc + _tube(cx, cy + 2, LAV2, .5, pellet=True)
+    if k == 1:   # lyse and mix: a tilted tube and a turning arrow
+        return (disc + f'<g transform="rotate(-38 {cx} {cy})">{_tube(cx, cy + 2, GRNL, .6)}</g>'
+                + f'<path d="M{cx + 16} {cy - 30}a30 30 0 0 1 16 34" fill="none" stroke="{GRN}" stroke-width="3.5" stroke-linecap="round"/><path d="M{cx + 36} {cy - 6}l-3 12l-11 -6" fill="none" stroke="{GRN}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>')
+    if k == 2:   # spin: a rotor seen from above
+        out = disc + f'<circle cx="{cx}" cy="{cy}" r="30" fill="#fff" {s}/><circle cx="{cx}" cy="{cy}" r="6" fill="{INK}"/>'
+        import math
+        for i in range(6):
+            a = math.radians(i * 60)
+            out += f'<circle cx="{cx + 19 * math.cos(a):.1f}" cy="{cy + 19 * math.sin(a):.1f}" r="5.5" fill="{PUR if i % 3 == 0 else "#fff"}" stroke="{INK}" stroke-width="2.2"/>'
+        return out
+    # wash: a tube and three drops
+    return (disc + _tube(cx - 6, cy + 6, "#fff", .0, pellet=True)
+            + "".join(f'<path d="M{cx + 18 + i * 9} {cy - 30 + i * 12}c-5 7 -5 11 0 11s5 -4 0 -11z" fill="{GRN}" fill-opacity=".8"/>' for i in range(2)))
+
+
 def hero():
-    b = tx(8, 40, "", 30, INK, 700, tri=("Plasmid miniprep", "质粒小提", "プラスミド ミニプレップ"))
-    b += tx(8, 70, "", 15.5, MUTED, 500, tri=("Steps", "步骤", "手順"))
-    steps = [(("Resuspend the cell pellet", "重悬菌体", "菌体を再懸濁"), [("Tris", "BOX-002 · B3"), ("EDTA", "BOX-002 · B4")]),
-             (("Lyse, mix gently", "裂解，轻轻颠倒混匀", "溶菌、やさしく混和"), [("NaOH", "BOX-005 · A1"), ("SDS", "BOX-005 · A2")]),
-             (("Neutralise and spin", "中和，离心", "中和して遠心"), [("Potassium acetate", "BOX-005 · A4")]),
-             (("Wash the pellet", "洗沉淀", "ペレットを洗浄"), [("Ethanol", "BOX-006 · D1")])]
+    b = tx(8, 44, "", 32, INK, 700, tri=("Plasmid miniprep", "质粒小提", "プラスミド ミニプレップ"))
+    steps = [(("Resuspend", "重悬菌体", "再懸濁"), [("Tris", "BOX-002 · B3"), ("EDTA", "BOX-002 · B4")]),
+             (("Lyse", "裂解", "溶菌"), [("NaOH", "BOX-005 · A1"), ("SDS", "BOX-005 · A2")]),
+             (("Neutralise, spin", "中和，离心", "中和・遠心"), [("KOAc", "BOX-005 · A4")]),
+             (("Wash", "洗沉淀", "洗浄"), [("Ethanol", "BOX-006 · D1")])]
     for k, (text, chips) in enumerate(steps):
-        y = 104 + k * 124
-        b += f'<circle cx="30" cy="{y + 22}" r="21" fill="{PUR}"/>' + tx(30, y + 30, str(k + 1), 22, "#fff", 700, "middle")
-        b += tx(70, y + 30, "", 24, INK, 600, tri=text)
-        x = 70
+        y = 78 + k * 134
+        if k < 3:
+            b += f'<path d="M62 {y + 100}V{y + 138}" stroke="{LAV2}" stroke-width="5" stroke-linecap="round"/>'
+        b += _step_icon(k, 62, y + 50)
+        b += f'<circle cx="24" cy="{y + 14}" r="17" fill="{PUR}" stroke="#fff" stroke-width="3"/>' + tx(24, y + 21, str(k + 1), 18, "#fff", 700, "middle")
+        b += tx(136, y + 38, "", 26, INK, 600, tri=text)
+        x = 136
         for name, loc in chips:
-            c, w = _chip(x, y + 50, name, loc)
+            c, w = _chip(x, y + 56, name, loc)
             b += c
             x += w + 12
-        if k < 3:
-            b += f'<path d="M30 {y + 50}V{y + 118}" stroke="{LAV2}" stroke-width="4" stroke-linecap="round"/>'
-    b += tx(70, 604, "", 15, "#11503f", 600, tri=("It says NaOH; the library says Sodium Hydroxide. Still found.", "这里写 NaOH，库里叫 Sodium Hydroxide，照样认得。", "NaOH と書いても、ライブラリの Sodium Hydroxide に一致。"))
-    return svg(690, 620, b, "A protocol whose steps show each reagent with the box it is stored in")
+    return svg(690, 612, b, "A protocol in four pictured steps; each step shows its reagents and the box they are stored in")
 
 
 def builtin():
@@ -123,7 +155,7 @@ BIG = ("Every reagent in your protocol, and where it is.", "Protocol 里写到�
 CARDS = [
     ("ps-hero", hero, ("The protocol knows your freezer", "Protocol 认得你的库", "プロトコルがライブラリとつながる"),
      [("Matched for you, nothing to link by hand", "试剂自动对上，不用手动关联", "試薬を自動で照合、手作業のリンクは不要", "ps-hl"),
-      ("Reagents, plasmids and primers named in the text show up with their box. The reagent's own page lists the protocols that use it", "文字里写到的试剂、质粒、引物，都带着所在的盒子列出来。试剂页反过来列出哪些 Protocol 用它", "本文に出てくる試薬・プラスミド・プライマーを、箱の場所つきで表示。試薬のページには、それを使うプロトコルを一覧")]),
+      ("Reagents, plasmids and primers named in the text show up with their box. Write NaOH and it still finds Sodium Hydroxide in your library", "文字里写到的试剂、质粒、引物，都带着所在的盒子列出来。写 NaOH，也认得库里的 Sodium Hydroxide", "本文に出てくる試薬・プラスミド・プライマーを、箱の場所つきで表示。NaOH と書いても、ライブラリの Sodium Hydroxide に一致")]),
     ("ps-pick", builtin, ("31 protocols to start from", "内置 31 个常用方案", "すぐ使える 31 のプロトコル"),
      [("Common buffers, DNA, RNA and protein extraction, protein assays. Edit any of them into your own", "常用溶液配方，DNA、RNA、蛋白提取，蛋白定量。每一个都能改成自己的", "よく使うバッファー、DNA・RNA・タンパク質抽出、タンパク質定量。どれも自分用に編集できます")]),
     ("ps-mix", search, ("Search public protocols", "搜公共方案库", "公開プロトコルを検索"),
