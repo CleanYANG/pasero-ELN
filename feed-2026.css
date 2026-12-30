@@ -475,3 +475,6 @@ a.fd-tab-link:hover{color:var(--purd)}
   .ps-sync .ps-art{padding:0 6px}
 }
 @media (max-width:899px){.ps-big{text-wrap:balance}}
+/* 12-30 15:06: the one line to notice on the master mix card */
+.ps-card figcaption span.ps-hl{display:inline-block;margin:4px 0 8px;padding:5px 12px;border-radius:99px;background:#16876c;color:#fff;font-weight:600;font-size:15px;line-height:1.4}
+html[lang="zh-CN"] .ps-card figcaption span.ps-hl,html[lang="ja"] .ps-card figcaption span.ps-hl{font-weight:500}

@@ -144,7 +144,8 @@ CARDS = [  # class, drawing, title, lines
     ("pick", pick, ("Pick from the library", "从库里选", "ライブラリから選ぶ"),
      [("Templates and primers you already saved, no retyping", "模板和引物直接选库里存好的，不用再打一遍", "保存済みのテンプレートとプライマーを選ぶだけ")]),
     ("mix", mix, ("Master mix, worked out", "Master mix 算好了", "マスターミックスを計算"),
-     [("Common kits are built in; you can save your own recipe too", "内置常用试剂盒的配方，也能存自己的", "よく使うキットを内蔵、自分のレシピも保存")]),
+     [("Common kits are built in", "内置常用试剂盒的配方", "よく使うキットのレシピを内蔵", "ps-hl"),
+      ("Toyobo, Takara, NEB and Thermo, for PCR and qPCR. Save your own recipe too", "Toyobo、Takara、NEB、Thermo，PCR 和 qPCR 都有。也能存自己的配方", "Toyobo・タカラ・NEB・Thermo、PCR も qPCR も。自分のレシピも保存")]),
     ("plate", plate, ("qPCR on a 96-well plate", "qPCR 的 96 孔板", "qPCR の 96 ウェル"),
      [("Samples and genes laid out in the wells for you, NTC included", "样本和基因自动排进孔里，带 NTC", "サンプルと遺伝子を自動で配置、NTC も")]),
     ("digest", digest, ("Digest", "酶切", "制限酵素"),
@@ -158,6 +159,6 @@ def story(t):
     """The computer-only picture story. t is site_gen.t."""
     out = '<div class="ps">' + t(*BIG, tag="p", cls="ps-big") + '<div class="ps-grid">'
     for cls, draw, title, lines in CARDS:
-        cap = t(*title, tag="b") + "".join(t(*ln) for ln in lines)
+        cap = t(*title, tag="b") + "".join(t(*ln[:3], cls=ln[3] if len(ln) > 3 else "") for ln in lines)
         out += f'<figure class="ps-card ps-{cls}"><figcaption>{cap}</figcaption><div class="ps-art">{draw()}</div></figure>'
     return out + '</div></div>'
