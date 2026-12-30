@@ -35,31 +35,29 @@ def _lines(x, y, widths, gap=14, h=7, first=None):
 
 
 def hero():
-    b = ""
-    for k in range(3):  # a stack of notes
-        x, y = 14 + k * 10, 108 - k * 12
-        b += f'<rect x="{x}" y="{y}" width="150" height="190" rx="14" fill="#fff" stroke="{INK if k == 2 else "#c9d3cc"}" stroke-width="{2.5 if k == 2 else 2}"/>'
-    b += tx(50, 112, "", 12.5, MUTED, 600, tri=("Note", "笔记", "ノート")) + _lines(50, 124, (96, 78, 88), 13, 6)
-    b += _bars(56, 178, 84, 64, star=False) + _lines(50, 256, (90, 60), 12, 6)
-    b += f'<path d="M204 196H246" stroke="{GRN}" stroke-width="4" stroke-linecap="round"/><path d="M236 184l12 12l-12 12" fill="none" stroke="{GRN}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
-    sx, sy, sw, sh = 268, 62, 360, 262
-    b += f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="14" fill="#fff" stroke="{INK}" stroke-width="3"/>'
-    b += f'<path d="M{sx + 1.5} {sy + 46}V{sy + 14}a12.5 12.5 0 0 1 12.5 -12.5H{sx + sw - 14}a12.5 12.5 0 0 1 12.5 12.5V{sy + 46}z" fill="{LAV}"/>'
-    b += tx(sx + 20, sy + 31, "", 15.5, PURD, 700, tri=("Sox9 knock-down lowers Amh", "敲低 Sox9，Amh 下降", "Sox9 ノックダウンで Amh が低下"))
-    b += _bars(sx + 30, sy + 78, 150, 150)
-    b += tx(sx + 105, sy + 250, "", 11, MUTED, 500, "middle", tri=("your result, unchanged", "结果图原样放进来", "結果図はそのまま"))
-    for k, w in enumerate((126, 110, 118)):
-        yy = sy + 96 + k * 44
-        b += f'<circle cx="{sx + 212}" cy="{yy + 4}" r="4" fill="{PUR}"/>' + _lines(sx + 226, yy, (w, w - 34), 13, 7)
-    ty = 356
+    """Notes on the left, one slide on the right, nothing boxed: the card itself is the surface."""
+    from data_art import _plot
+    b = tx(10, 110, "", 22, MUTED, 600, tri=("Notes", "笔记", "ノート"))
+    for k in range(3):   # three ticked notes
+        y = 140 + k * 124
+        b += f'<rect x="10" y="{y}" width="38" height="38" rx="10" fill="{GRN}"/><path d="M19 {y + 19}l8 8l12 -15" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>'
+        b += _lines(66, y + 2, ((150, 132, 144)[k], (112, 96, 104)[k]), 24, 12, first="#c9d3cc")
+        b += f'<path d="M10 {y + 82}H222" stroke="{LINE}" stroke-width="2"/>'
+    b += f'<path d="M242 318H292" stroke="{GRN}" stroke-width="7" stroke-linecap="round"/><path d="M276 300l18 18l-18 18" fill="none" stroke="{GRN}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+    sx = 322
+    b += f'<rect x="{sx}" y="16" width="362" height="64" rx="16" fill="{LAV}"/>' + tx(sx + 20, 58, "", 22, PURD, 700, tri=("Sox9 knock-down lowers Amh", "敲低 Sox9，Amh 下降", "Sox9 ノックダウンで Amh が低下"))
+    b += _plot(sx + 12, 136, 200, 340, k=1.45)
+    for k, w in enumerate((108, 92, 100)):
+        yy = 190 + k * 104
+        b += f'<circle cx="{sx + 250}" cy="{yy + 7}" r="7" fill="{PUR}"/>' + _lines(sx + 268, yy, (w - 12, w - 40), 24, 12)
+    ty = 584
     for k in range(5):
-        x = 268 + k * 74
+        x = sx + k * 74
         on = k == 1
-        b += f'<rect x="{x}" y="{ty}" width="64" height="42" rx="7" fill="#fff" stroke="{PUR if on else "#c9d3cc"}" stroke-width="{3 if on else 1.8}"/>'
-        b += f'<rect x="{x + 7}" y="{ty + 7}" width="{30 if k else 40}" height="5" rx="2.5" fill="{LAV2 if on else LINE}"/>'
-        b += (f'<rect x="{x + 8}" y="{ty + 17}" width="20" height="18" rx="2" fill="{MINT}"/>' if k % 2 else _lines(x + 7, ty + 18, (44, 36), 8, 4)) + (_lines(x + 34, ty + 19, (22, 18), 8, 4) if k % 2 else "")
-    b += f'<rect x="14" y="356" width="112" height="42" rx="21" fill="{INK}"/>' + tx(70, 383, "", 14, "#fff", 600, "middle", tri=("Export PPTX", "导出 PPTX", "PPTX に出力"))
-    return svg(640, 412, b, "Notes turned into a slide with the result figure, and the strip of slides below")
+        b += f'<rect x="{x}" y="{ty}" width="64" height="44" rx="9" fill="{LAV if on else PAPER}"' + (f' stroke="{PUR}" stroke-width="3"' if on else "") + '/>'
+        b += f'<rect x="{x + 9}" y="{ty + 9}" width="{30 if k else 40}" height="6" rx="3" fill="{LAV2 if on else "#d3dcd6"}"/>' + _lines(x + 9, ty + 23, (44, 34), 9, 5, first="#d3dcd6")
+    b += f'<rect x="8" y="580" width="186" height="52" rx="26" fill="{INK}"/>' + tx(101, 614, "", 19, "#fff", 600, "middle", tri=("Export PPTX", "导出 PPTX", "PPTX に出力"))
+    return svg(690, 640, b, "Ticked notes turned into a slide with the result figure, and the strip of slides below")
 
 
 def kinds():
@@ -67,31 +65,28 @@ def kinds():
              (("Conference talk", "学会报告", "学会発表"), AI, True), (("Poster", "学会海报", "学会ポスター"), AI, True)]
     b = ""
     for k, (name, tag, ai) in enumerate(items):
-        y = 4 + k * 62
-        b += f'<rect x="6" y="{y}" width="408" height="54" rx="14" fill="#fff" stroke="{LINE}" stroke-width="2"/>'
-        if k == 3:   # poster: portrait
-            b += f'<rect x="30" y="{y + 7}" width="28" height="40" rx="4" fill="{PAPER}" stroke="{INK}" stroke-width="2"/><rect x="30" y="{y + 7}" width="28" height="9" rx="4" fill="{LAV2}"/>' + _lines(35, y + 22, (8, 8, 8), 7, 4) + f'<rect x="46" y="{y + 22}" width="8" height="18" rx="1.5" fill="{MINT}"/>'
-        else:
-            b += f'<rect x="20" y="{y + 10}" width="50" height="34" rx="5" fill="{PAPER}" stroke="{INK}" stroke-width="2"/><rect x="26" y="{y + 16}" width="24" height="5" rx="2.5" fill="{LAV2}"/>'
-            b += (f'<rect x="26" y="{y + 25}" width="14" height="13" rx="2" fill="{MINT}"/>' + _lines(45, y + 26, (18, 14), 7, 4)) if k != 1 else _lines(26, y + 25, (38, 32, 35), 6, 3.5)
-        b += tx(88, y + 33, "", 16, INK, 700, tri=name)
-        b += (f'<rect x="306" y="{y + 14}" width="94" height="26" rx="13" fill="{LAV}" stroke="{PUR}" stroke-width="1.5"/>' + tx(353, y + 32, "", 12.5, PURD, 600, "middle", tri=tag)) if ai else \
-             (f'<rect x="306" y="{y + 14}" width="94" height="26" rx="13" fill="{MINT}"/>' + tx(353, y + 32, "", 12.5, "#11503f", 600, "middle", tri=tag))
-    return svg(420, 248, b, "Four outputs: lab meeting without AI; journal club, conference talk and poster with AI")
+        y = 2 + k * 60
+        if k:
+            b += f'<path d="M6 {y}H414" stroke="{LINE}" stroke-width="2"/>'
+        b += tx(8, y + 38, "", 21, INK, 600, tri=name)
+        b += (f'<rect x="298" y="{y + 14}" width="114" height="34" rx="17" fill="{LAV}" stroke="{PUR}" stroke-width="2"/>' + tx(355, y + 37, "", 15, PURD, 600, "middle", tri=tag)) if ai else \
+             (f'<rect x="298" y="{y + 14}" width="114" height="34" rx="17" fill="{MINT}"/>' + tx(355, y + 37, "", 15, "#11503f", 600, "middle", tri=tag))
+    return svg(420, 244, b, "Four outputs: lab meeting without AI; journal club, conference talk and poster with AI")
 
 
 def paper():
-    b = f'<path d="M22 8H96l30 30V170a10 10 0 0 1 -10 10H22a10 10 0 0 1 -10 -10V18a10 10 0 0 1 10 -10z" fill="#fff" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M96 8V38H126" fill="none" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>'
-    b += f'<rect x="26" y="26" width="42" height="20" rx="5" fill="#c8444a"/>' + tx(47, 41, "PDF", 12, "#fff", 700, "middle")
-    b += _lines(26, 60, (84, 70, 80, 56), 13, 6) + f'<rect x="26" y="118" width="56" height="42" rx="4" fill="{MINT}"/>' + _lines(90, 124, (24, 20, 22), 11, 5)
-    b += f'<path d="M146 94H184" stroke="{GRN}" stroke-width="4" stroke-linecap="round"/><path d="M174 82l12 12l-12 12" fill="none" stroke="{GRN}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
-    for k in range(3):
-        x, y = 206 + k * 16, 52 + k * 16
-        b += f'<rect x="{x}" y="{y}" width="170" height="104" rx="10" fill="#fff" stroke="{INK if k == 2 else "#c9d3cc"}" stroke-width="{2.5 if k == 2 else 2}"/>'
-    b += f'<rect x="252" y="98" width="84" height="8" rx="4" fill="{LAV2}"/><rect x="252" y="118" width="54" height="48" rx="4" fill="{MINT}"/>' + _lines(316, 122, (56, 46, 52), 14, 6)
-    b += f'<rect x="14" y="204" width="20" height="16" rx="4" fill="none" stroke="{GRN}" stroke-width="2.4"/><path d="M18 204v-6a6 6 0 0 1 12 0v6" fill="none" stroke="{GRN}" stroke-width="2.4"/>'
-    b += tx(44, 218, "", 13.5, "#11503f", 600, tri=("Figures stay on your computer; the AI reads text only", "原图不离开电脑，AI 只读文字", "図は PC の外に出ません。AI が読むのは文字だけ"))
-    return svg(420, 230, b, "A paper turned into journal-club slides; the figures stay on the computer")
+    """A paper becomes slides. Soft shapes only, no outlines."""
+    b = f'<path d="M24 6H104l34 34V190a12 12 0 0 1 -12 12H24a12 12 0 0 1 -12 -12V18a12 12 0 0 1 12 -12z" fill="{PAPER}"/><path d="M104 6V40H138z" fill="#d3dcd6"/>'
+    b += f'<rect x="28" y="28" width="52" height="24" rx="6" fill="#c8444a"/>' + tx(54, 46, "PDF", 14, "#fff", 700, "middle")
+    b += _lines(28, 70, (92, 76, 88, 62), 16, 8, first="#c9d3cc") + f'<rect x="28" y="140" width="60" height="44" rx="6" fill="{MINT}"/>' + _lines(98, 146, (28, 22, 26), 13, 7)
+    b += f'<path d="M158 104H204" stroke="{GRN}" stroke-width="6" stroke-linecap="round"/><path d="M190 88l16 16l-16 16" fill="none" stroke="{GRN}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+    for k, col in enumerate(("#e3e9e4", "#ebf0ec")):
+        b += f'<rect x="{232 + k * 14}" y="{22 + k * 14}" width="160" height="110" rx="12" fill="{col}"/>'
+    b += f'<rect x="260" y="50" width="160" height="26" rx="10" fill="{LAV}"/><rect x="260" y="76" width="160" height="100" rx="0" fill="{PAPER}"/><path d="M260 164h160v2a10 10 0 0 1 -10 10h-140a10 10 0 0 1 -10 -10z" fill="{PAPER}"/>'
+    b += f'<rect x="272" y="58" width="84" height="10" rx="5" fill="{LAV2}"/><rect x="272" y="90" width="58" height="60" rx="6" fill="{MINT}"/>' + _lines(342, 96, (64, 52, 58), 18, 9, first="#c9d3cc")
+    b += f'<rect x="14" y="222" width="24" height="19" rx="5" fill="none" stroke="{GRN}" stroke-width="2.8"/><path d="M19 222v-7a7 7 0 0 1 14 0v7" fill="none" stroke="{GRN}" stroke-width="2.8"/>'
+    b += tx(50, 238, "", 15, "#11503f", 600, tri=("Figures stay on your computer; the AI reads text only", "原图不离开电脑，AI 只读文字", "図は PC の外に出ません。AI が読むのは文字だけ"))
+    return svg(430, 250, b, "A paper turned into journal-club slides; the figures stay on the computer")
 
 
 def locus():
@@ -157,26 +152,27 @@ def icons():
     kinds_ = ["tube", "flask", "dish", "cell", "dna", "antibody", "virus", "mito", "plate", "pipette", "mouse", "capsule"]
     b = ""
     for k, kind in enumerate(kinds_):
-        x, y = 4 + (k % 6) * 86, 4 + (k // 6) * 86
-        b += f'<rect x="{x}" y="{y}" width="76" height="76" rx="16" fill="{PAPER}" stroke="{LINE}" stroke-width="1.5"/>' + _glyph(kind, x + 38, y + 38)
-    return svg(520, 172, b, "A grid of science icons: tubes, flasks, dishes, cells, DNA, antibodies and more")
+        x, y = 44 + (k % 6) * 88, 42 + (k // 6) * 90
+        b += f'<g transform="translate({x} {y}) scale(1.42) translate({-x} {-y})">{_glyph(kind, x, y)}</g>'
+    return svg(528, 176, b, "A set of science icons: tubes, flasks, dishes, cells, DNA, antibodies and more")
 
 
 def poster():
-    b = f'<rect x="96" y="6" width="228" height="316" rx="10" fill="#fff" stroke="{INK}" stroke-width="3"/>'
-    b += f'<path d="M97.5 62V16a8.5 8.5 0 0 1 8.5 -8.5H314a8.5 8.5 0 0 1 8.5 8.5V62z" fill="{LAV}"/>'
-    b += f'<rect x="112" y="22" width="150" height="10" rx="5" fill="{PUR}"/><rect x="112" y="40" width="96" height="7" rx="3.5" fill="{LAV2}"/>'
-    cols = [108, 180, 252]
-    for k, x in enumerate(cols):
-        b += f'<rect x="{x}" y="74" width="60" height="8" rx="4" fill="{LAV2}"/>' + _lines(x, 90, (60, 52, 58, 44), 11, 5)
-    b += f'<rect x="108" y="142" width="60" height="62" rx="5" fill="{PAPER}" stroke="{LINE}" stroke-width="1.5"/>' + _bars(118, 152, 42, 42, star=False)
-    b += f'<rect x="180" y="142" width="60" height="62" rx="5" fill="{PAPER}" stroke="{LINE}" stroke-width="1.5"/>' + f'<circle cx="210" cy="173" r="19" fill="none" stroke="#a9b4ad" stroke-width="3"/><path d="{_arc(210, 173, 19, 10, 110)}" fill="none" stroke="{PUR}" stroke-width="6"/>'
-    b += f'<rect x="252" y="142" width="60" height="62" rx="5" fill="{MINT}"/>'
-    for k, x in enumerate(cols):
-        b += f'<rect x="{x}" y="218" width="60" height="8" rx="4" fill="{LAV2}"/>' + _lines(x, 234, (58, 50, 60, 40, 54), 11, 5)
-    b += f'<path d="M108 298H312" stroke="{LINE}" stroke-width="1.5"/>' + _lines(108, 306, (120,), 10, 5)
-    b += f'<path d="M72 6V322M66 6h12M66 322h12" stroke="{MUTED}" stroke-width="1.6" stroke-linecap="round"/>' + tx(56, 170, "A0", 15, MUTED, 600, "end")
-    return svg(420, 328, b, "A portrait A0 conference poster laid out in three columns")
+    """A portrait poster as a soft sheet, no outline."""
+    from data_art import _plot
+    b = f'<rect x="92" y="6" width="252" height="340" rx="12" fill="{PAPER}"/>'
+    b += f'<path d="M92 68V18a12 12 0 0 1 12 -12H332a12 12 0 0 1 12 12V68z" fill="{LAV}"/>'
+    b += f'<rect x="110" y="24" width="168" height="13" rx="6.5" fill="{PUR}"/><rect x="110" y="46" width="108" height="9" rx="4.5" fill="{LAV2}"/>'
+    cols = [108, 188, 268]
+    for x in cols:
+        b += f'<rect x="{x}" y="84" width="62" height="10" rx="5" fill="{LAV2}"/>' + _lines(x, 102, (62, 54, 60), 13, 7, first="#d3dcd6")
+    b += _plot(112, 152, 56, 62, big=False, k=1.2)
+    b += f'<circle cx="219" cy="184" r="24" fill="none" stroke="#a9b4ad" stroke-width="4"/><path d="{_arc(219, 184, 24, 10, 110)}" fill="none" stroke="{PUR}" stroke-width="8"/>'
+    b += f'<rect x="268" y="152" width="62" height="64" rx="6" fill="{MINT}"/>'
+    for x in cols:
+        b += f'<rect x="{x}" y="236" width="62" height="10" rx="5" fill="{LAV2}"/>' + _lines(x, 254, (60, 52, 62, 42, 56), 13, 7, first="#d3dcd6")
+    b += f'<path d="M64 6V346M56 6h16M56 346h16" stroke="{PUR}" stroke-width="2.6" stroke-linecap="round"/>' + tx(48, 184, "A0", 20, PURD, 700, "end")
+    return svg(420, 352, b, "A portrait A0 conference poster laid out in three columns")
 
 
 BIG = ("Slides come out of your notes. No flipping back and forth.", "幻灯片从笔记里来，不用两边来回翻。", "スライドはノートから。行ったり来たりしません。")
