@@ -458,3 +458,20 @@ a.fd-tab-link:hover{color:var(--purd)}
 }
 @media (min-width:900px){.ps-big.fs-reveal,.ps-card.fs-reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.ps-big.fs-reveal.is-in,.ps-card.fs-reveal.is-in{opacity:1;transform:none}}
 @media (min-width:900px){.ps-hero{justify-content:space-between}.ps-hero .ps-art{width:100%;margin:auto 0}.ps-digest{justify-content:flex-start}.ps-plate{justify-content:flex-start}}
+/* 12-30 15:03, phone: the Digest and PCR page uses the same drawn cards, stacked; no gallery, no screenshots */
+@media (max-width:899px){
+  .fd-pstory .fd-media,.fd-pstory .fd-body{display:none}
+  .fd-pstory .fd-head{padding-top:4px}
+  .fd-pstory .ps{display:block;padding:10px 16px 20px}
+  .ps-big{margin:6px 0 16px;font-family:'Space Grotesk','DM Sans',sans-serif;font-size:27px;line-height:1.2;font-weight:600;color:#13241d}
+  html[lang="zh-CN"] .ps-big,html[lang="ja"] .ps-big{font-family:'DM Sans','Noto Sans SC','PingFang SC',sans-serif;font-weight:500}
+  .ps-grid{display:grid;gap:14px}
+  .ps-card{margin:0;background:#eef2ee;border-radius:22px;padding:20px 18px 20px;min-width:0}
+  .ps-card figcaption b{display:block;font-size:18px;font-weight:600;color:#4c3c78;margin:0 0 4px}
+  html[lang="zh-CN"] .ps-card figcaption b,html[lang="ja"] .ps-card figcaption b{font-weight:500}
+  .ps-card figcaption span{display:block;font-size:14.5px;line-height:1.5;color:#56655d}
+  .ps-art{margin-top:16px}
+  .ps-art svg{display:block;width:100%;height:auto}
+  .ps-sync .ps-art{padding:0 6px}
+}
+@media (max-width:899px){.ps-big{text-wrap:balance}}
