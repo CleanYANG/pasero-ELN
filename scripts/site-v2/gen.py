@@ -81,6 +81,19 @@ def c_slide():
             f'<path d="M90 98V116 M74 118H106" fill="none" {S}></path>')
 
 
+def c_protocol():
+    rows = ""
+    for k in range(4):
+        y = 34 + k * 20
+        done = k < 2
+        rows += (f'<circle cx="62" cy="{y}" r="6.5" fill="{GRN if done else "#ffffff"}" {S}></circle>'
+                 + (f'<path d="M58.5 {y}l2.6 2.6l4.4 -5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>' if done else "")
+                 + f'<rect x="76" y="{y - 3}" width="{(50, 40, 46, 34)[k]}" height="6" rx="3" fill="{INK if k == 2 else "#c9d5ce"}"></rect>')
+    return (f'<rect x="44" y="14" width="92" height="108" rx="8" fill="#ffffff" {S}></rect>' + rows
+            + f'<rect x="112" y="84" width="44" height="26" rx="6" fill="{PUR}" {S}></rect>'
+            + f'<text x="134" y="101" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" font-family="DM Sans,sans-serif">A1</text>')
+
+
 def c_plasmid():
     import math
     def arc(a0, a1, r, c, w=9):

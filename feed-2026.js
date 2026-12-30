@@ -70,8 +70,13 @@
       var W = grid.clientWidth, cw = (W - gap * (cols - 1)) / cols, h = [];
       for (var k = 0; k < cols; k++) h.push(0);
       grid.classList.add('fd-masonry');
-      cards.forEach(function (c) {
+      cards.forEach(function (c, idx) {
+        // Shortest column first. But if that would put the next card to the left of this one at about the same height,
+        // swap the two columns, so that cards read left to right in number order.
         var col = h.indexOf(Math.min.apply(null, h));
+        var rest = h.slice(); rest[col] = Infinity;
+        var nextCol = rest.indexOf(Math.min.apply(null, rest));
+        if (idx < cards.length - 1 && nextCol < col && h[nextCol] - h[col] < 160) col = nextCol;
         c.style.width = cw + 'px';
         c.style.left = col * (cw + gap) + 'px';
         c.style.top = h[col] + 'px';
