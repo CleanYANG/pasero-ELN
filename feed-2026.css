@@ -395,3 +395,10 @@ a.fd-tab-link:hover{color:var(--purd)}
   .fd-nogallery .fs-story .fs-role-strip .fs-stage img.fs-plain{max-width:210px;align-self:center}
   .fd-nogallery .fs-role-strip .fs-stage picture{flex:none;width:100%}
 }
+/* 12-30 14:17, computer only: the big card shows the whole box and nothing else */
+@media (min-width:900px){
+  .fd-nogallery .fs-story .fs-role-hero .fs-tile:nth-child(2){height:auto!important;padding:44px 32px 48px}
+  .fd-nogallery .fs-story .fs-role-hero .fs-tile:nth-child(2) figcaption{display:none}
+  .fd-nogallery .fs-story .fs-role-hero .fs-tile:nth-child(2) .fs-stage{margin-top:0}
+  .fd-nogallery .fs-story .fs-role-hero .fs-tile:nth-child(2) .fs-art{width:56%}
+}

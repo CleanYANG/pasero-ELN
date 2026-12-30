@@ -36,18 +36,22 @@ def freezer():
 
 
 def box():
-    cols, rows, c, x0, y0 = 10, 5, 52, 76, 108
-    b = f'<rect x="20" y="52" width="620" height="420" rx="22" fill="{MINT}" stroke="{INK}" stroke-width="3"/>'
+    cols, rows, c, x0, y0 = 10, 10, 52, 76, 108
+    b = f'<rect x="20" y="52" width="620" height="636" rx="22" fill="{MINT}" stroke="{INK}" stroke-width="3"/>'
     b += f'<rect x="40" y="12" width="124" height="34" rx="9" fill="{PUR}"/>' + tx(102, 35, "BOX-001", 16, "#fff", 700, "middle")
     b += tx(180, 35, "F1 −20 °C · ", 15, MUTED, 500) + tx(262, 35, "", 15, MUTED, 500, tri=("shelf 1", "第 1 层", "1 段目"))
     b += f'<circle cx="52" cy="84" r="7" fill="{INK}"/>'
     for i in range(cols):
         b += tx(x0 + i * (c + 4) + c / 2, 90, str(i + 1), 13, MUTED, 600, "middle")
-    tubes = {(0, 0): (PUR, "pCAG"), (0, 1): (PUR, "pGL3"), (0, 2): (PUR, ""), (0, 4): (GRN, "293T"), (0, 5): (GRN, ""), (1, 0): ("#e0862f", "Tris"),
-             (1, 1): ("#e0862f", ""), (1, 3): ("#3d7ebf", "CMV-F"), (1, 4): ("#3d7ebf", "CMV-R"), (2, 0): (GRN, "TM3"), (2, 1): (GRN, ""), (2, 2): (GRN, ""),
-             (2, 6): (PUR, ""), (3, 2): ("#e0862f", ""), (3, 7): (PUR, "")}
+    O, B = "#e0862f", "#3d7ebf"
+    tubes = {(0, 0): (PUR, "pCAG"), (0, 1): (PUR, "pGL3"), (0, 2): (PUR, "pX330"), (0, 3): (PUR, ""), (0, 5): (GRN, "293T"), (0, 6): (GRN, ""), (0, 7): (GRN, ""),
+             (1, 0): (O, "Tris"), (1, 1): (O, "EDTA"), (1, 2): (O, ""), (1, 4): (B, "CMV-F"), (1, 5): (B, "CMV-R"), (1, 8): (PUR, ""),
+             (2, 0): (GRN, "TM3"), (2, 1): (GRN, ""), (2, 2): (GRN, ""), (2, 6): (PUR, "pUC19"), (2, 7): (PUR, ""),
+             (3, 2): (O, ""), (3, 3): (B, "M13-F"), (3, 4): (B, "M13-R"), (3, 8): (GRN, "HeLa"), (3, 9): (GRN, ""),
+             (4, 0): (PUR, ""), (4, 1): (PUR, ""), (4, 5): (O, "PBS"), (5, 3): (GRN, ""), (5, 4): (GRN, ""), (5, 7): (B, ""),
+             (6, 0): (B, "T7"), (6, 1): (B, "SP6"), (6, 6): (PUR, ""), (7, 2): (PUR, ""), (7, 8): (O, ""), (8, 0): (GRN, ""), (8, 5): (PUR, "")}
     for r in range(rows):
-        b += tx(52, y0 + r * (c + 4) + c / 2 + 5, "ABCDE"[r], 13, MUTED, 600, "middle")
+        b += tx(52, y0 + r * (c + 4) + c / 2 + 5, "ABCDEFGHIJ"[r], 13, MUTED, 600, "middle")
         for i in range(cols):
             x, y = x0 + i * (c + 4), y0 + r * (c + 4)
             sel = (r, i) == (0, 0)
@@ -56,10 +60,10 @@ def box():
                 col, name = tubes[(r, i)]
                 b += f'<circle cx="{x + c / 2}" cy="{y + c / 2}" r="20" fill="{col}"/>'
                 if name:
-                    b += tx(x + c / 2, y + c / 2 + 4, name, 10.5 if len(name) > 4 else 11.5, "#fff", 700, "middle")
+                    b += tx(x + c / 2, y + c / 2 + 4, name, 10 if len(name) > 4 else 11.5, "#fff", 700, "middle")
             else:
                 b += f'<circle cx="{x + c / 2}" cy="{y + c / 2}" r="12" fill="{MINT}"/>'
-    return svg(660, 440, b, "A freezer box: one tube per cell, cap colours by kind")
+    return svg(660, 700, b, "A whole freezer box of 100 cells: one tube per cell, cap colours by kind")
 
 
 def tracking():
