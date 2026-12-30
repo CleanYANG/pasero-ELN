@@ -66,8 +66,27 @@ def box():
     return svg(660, 700, b, "A whole freezer box of 100 cells: one tube per cell, cap colours by kind")
 
 
+def _ic(kind, x, y):
+    """A 48px picture for one kind of material, top-left at x,y."""
+    if kind == "plasmid":
+        return (f'<rect x="{x}" y="{y}" width="48" height="48" rx="12" fill="{LAV}"/>'
+                f'<circle cx="{x + 24}" cy="{y + 24}" r="14" fill="none" stroke="{PUR}" stroke-width="3.5"/>'
+                f'<path d="M{x + 24} {y + 10}a14 14 0 0 1 13.3 9.7" fill="none" stroke="{GRN}" stroke-width="7" stroke-linecap="butt"/>'
+                f'<path d="M{x + 12} {y + 31}l-4 -1" stroke="{PURD}" stroke-width="3" stroke-linecap="round"/>')
+    if kind == "cell":
+        return (f'<rect x="{x}" y="{y}" width="48" height="48" rx="12" fill="{MINT}"/>'
+                f'<path d="M{x + 9} {y + 26}c-2 -9 6 -17 15 -16c9 0 17 5 16 14c0 9 -8 15 -17 15c-7 0 -13 -5 -14 -13z" fill="#fff" stroke="{GRN}" stroke-width="3" stroke-linejoin="round"/>'
+                f'<circle cx="{x + 26}" cy="{y + 25}" r="6" fill="{GRN}"/><circle cx="{x + 16}" cy="{y + 21}" r="1.8" fill="{GRNL}"/><circle cx="{x + 19}" cy="{y + 32}" r="1.8" fill="{GRNL}"/>')
+    return (f'<rect x="{x}" y="{y}" width="48" height="48" rx="12" fill="#e4eef8"/>'
+            f'<path d="M{x + 9} {y + 20}H{x + 39}" stroke="#3d7ebf" stroke-width="3.5" stroke-linecap="round"/>'
+            f'<path d="M{x + 39} {y + 20}l-7 -6" stroke="#3d7ebf" stroke-width="3.5" stroke-linecap="round"/>'
+            f'<path d="M{x + 14} {y + 20}v9M{x + 21} {y + 20}v9M{x + 28} {y + 20}v9M{x + 35} {y + 20}v9" stroke="#3d7ebf" stroke-width="2.5" stroke-linecap="round"/>'
+            f'<path d="M{x + 9} {y + 33}H{x + 39}" stroke="#b9cfe6" stroke-width="3.5" stroke-linecap="round"/>')
+
+
+
 def tracking():
-    W, left, cw, top, rh = 1040, 250, 98, 64, 92
+    W, left, cw, top, rh = 1040, 258, 97, 64, 92
     days = ["25", "26", "27", "28", ("Today", "今天", "今日"), "30", "31", "01/01"]
     b = f'<rect x="10" y="10" width="{W - 20}" height="420" rx="18" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
     b += f'<rect x="{left + 4 * cw}" y="{top}" width="{cw}" height="366" fill="{LAV}"/>'
@@ -76,15 +95,15 @@ def tracking():
         x = left + k * cw + cw / 2
         b += tx(x, 46, "", 14, PURD, 700, "middle", tri=d) if isinstance(d, tuple) else tx(x, 46, d, 14, MUTED, 500, "middle")
     b += f'<path d="M10 {top}H{W - 10}" stroke="{INK}" stroke-width="2"/><path d="M{left} {top}V430" stroke="#dfe7e1" stroke-width="1.5"/>'
-    rows = [(("Plasmid", "质粒", "プラスミド"), "let-7b/c-gRNA", [(1, GRN, ("Transform", "转化", "形質転換")), (3, GRN, ("Miniprep", "提质粒", "ミニプレップ")), (4, PUR, ("Sanger", "测序", "シーケンス"))]),
-            (("Cell", "细胞", "細胞"), "293T / HEK293T", [(0, PUR, ("Thaw", "复苏", "融解")), (2, PUR, ("Passage", "传代", "継代")), (4, GRN, ("Transfect", "转染", "導入")), (6, None, ("Passage", "传代", "継代"))]),
-            (("Cell", "细胞", "細胞"), "TM3", [(1, PUR, ("Passage", "传代", "継代")), (3, PUR, ("Freeze", "冻存", "凍結"))]),
-            (("Primer", "引物", "プライマー"), "CMV-F", [(2, GRN, ("PCR", "PCR", "PCR")), (4, PUR, ("Sanger", "测序", "シーケンス"))])]
-    for r, (kind, name, events) in enumerate(rows):
+    rows = [("plasmid", ("Plasmid", "质粒", "プラスミド"), "let-7b/c-gRNA", [(1, GRN, ("Transform", "转化", "形質転換")), (3, GRN, ("Miniprep", "提质粒", "ミニプレップ")), (4, PUR, ("Sanger", "测序", "シーケンス"))]),
+            ("cell", ("Cell", "细胞", "細胞"), "293T / HEK293T", [(0, PUR, ("Thaw", "复苏", "融解")), (2, PUR, ("Passage", "传代", "継代")), (4, GRN, ("Transfect", "转染", "導入")), (6, None, ("Passage", "传代", "継代"))]),
+            ("cell", ("Cell", "细胞", "細胞"), "TM3", [(1, PUR, ("Passage", "传代", "継代")), (3, PUR, ("Freeze", "冻存", "凍結"))]),
+            ("primer", ("Primer", "引物", "プライマー"), "CMV-F", [(2, GRN, ("PCR", "PCR", "PCR")), (4, PUR, ("Sanger", "测序", "シーケンス"))])]
+    for r, (pic, kind, name, events) in enumerate(rows):
         y = top + r * rh
         if r:
             b += f'<path d="M10 {y}H{W - 10}" stroke="#dfe7e1" stroke-width="1.5"/>'
-        b += tx(34, y + 34, "", 12.5, MUTED, 500, tri=kind) + tx(34, y + 58, name, 18, INK, 700)
+        b += _ic(pic, 30, y + 22) + tx(92, y + 38, "", 12.5, MUTED, 500, tri=kind) + tx(92, y + 60, name, 17, INK, 700)
         xs = [left + d * cw + cw / 2 for d, _, _ in events]
         b += f'<path d="M{xs[0]} {y + 46}H{xs[-1]}" stroke="#c9d8cf" stroke-width="2.5"/>'
         for (d, col, lab), x in zip(events, xs):
