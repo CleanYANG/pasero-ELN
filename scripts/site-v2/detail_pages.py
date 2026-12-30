@@ -5,6 +5,7 @@ import gen
 import site_gen as SG
 import tools_gen as TG
 import story_art as ART
+import seq_art as SEQ
 from site_gen import t, header, page, shot_img
 from gen import c_box, c_seq, c_plate, c_bars, c_slide, c_plasmid, c_bench, LAV, MINT
 
@@ -62,11 +63,11 @@ def build(p):
     nxt_href, nxt = p["next"]
     num = p["num"]
     num_html = f'<span class="fd-num-s" aria-hidden="true">{num}</span>' if num else ''
-    body = (header() + f'<main class="fd-detail{" fd-nogallery" if p.get("story") else ""}{" fd-pstory" if p.get("drawn") else ""}">'
+    body = (header() + f'<main class="fd-detail{" fd-nogallery" if p.get("story") or p.get("drawn") else ""}{" fd-pstory" if p.get("drawn") else ""}">'
             '<div class="fd-back"><a href="features.html" aria-label="Back to features">'
             '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>'
             + t(*p["feat"], cls="fd-back-title") + '</div>'
-            + ('' if p.get("story") else '<div class="fd-media"><div class="fd-gallery"><div class="fd-slides" id="fd-slides">' + slides + '</div>'
+            + ('' if p.get("story") or p.get("drawn") else '<div class="fd-media"><div class="fd-gallery"><div class="fd-slides" id="fd-slides">' + slides + '</div>'
             f'<span class="fd-count" id="fd-count">1 / {len(gal)}</span></div>'
             '<div class="fd-thumbs">' + thumbs + '</div></div>')
             + '<div class="fd-head"><div class="fd-head-row">' + num_html + t(*p["title"], tag="h1") + '</div>'
@@ -76,7 +77,7 @@ def build(p):
             + '<div class="fd-head-cta"><a href="download.html" class="fd-cta-dl">' + t("Free download", "免费下载", "無料ダウンロード") + '</a>'
             + f'<a href="{nxt_href}" class="fd-cta-next">'
             + t("Next: " + nxt[0] + " →", "下一个功能：" + nxt[1] + " →", "次へ：" + nxt[2] + " →") + '</a></div></div>'
-            + (ART.mat_story(t, f'{A}{p["dir"]}/') if p.get("drawn") else story(p) if p.get("story") else
+            + (p["drawn"](t, f'{A}{p.get("dir", "")}/') if p.get("drawn") else story(p) if p.get("story") else
                '<div class="fd-body">' + t("Feature details", "功能详情", "機能の詳細", tag="p", cls="fd-body-label") + secs + '</div>')
             + '</main>'
             '<nav class="fd-bar" aria-label="Page actions">'
@@ -94,7 +95,7 @@ def G(slot, en, zh, ja):
 
 PAGES = {
     "feature-materials.html": dict(
-        dir="materials", drawn=True, zh=("freezer", "tube", "label", "sheedy", "search", "search-m", "tracking", "tracking-m"), ja=("tube", "label", "tracking", "tracking-m"),
+        dir="materials", drawn=ART.mat_story, zh=("freezer", "tube", "label", "sheedy", "search", "search-m", "tracking", "tracking-m"), ja=("tube", "label", "tracking", "tracking-m"),
         story=[
             dict(big=("Every tube has a place.", "每一管，都有位置。", "すべてのチューブに、場所を。"), h=("Put it in", "放进去", "入れる"), sub=("Freezers, boxes, one tube per cell", "冰箱、盒子、一格一管", "冷凍庫・箱・1 マス 1 本"), color="#E9F4EE", role="hero", tiles=[
                 dict(span=5, imgs=["freezer"], art=ART.freezer, title=("Freezers", "冰箱", "冷凍庫"),
@@ -147,6 +148,7 @@ PAGES = {
         next=("feature-pcr.html", ("2 · Digest and PCR", "2 · 做酶切跑PCR", "2 · 制限酵素と PCR"))),
 
     "feature-sequencing.html": dict(
+        drawn=SEQ.story,
         num=3, title=("Check your sequencing", "做测序", "シーケンスを確かめる"),
         feat=("Sanger alignment", "测序比对", "サンガー比較"),
         lead=("Drop in an .ab1 file and compare it with your plasmid base by base: peaks, differences and identity in one view.",
