@@ -22,15 +22,16 @@ def story(p):
         for tile in blk["tiles"]:
             imgs = ""
             ZH = p.get("zh", ())
+            JA = p.get("ja", ())
             for img in tile["imgs"]:
                 name, mobile = (img, None) if isinstance(img, str) else img
                 base = f'{A}{p["dir"]}/'
                 plain = ' class="fs-plain"' if name == "sheedy" else ""
-                zh = f' data-src-zh="{base}{name}.zh.webp"' if name in ZH else ""
+                zh = (f' data-src-zh="{base}{name}.zh.webp"' if name in ZH else "") + (f' data-src-ja="{base}{name}.ja.webp"' if name in JA else "")
                 alt = f'alt="{tile["title"][0]}" data-en-alt="{tile["title"][0]}" data-zh-alt="{tile["title"][1]}" data-ja-alt="{tile["title"][2]}"'
                 tag = f'<img{plain} src="{base}{name}.webp" data-src-en="{base}{name}.webp"{zh} {alt} loading="lazy">'
                 if mobile:
-                    mzh = f' data-srcset-zh="{base}{mobile}.zh.webp"' if mobile in ZH else ""
+                    mzh = (f' data-srcset-zh="{base}{mobile}.zh.webp"' if mobile in ZH else "") + (f' data-srcset-ja="{base}{mobile}.ja.webp"' if mobile in JA else "")
                     tag = f'<picture><source media="(max-width:899px)" srcset="{base}{mobile}.webp" data-srcset-en="{base}{mobile}.webp"{mzh}>{tag}</picture>'
                 imgs += tag
             if tile.get("art"):  # computer only: our own drawing instead of the screenshot (CSS swaps them)
@@ -93,7 +94,7 @@ def G(slot, en, zh, ja):
 
 PAGES = {
     "feature-materials.html": dict(
-        dir="materials", zh=("freezer", "tube", "label", "sheedy", "search", "search-m", "tracking", "tracking-m"),
+        dir="materials", zh=("freezer", "tube", "label", "sheedy", "search", "search-m", "tracking", "tracking-m"), ja=("tube", "label", "tracking", "tracking-m"),
         story=[
             dict(big=("Every tube has a place.", "每一管，都有位置。", "すべてのチューブに、場所を。"), h=("Put it in", "放进去", "入れる"), sub=("Freezers, boxes, one tube per cell", "冰箱、盒子、一格一管", "冷凍庫・箱・1 マス 1 本"), color="#E9F4EE", role="hero", tiles=[
                 dict(span=5, imgs=["freezer"], art=ART.freezer, title=("Freezers", "冰箱", "冷凍庫"),

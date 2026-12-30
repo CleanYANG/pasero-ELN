@@ -12,11 +12,11 @@
     document.querySelectorAll('[data-en-alt]').forEach(function (el) { el.alt = el.getAttribute('data-' + l + '-alt') || el.getAttribute('data-en-alt'); });
     document.querySelectorAll('[data-en-label]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-' + l + '-label') || el.getAttribute('data-en-label')); });
     document.querySelectorAll('img[data-src-en]').forEach(function (el) {
-      var src = (l === 'zh' && el.getAttribute('data-src-zh')) || el.getAttribute('data-src-en');
+      var src = (l === 'zh' && el.getAttribute('data-src-zh')) || (l === 'ja' && el.getAttribute('data-src-ja')) || el.getAttribute('data-src-en');
       if (el.getAttribute('src') !== src) el.src = src;
     });
     document.querySelectorAll('source[data-srcset-en]').forEach(function (el) {
-      var src = (l === 'zh' && el.getAttribute('data-srcset-zh')) || el.getAttribute('data-srcset-en');
+      var src = (l === 'zh' && el.getAttribute('data-srcset-zh')) || (l === 'ja' && el.getAttribute('data-srcset-ja')) || el.getAttribute('data-srcset-en');
       if (el.getAttribute('srcset') !== src) el.srcset = src;
     });
     document.querySelectorAll('img[data-shot]').forEach(function (el) {
