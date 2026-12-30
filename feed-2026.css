@@ -500,3 +500,6 @@ html[lang="zh-CN"] .ps-card figcaption span.ps-hl,html[lang="ja"] .ps-card figca
   .ps-mat .ps-sheedy{width:230px;margin:0 auto 6px}
 }
 @media (max-width:899px){.ps-mat .ps-track .ps-art{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-right:-18px;padding-right:18px}.ps-mat .ps-track .ps-art svg{width:640px;max-width:none}}
+/* 12-30 15:28: Sequencing page, drawn; the main picture needs no extra width limit */
+@media (min-width:900px){.ps-hero .ps-art{max-width:100%}}
+@media (min-width:900px){.ps-big{text-wrap:balance}}
