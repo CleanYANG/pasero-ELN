@@ -429,3 +429,74 @@ a.fd-tab-link:hover{color:var(--purd)}
   .fd-nogallery .fs-story .fs-stage img{border:0!important;border-radius:0;box-shadow:none;mix-blend-mode:multiply}
   .fd-nogallery .fs-story .fs-tile figcaption{margin-top:14px}
 }
+/* 12-30 14:38: Digest and PCR page. On a computer: drawn picture story (no screenshots); on a phone the page stays as it was */
+.ps{display:none}
+.fd-pstory .fd-head{padding-top:16px}
+@media (min-width:900px){
+  .fd-pstory .fd-media{display:none}
+  .fd-pstory .fd-head{padding-top:28px}
+  .fd-pstory .ps{display:block;grid-column:1/-1;margin-top:64px}
+  .ps-big{margin:0 0 32px;text-align:center;font-family:'Space Grotesk','DM Sans',sans-serif;font-size:56px;line-height:1.12;font-weight:600;color:#13241d;letter-spacing:-.01em}
+  html[lang="zh-CN"] .ps-big,html[lang="ja"] .ps-big{font-family:'DM Sans','Noto Sans SC','PingFang SC',sans-serif;font-weight:500}
+  html[lang="ja"] .ps-big{font-size:44px}
+  .ps-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+  .ps-card{margin:0;background:#fff;border-radius:28px;padding:28px 30px 30px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+  .ps-card figcaption b{display:block;font-size:20px;font-weight:600;color:#4c3c78;margin:0 0 6px}
+  html[lang="zh-CN"] .ps-card figcaption b,html[lang="ja"] .ps-card figcaption b{font-weight:500}
+  .ps-card figcaption span{display:block;font-size:15px;line-height:1.5;color:#6b7770}
+  .ps-art{margin-top:22px}
+  .ps-art svg{display:block;width:100%;height:auto}
+  .ps-hero{grid-column:span 7;grid-row:span 2;justify-content:flex-start;padding:34px 36px 30px}
+  .ps-hero .ps-art{margin:10px auto 0;width:88%}
+  .ps-pick,.ps-mix{grid-column:span 5}
+  .ps-plate{grid-column:span 7}
+  .ps-digest{grid-column:span 5}
+  .ps-sync{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:48px;padding:34px 56px}
+  .ps-sync figcaption{flex:none;max-width:22em}
+  .ps-sync figcaption b{font-size:26px}
+  .ps-sync .ps-art{margin:0;flex:0 1 480px}
+}
+@media (min-width:900px){.ps-big.fs-reveal,.ps-card.fs-reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.ps-big.fs-reveal.is-in,.ps-card.fs-reveal.is-in{opacity:1;transform:none}}
+@media (min-width:900px){.ps-hero{justify-content:space-between}.ps-hero .ps-art{width:100%;margin:auto 0}.ps-digest{justify-content:flex-start}.ps-plate{justify-content:flex-start}}
+/* 12-30 15:03, phone: the Digest and PCR page uses the same drawn cards, stacked; no gallery, no screenshots */
+@media (max-width:899px){
+  .fd-pstory .fd-media,.fd-pstory .fd-body{display:none}
+  .fd-pstory .fd-head{padding-top:4px}
+  .fd-pstory .ps{display:block;padding:10px 16px 20px}
+  .ps-big{margin:6px 0 16px;font-family:'Space Grotesk','DM Sans',sans-serif;font-size:27px;line-height:1.2;font-weight:600;color:#13241d}
+  html[lang="zh-CN"] .ps-big,html[lang="ja"] .ps-big{font-family:'DM Sans','Noto Sans SC','PingFang SC',sans-serif;font-weight:500}
+  .ps-grid{display:grid;gap:14px}
+  .ps-card{margin:0;background:#eef2ee;border-radius:22px;padding:20px 18px 20px;min-width:0}
+  .ps-card figcaption b{display:block;font-size:18px;font-weight:600;color:#4c3c78;margin:0 0 4px}
+  html[lang="zh-CN"] .ps-card figcaption b,html[lang="ja"] .ps-card figcaption b{font-weight:500}
+  .ps-card figcaption span{display:block;font-size:14.5px;line-height:1.5;color:#56655d}
+  .ps-art{margin-top:16px}
+  .ps-art svg{display:block;width:100%;height:auto}
+  .ps-sync .ps-art{padding:0 6px}
+}
+@media (max-width:899px){.ps-big{text-wrap:balance}}
+/* 12-30 15:06: the one line to notice on the master mix card */
+.ps-card figcaption span.ps-hl{display:inline-block;margin:4px 0 8px;padding:5px 12px;border-radius:99px;background:#16876c;color:#fff;font-weight:600;font-size:15px;line-height:1.4}
+html[lang="zh-CN"] .ps-card figcaption span.ps-hl,html[lang="ja"] .ps-card figcaption span.ps-hl{font-weight:500}
+/* 12-30 15:13: the materials page, all drawn, same cards as Digest and PCR */
+.ps-sheedy{display:block;max-width:100%;mix-blend-mode:multiply}
+@media (min-width:900px){
+  .ps-mat .ps-box{grid-column:span 8;grid-row:span 2;padding:34px 34px 38px}
+  .ps-mat .ps-box .ps-art{margin:0}
+  .ps-mat .ps-side{grid-column:span 4}
+  .ps-mat .ps-wide{grid-column:1/-1}
+  .ps-mat .ps-ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:48px;align-items:center;padding:34px 48px}
+  .ps-mat .ps-ask figcaption{grid-column:1;align-self:end}
+  .ps-mat .ps-ask figcaption b{font-size:26px}
+  .ps-mat .ps-ask .ps-art{display:contents}
+  .ps-mat .ps-ask .ps-sheedy{grid-column:1;align-self:start;width:300px;margin-top:10px}
+  .ps-mat .ps-ask .ps-answer{grid-column:2;grid-row:1/span 2}
+  .ps-mat .ps-track figcaption b{font-size:26px}
+  .ps-mat .ps-track{padding:34px 36px}
+}
+@media (max-width:899px){
+  .ps-mat .ps-box{padding:14px}
+  .ps-mat .ps-box .ps-art{margin:0}
+  .ps-mat .ps-sheedy{width:230px;margin:0 auto 6px}
+}
+@media (max-width:899px){.ps-mat .ps-track .ps-art{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-right:-18px;padding-right:18px}.ps-mat .ps-track .ps-art svg{width:640px;max-width:none}}

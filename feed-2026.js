@@ -130,7 +130,7 @@
   try{
     if(!window.IntersectionObserver||!window.matchMedia)return;
     if(!matchMedia('(min-width:900px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-    var els=document.querySelectorAll('.fd-nogallery .fs-role-hero .fs-big,.fd-nogallery .fs-story .fs-tile');
+    var els=document.querySelectorAll('.fd-nogallery .fs-role-hero .fs-big,.fd-nogallery .fs-story .fs-tile,.ps-big,.ps-card');
     if(!els.length)return;
     var io=new IntersectionObserver(function(list){
       list.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});
