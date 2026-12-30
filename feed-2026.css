@@ -503,3 +503,13 @@ html[lang="zh-CN"] .ps-card figcaption span.ps-hl,html[lang="ja"] .ps-card figca
 /* 12-30 15:28: Sequencing page, drawn; the main picture needs no extra width limit */
 @media (min-width:900px){.ps-hero .ps-art{max-width:100%}}
 @media (min-width:900px){.ps-big{text-wrap:balance}}
+/* 12-30 15:53: Cells page, drawn */
+@media (min-width:900px){
+  .ps-wide{grid-column:1/-1}
+  .ps-line{padding:34px 36px 30px}
+  .ps-line figcaption b,.ps-both figcaption b{font-size:24px}
+  .ps-both{justify-content:flex-start}
+  .ps-both .ps-art{margin:auto 0;padding:10px 20px 0}
+  .ps-cell .ps-digest{justify-content:flex-start}
+}
+@media (max-width:899px){.ps-line .ps-art{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-right:-18px;padding-right:18px}.ps-line .ps-art svg{width:760px;max-width:none}}
