@@ -539,3 +539,5 @@ html[lang="zh-CN"] .ps-card figcaption span.ps-ai,html[lang="ja"] .ps-card figca
   .ps-data .ps-plate .ps-art{margin:auto 0}
   .ps-data .ps-digest,.ps-data .ps-plate{justify-content:flex-start}
 }
+/* 12-30 18:21: Data page redone with five cards, one thing in each */
+@media (min-width:900px){.ps-data .ps-hero .ps-art{width:92%;margin:auto}.ps-data .ps-digest .ps-art{width:88%;margin:auto}}
