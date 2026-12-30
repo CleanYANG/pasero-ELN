@@ -46,7 +46,7 @@ def page(title_en, desc, body, extra_js=""):
             + HEAD_STYLE +
             '<link rel="stylesheet" href="pasero-language.css?v=20261026-ja2"><link rel="stylesheet" href="pasero-mobile-nav-2026.css?v=4">'
             '<link rel="stylesheet" href="pasero-download-2026.css?v=5"><link rel="stylesheet" href="pasero-ux-2026.css?v=5"><link rel="stylesheet" href="pasero-hero-2026.css?v=5"><link rel="stylesheet" href="pasero-zh-type.css?v=4">'
-            '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-regular.css"><link rel="stylesheet" href="feed-2026.css?v=29"><link rel="stylesheet" href="pasero-white-2026.css?v=1">'
+            '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-regular.css"><link rel="stylesheet" href="feed-2026.css?v=30"><link rel="stylesheet" href="pasero-white-2026.css?v=1">'
             '<script src="source-tag.js?v=1"></script><script src="/site-analytics.js?v=3"></script><script defer src="/_vercel/insights/script.js"></script>'
             '</head><body class="dl-page fd-page" id="top">' + body + FOOTER +
             '<script src="pasero-ja.js?v=20261108-tools"></script><script src="pasero-i18n.js?v=20261108-tools"></script>'
@@ -72,18 +72,18 @@ STEPS = [
      ("Passages and freezes are logged. Transfection mixes are worked out.", "传代、冻存有记录，转染配料算好", "継代と凍結を記録。トランスフェクションの配合も計算。"),
      c_plate, MINT, ("A 24-well plate with 6 wells selected", "24 孔板，6 个孔选中", "6 ウェルを選んだ 24 ウェルプレート"),
      "cells", "细胞 传代 冻存 转染 cell passage freeze transfection 細胞 継代", "feature-cells.html"),
-    (5, ("Analyse your data", "收集细胞处理数据", "データを解析"), ("Data analysis", "数据分析", "データ解析"),
-     ("Paste a table and get a figure, with the statistics written out.", "贴上表格就出图，统计方法也写好", "表を貼るだけで図に。統計手法も書き出し。"),
-     c_bars, LAV, ("A bar chart with error bars and a significance star", "带误差线和显著性星号的柱状图", "エラーバーと有意差の星が付いた棒グラフ"),
-     "cells figures meeting", "数据 出图 统计 qpcr 柱状图 data chart statistics データ 統計", "feature-data.html"),
-    (6, ("Lab-meeting slides", "做组会ppt", "ラボミーティングのスライド"), ("Slides", "幻灯片", "スライド"),
-     ("Tick a few notes and the results lay themselves out as a PPT.", "勾几条笔记，结果自动排成 PPT", "ノートを選ぶと、結果が PPT に並びます。"),
-     c_slide, MINT, ("A slide with a bar chart", "一张放着柱状图的幻灯片", "棒グラフの入ったスライド"),
-     "meeting", "组会 ppt 幻灯片 汇报 slides meeting スライド", "feature-slides.html"),
-    (7, ("Figures and papers", "做机制图，写论文", "模式図と論文"), ("Figure canvas", "作图画布", "作図キャンバス"),
+    (5, ("Figures and papers", "做机制图，写论文", "模式図と論文"), ("Figure canvas", "作图画布", "作図キャンバス"),
      ("Plasmid maps, gene maps and icons, put together in one figure.", "质粒图、基因图和图标，拼成一张图", "プラスミド図、遺伝子図、アイコンを 1 枚に。"),
      c_plasmid, LAV, ("A plasmid map with four parts", "一张质粒图，四段元件", "4 つの要素があるプラスミド図"),
      "plasmid figures", "作图 机制图 质粒图 论文 figure map paper 作図 論文", "feature-figure.html"),
+    (6, ("Analyse your data", "收集细胞处理数据", "データを解析"), ("Data analysis", "数据分析", "データ解析"),
+     ("Paste a table and get a figure, with the statistics written out.", "贴上表格就出图，统计方法也写好", "表を貼るだけで図に。統計手法も書き出し。"),
+     c_bars, LAV, ("A bar chart with error bars and a significance star", "带误差线和显著性星号的柱状图", "エラーバーと有意差の星が付いた棒グラフ"),
+     "cells figures meeting", "数据 出图 统计 qpcr 柱状图 data chart statistics データ 統計", "feature-data.html"),
+    (7, ("Lab-meeting slides", "做组会ppt", "ラボミーティングのスライド"), ("Slides", "幻灯片", "スライド"),
+     ("Tick a few notes for slides. Posters and journal clubs with AI, figures drawn in the same place.", "勾几条笔记排成 PPT；海报、读论文交给 AI，插图一起画", "ノートを選んでスライドに。ポスターや論文紹介は AI で、図も同じ場所で。"),
+     c_slide, MINT, ("A slide with a bar chart", "一张放着柱状图的幻灯片", "棒グラフの入ったスライド"),
+     "meeting", "组会 ppt 幻灯片 汇报 slides meeting スライド", "feature-slides.html"),
 ]
 
 

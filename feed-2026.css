@@ -521,3 +521,14 @@ html[lang="zh-CN"] .ps-card figcaption span.ps-hl,html[lang="ja"] .ps-card figca
   .ps-swipe.is-done{opacity:0}
 }
 @media (max-width:899px) and (prefers-reduced-motion:no-preference){.ps-swipe svg{animation:ps-nudge 1.4s ease-in-out infinite}@keyframes ps-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}}
+/* 12-30 17:13: Slides page, drawn; a purple outline pill marks what needs AI */
+.ps-card figcaption span.ps-ai{display:inline-block;margin:2px 0 8px;padding:3px 11px;border-radius:99px;border:1.5px solid #7658b0;background:#efe7fa;color:#4c3c78;font-weight:600;font-size:13.5px;line-height:1.4}
+html[lang="zh-CN"] .ps-card figcaption span.ps-ai,html[lang="ja"] .ps-card figcaption span.ps-ai{font-weight:500}
+@media (min-width:900px){
+  .ps-slide .ps-digest .ps-art{width:78%;margin-left:auto;margin-right:auto}
+  .ps-slide .ps-sync figcaption{max-width:20em}
+  .ps-slide .ps-sync .ps-art{flex:0 1 540px}
+  .ps-slide .ps-plate{justify-content:flex-start}
+  .ps-slide .ps-plate .ps-art{margin:auto 0}
+}
+@media (max-width:899px){.ps-slide .ps-digest .ps-art{width:72%;margin-left:auto;margin-right:auto}}
