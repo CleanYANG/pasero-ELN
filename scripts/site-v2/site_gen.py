@@ -46,7 +46,7 @@ def page(title_en, desc, body, extra_js=""):
             + HEAD_STYLE +
             '<link rel="stylesheet" href="pasero-language.css?v=20261026-ja2"><link rel="stylesheet" href="pasero-mobile-nav-2026.css?v=4">'
             '<link rel="stylesheet" href="pasero-download-2026.css?v=5"><link rel="stylesheet" href="pasero-ux-2026.css?v=5"><link rel="stylesheet" href="pasero-hero-2026.css?v=5"><link rel="stylesheet" href="pasero-zh-type.css?v=4">'
-            '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-regular.css"><link rel="stylesheet" href="feed-2026.css?v=34"><link rel="stylesheet" href="pasero-white-2026.css?v=1">'
+            '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-regular.css"><link rel="stylesheet" href="feed-2026.css?v=35"><link rel="stylesheet" href="pasero-white-2026.css?v=1">'
             '<script src="source-tag.js?v=1"></script><script src="/site-analytics.js?v=3"></script><script defer src="/_vercel/insights/script.js"></script>'
             '</head><body class="dl-page fd-page" id="top">' + body + FOOTER +
             '<script src="pasero-ja.js?v=20261108-tools"></script><script src="pasero-i18n.js?v=20261108-tools"></script>'

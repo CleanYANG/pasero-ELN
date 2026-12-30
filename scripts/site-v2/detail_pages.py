@@ -9,6 +9,7 @@ import seq_art as SEQ
 import cell_art as CELL
 import slide_art as SLIDE
 import data_art as DATA
+import proto_art as PROTO
 from site_gen import t, header, page, shot_img
 from gen import c_box, c_seq, c_plate, c_bars, c_slide, c_plasmid, c_bench, LAV, MINT
 
@@ -277,13 +278,13 @@ PAGES = {
         next=("feature-tracking.html", ("Back to step 1", "回到第 1 步", "ステップ 1 へ"))),
 
     "feature-protocol.html": dict(
-        drawn=lambda t, base: "",   # the drawn cards come once the page's points are agreed
+        drawn=PROTO.story,
         num=5, title=("Follow a protocol", "照着 Protocol 做", "プロトコルどおりに"),
         feat=("Protocols", "Protocol 库", "プロトコル"),
         lead=("Your protocols and your reagents are linked: each protocol lists what it uses and which box it is in. Search public protocols too.",
               "Protocol 和试剂连在一起：每个 Protocol 列出用到的试剂和它在哪个盒子。也能搜公共方案库。",
               "プロトコルと試薬がつながります。使う試薬と、それがどの箱にあるかを表示。公開プロトコルも検索できます。"),
-        chips=[("Computer + phone", "电脑 + 手机", "PC + スマホ")],
+        chips=[("Computer + phone", "电脑 + 手机", "PC + スマホ"), ("AI tidy-up: by points", "AI 整理：按点数", "AI 整理：ポイント制"), ("From old notes: Pro", "从旧笔记发现：Pro", "過去ノートから：Pro")],
         gallery=[], sections=[],
         next=("feature-data.html", ("6 · Figures and statistics", "6 · 出图做统计", "6 · 図と統計"))),
 
