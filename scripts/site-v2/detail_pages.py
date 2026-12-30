@@ -212,7 +212,7 @@ PAGES = {
               "数えたマスをタップして cells/mL と生存率を計算。"),
              ("svg", TG.i_cells)),
         ],
-        next=("feature-figure.html", ("5 · Figures and papers", "5 · 做机制图，写论文", "5 · 模式図と論文"))),
+        next=("feature-protocol.html", ("5 · Follow a protocol", "5 · 照着 Protocol 做", "5 · プロトコルどおりに"))),
 
     "feature-data.html": dict(
         num=6, title=("Analyse your data", "收集细胞处理数据", "データを解析"),
@@ -274,33 +274,15 @@ PAGES = {
         ],
         next=("feature-tracking.html", ("Back to step 1", "回到第 1 步", "ステップ 1 へ"))),
 
-    "feature-figure.html": dict(
-        num=5, title=("Draw figures, write the paper", "做机制图，写论文", "模式図と論文"),
-        feat=("Figure canvas", "作图画布", "作図キャンバス"),
-        lead=("Plasmid maps, gene maps and icons on one canvas, ready for a slide, a poster or a paper.",
-              "质粒图、基因图和图标拼在一张画布上，放进幻灯片、海报或论文。",
-              "プラスミド図・遺伝子図・アイコンを 1 枚のキャンバスに。スライド・ポスター・論文へ。"),
-        chips=[("Computer", "电脑端", "PC"), ("Free: 3 canvases, with watermark", "免费存 3 张，导出带水印", "無料：3 枚まで、透かしあり")],
-        gallery=[G("d-figure-canvas", "Figure canvas", "作图画布", "作図キャンバス"),
-                 G("d-pres-poster", "A poster from the canvas", "画布做的海报", "キャンバスで作ったポスター"),
-                 G("d-plasmid-map", "A plasmid map to drop in", "可以放进去的质粒图", "配置できるプラスミド図")],
-        sections=[
-            (("2,000+ icons", "两千多个图标", "2,000 個以上のアイコン"),
-             ("117 icons of our own plus 2,125 from Bioicons, with sample figures to start from.",
-              "自有图标 117 个，加上 Bioicons 的 2,125 个，还有样图可以照着改。",
-              "オリジナル 117 個と Bioicons の 2,125 個。見本の図から始められます。"),
-             ("shot", "d-figure-canvas")),
-            (("Flowcharts from your notes", "从笔记生成流程图", "ノートからフローチャート"),
-             ("Turn the steps in a note into a flowchart, then tidy it on the canvas.",
-              "把笔记里的步骤生成流程图，再在画布上调整。",
-              "ノートの手順をフローチャートにして、キャンバスで整えます。"),
-             ("svg", c_plasmid)),
-            (("Into slides and posters", "放进幻灯片和海报", "スライドやポスターへ"),
-             ("Insert a figure into your slides or a poster. Unlimited canvases and export without a watermark are Pro.",
-              "图可以插进幻灯片或海报；不限张数和无水印导出是 Pro。",
-              "図をスライドやポスターに挿入。枚数無制限・透かしなし出力は Pro。"),
-             ("shot", "d-pres-poster")),
-        ],
+    "feature-protocol.html": dict(
+        drawn=lambda t, base: "",   # the drawn cards come once the page's points are agreed
+        num=5, title=("Follow a protocol", "照着 Protocol 做", "プロトコルどおりに"),
+        feat=("Protocols", "Protocol 库", "プロトコル"),
+        lead=("Your protocols and your reagents are linked: each protocol lists what it uses and which box it is in. Search public protocols too.",
+              "Protocol 和试剂连在一起：每个 Protocol 列出用到的试剂和它在哪个盒子。也能搜公共方案库。",
+              "プロトコルと試薬がつながります。使う試薬と、それがどの箱にあるかを表示。公開プロトコルも検索できます。"),
+        chips=[("Computer + phone", "电脑 + 手机", "PC + スマホ")],
+        gallery=[], sections=[],
         next=("feature-data.html", ("6 · Analyse your data", "6 · 收集细胞处理数据", "6 · データを解析"))),
 
     "feature-tracking.html": dict(

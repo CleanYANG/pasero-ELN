@@ -67,18 +67,17 @@ def kinds():
              (("Conference talk", "学会报告", "学会発表"), AI, True), (("Poster", "学会海报", "学会ポスター"), AI, True)]
     b = ""
     for k, (name, tag, ai) in enumerate(items):
-        x, y = 6 + (k % 2) * 208, 6 + (k // 2) * 110
-        b += f'<rect x="{x}" y="{y}" width="200" height="100" rx="16" fill="#fff" stroke="{LINE}" stroke-width="2"/>'
+        y = 4 + k * 62
+        b += f'<rect x="6" y="{y}" width="408" height="54" rx="14" fill="#fff" stroke="{LINE}" stroke-width="2"/>'
         if k == 3:   # poster: portrait
-            b += f'<rect x="{x + 22}" y="{y + 16}" width="46" height="66" rx="5" fill="{PAPER}" stroke="{INK}" stroke-width="2"/><rect x="{x + 22}" y="{y + 16}" width="46" height="14" rx="5" fill="{LAV2}"/>'
-            b += _lines(x + 28, y + 38, (14, 14, 14), 12, 6) + f'<rect x="{x + 47}" y="{y + 38}" width="15" height="30" rx="2" fill="{MINT}"/>'
+            b += f'<rect x="30" y="{y + 7}" width="28" height="40" rx="4" fill="{PAPER}" stroke="{INK}" stroke-width="2"/><rect x="30" y="{y + 7}" width="28" height="9" rx="4" fill="{LAV2}"/>' + _lines(35, y + 22, (8, 8, 8), 7, 4) + f'<rect x="46" y="{y + 22}" width="8" height="18" rx="1.5" fill="{MINT}"/>'
         else:
-            b += f'<rect x="{x + 14}" y="{y + 24}" width="66" height="46" rx="6" fill="{PAPER}" stroke="{INK}" stroke-width="2"/><rect x="{x + 21}" y="{y + 31}" width="34" height="6" rx="3" fill="{LAV2}"/>'
-            b += (f'<rect x="{x + 22}" y="{y + 44}" width="20" height="18" rx="2" fill="{MINT}"/>' + _lines(x + 48, y + 46, (24, 18), 9, 5)) if k != 1 else (_lines(x + 22, y + 44, (50, 42, 46), 8, 4))
-        b += tx(x + 92, y + 44, "", 15, INK, 700, tri=name)
-        b += (f'<rect x="{x + 92}" y="{y + 56}" width="78" height="24" rx="12" fill="{LAV}" stroke="{PUR}" stroke-width="1.5"/>' + tx(x + 131, y + 73, "", 12, PURD, 600, "middle", tri=tag)) if ai else \
-             (f'<rect x="{x + 92}" y="{y + 56}" width="78" height="24" rx="12" fill="{MINT}"/>' + tx(x + 131, y + 73, "", 12, "#11503f", 600, "middle", tri=tag))
-    return svg(420, 222, b, "Four outputs: lab meeting without AI; journal club, conference talk and poster with AI")
+            b += f'<rect x="20" y="{y + 10}" width="50" height="34" rx="5" fill="{PAPER}" stroke="{INK}" stroke-width="2"/><rect x="26" y="{y + 16}" width="24" height="5" rx="2.5" fill="{LAV2}"/>'
+            b += (f'<rect x="26" y="{y + 25}" width="14" height="13" rx="2" fill="{MINT}"/>' + _lines(45, y + 26, (18, 14), 7, 4)) if k != 1 else _lines(26, y + 25, (38, 32, 35), 6, 3.5)
+        b += tx(88, y + 33, "", 16, INK, 700, tri=name)
+        b += (f'<rect x="306" y="{y + 14}" width="94" height="26" rx="13" fill="{LAV}" stroke="{PUR}" stroke-width="1.5"/>' + tx(353, y + 32, "", 12.5, PURD, 600, "middle", tri=tag)) if ai else \
+             (f'<rect x="306" y="{y + 14}" width="94" height="26" rx="13" fill="{MINT}"/>' + tx(353, y + 32, "", 12.5, "#11503f", 600, "middle", tri=tag))
+    return svg(420, 248, b, "Four outputs: lab meeting without AI; journal club, conference talk and poster with AI")
 
 
 def paper():

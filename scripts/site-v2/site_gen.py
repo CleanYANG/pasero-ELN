@@ -2,7 +2,7 @@
 import html, re, sys
 sys.path.insert(0, "/home/claude/canvas")
 import gen
-from gen import c_box, c_gel, c_seq, c_plate, c_bars, c_slide, c_plasmid, c_bench, LAV, MINT
+from gen import c_box, c_gel, c_seq, c_plate, c_bars, c_slide, c_plasmid, c_protocol, c_bench, LAV, MINT
 
 SITE = "/home/claude/site/"
 SRC = open(SITE + "download.html").read()
@@ -72,10 +72,10 @@ STEPS = [
      ("Passages and freezes are logged. Transfection mixes are worked out.", "传代、冻存有记录，转染配料算好", "継代と凍結を記録。トランスフェクションの配合も計算。"),
      c_plate, MINT, ("A 24-well plate with 6 wells selected", "24 孔板，6 个孔选中", "6 ウェルを選んだ 24 ウェルプレート"),
      "cells", "细胞 传代 冻存 转染 cell passage freeze transfection 細胞 継代", "feature-cells.html"),
-    (5, ("Figures and papers", "做机制图，写论文", "模式図と論文"), ("Figure canvas", "作图画布", "作図キャンバス"),
-     ("Plasmid maps, gene maps and icons, put together in one figure.", "质粒图、基因图和图标，拼成一张图", "プラスミド図、遺伝子図、アイコンを 1 枚に。"),
-     c_plasmid, LAV, ("A plasmid map with four parts", "一张质粒图，四段元件", "4 つの要素があるプラスミド図"),
-     "plasmid figures", "作图 机制图 质粒图 论文 figure map paper 作図 論文", "feature-figure.html"),
+    (5, ("Follow a protocol", "照着 Protocol 做", "プロトコルどおりに"), ("Protocols", "Protocol 库", "プロトコル"),
+     ("Each protocol shows where its reagents are. Search public protocols too.", "用到的试剂放在哪，点一下就到；还能搜公共方案", "使う試薬の場所がすぐわかる。公開プロトコルも検索。"),
+     c_protocol, LAV, ("A protocol sheet with steps ticked off and a box position", "一页 Protocol，勾掉两步，旁边一个盒子位置", "手順にチェックが付いたプロトコルと箱の位置"),
+     "plasmid cells", "protocol 方案 步骤 试剂 溶液 プロトコル 手順", "feature-protocol.html"),
     (6, ("Analyse your data", "收集细胞处理数据", "データを解析"), ("Data analysis", "数据分析", "データ解析"),
      ("Paste a table and get a figure, with the statistics written out.", "贴上表格就出图，统计方法也写好", "表を貼るだけで図に。統計手法も書き出し。"),
      c_bars, LAV, ("A bar chart with error bars and a significance star", "带误差线和显著性星号的柱状图", "エラーバーと有意差の星が付いた棒グラフ"),
@@ -106,7 +106,7 @@ def feed():
     ring_svg = ring[ring.index("<svg"):ring.index("</svg>") + 6]
     # 12-29: "Recommended" stays here; every other tab opens that feature's picture page.
     tabs = [("feature-materials.html", ("Storage", "库存管理", "保管")), ("feature-pcr.html", ("Plasmids", "质粒", "プラスミド")),
-            ("feature-cells.html", ("Cells", "细胞", "細胞")), ("feature-figure.html", ("Figures", "作图", "作図")),
+            ("feature-cells.html", ("Cells", "细胞", "細胞")), ("feature-protocol.html", ("Protocols", "Protocol", "プロトコル")),
             ("feature-slides.html", ("Lab meetings", "组会", "ミーティング"))]
     tab_html = ('<button type="button" class="fd-tab" data-cat="all" aria-pressed="true">'
                 '<span data-en="Recommended" data-zh="推荐" data-ja="おすすめ">Recommended</span></button>'
