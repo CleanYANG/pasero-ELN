@@ -8,6 +8,7 @@ import story_art as ART
 import seq_art as SEQ
 import cell_art as CELL
 import slide_art as SLIDE
+import data_art as DATA
 from site_gen import t, header, page, shot_img
 from gen import c_box, c_seq, c_plate, c_bars, c_slide, c_plasmid, c_bench, LAV, MINT
 
@@ -215,12 +216,13 @@ PAGES = {
         next=("feature-protocol.html", ("5 · Follow a protocol", "5 · 照着 Protocol 做", "5 · プロトコルどおりに"))),
 
     "feature-data.html": dict(
-        num=6, title=("Analyse your data", "收集细胞处理数据", "データを解析"),
+        drawn=DATA.story,
+        num=6, title=("Turn data into figures", "出图做统计", "データを図と統計に"),
         feat=("Data analysis", "数据分析", "データ解析"),
-        lead=("Paste a table and get a figure, with the statistics chosen and written out. Figures go straight into the note's results.",
-              "贴上表格就出图，统计方法帮你选好、写好；图直接存进笔记的结果里。",
+        lead=("Paste a table and get a figure, with the statistics chosen and written out. Figures are saved in the note's Results, ready to tick into your slides.",
+              "贴上表格就出图，统计方法帮你选好、写好。图直接存进笔记的「结果」，之后勾一下就进幻灯片。",
               "表を貼るだけで図に。統計手法も選んで書き出し、図はノートの結果に入ります。"),
-        chips=[("Computer", "电脑端", "PC"), ("qPCR, WB, vector export: Pro", "qPCR、WB、矢量导出：Pro", "qPCR・WB・ベクター出力：Pro")],
+        chips=[("Computer", "电脑端", "PC"), ("qPCR, WB, vector export: Pro", "qPCR、WB、矢量导出：Pro", "qPCR・WB・ベクター出力：Pro"), ("Colony counting: phone too", "菌落计数：手机也有", "コロニーカウント：スマホでも")],
         gallery=[G("d-analysis-figure", "A figure made from a pasted table", "贴表格做出的图", "表から作った図"),
                  G("d-analysis-oneclick", "One-click figure", "一键出图", "ワンクリックで図"),
                  G("d-notes-resources", "Results kept with the note", "结果和笔记放在一起", "結果をノートと一緒に")],
@@ -283,7 +285,7 @@ PAGES = {
               "プロトコルと試薬がつながります。使う試薬と、それがどの箱にあるかを表示。公開プロトコルも検索できます。"),
         chips=[("Computer + phone", "电脑 + 手机", "PC + スマホ")],
         gallery=[], sections=[],
-        next=("feature-data.html", ("6 · Analyse your data", "6 · 收集细胞处理数据", "6 · データを解析"))),
+        next=("feature-data.html", ("6 · Figures and statistics", "6 · 出图做统计", "6 · 図と統計"))),
 
     "feature-tracking.html": dict(
         num=None, title=("Back to step 1", "回到第 1 步", "ステップ 1 へ戻る"),

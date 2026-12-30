@@ -46,7 +46,7 @@ def page(title_en, desc, body, extra_js=""):
             + HEAD_STYLE +
             '<link rel="stylesheet" href="pasero-language.css?v=20261026-ja2"><link rel="stylesheet" href="pasero-mobile-nav-2026.css?v=4">'
             '<link rel="stylesheet" href="pasero-download-2026.css?v=5"><link rel="stylesheet" href="pasero-ux-2026.css?v=5"><link rel="stylesheet" href="pasero-hero-2026.css?v=5"><link rel="stylesheet" href="pasero-zh-type.css?v=4">'
-            '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-regular.css"><link rel="stylesheet" href="feed-2026.css?v=30"><link rel="stylesheet" href="pasero-white-2026.css?v=1">'
+            '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-regular.css"><link rel="stylesheet" href="feed-2026.css?v=33"><link rel="stylesheet" href="pasero-white-2026.css?v=1">'
             '<script src="source-tag.js?v=1"></script><script src="/site-analytics.js?v=3"></script><script defer src="/_vercel/insights/script.js"></script>'
             '</head><body class="dl-page fd-page" id="top">' + body + FOOTER +
             '<script src="pasero-ja.js?v=20261108-tools"></script><script src="pasero-i18n.js?v=20261108-tools"></script>'
@@ -76,7 +76,7 @@ STEPS = [
      ("Each protocol shows where its reagents are. Search public protocols too.", "用到的试剂放在哪，点一下就到；还能搜公共方案", "使う試薬の場所がすぐわかる。公開プロトコルも検索。"),
      c_protocol, LAV, ("A protocol sheet with steps ticked off and a box position", "一页 Protocol，勾掉两步，旁边一个盒子位置", "手順にチェックが付いたプロトコルと箱の位置"),
      "plasmid cells", "protocol 方案 步骤 试剂 溶液 プロトコル 手順", "feature-protocol.html"),
-    (6, ("Analyse your data", "收集细胞处理数据", "データを解析"), ("Data analysis", "数据分析", "データ解析"),
+    (6, ("Figures and statistics", "出图做统计", "図と統計"), ("Data analysis", "数据分析", "データ解析"),
      ("Paste a table and get a figure, with the statistics written out.", "贴上表格就出图，统计方法也写好", "表を貼るだけで図に。統計手法も書き出し。"),
      c_bars, LAV, ("A bar chart with error bars and a significance star", "带误差线和显著性星号的柱状图", "エラーバーと有意差の星が付いた棒グラフ"),
      "cells figures meeting", "数据 出图 统计 qpcr 柱状图 data chart statistics データ 統計", "feature-data.html"),

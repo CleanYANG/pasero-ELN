@@ -532,3 +532,14 @@ html[lang="zh-CN"] .ps-card figcaption span.ps-ai,html[lang="ja"] .ps-card figca
   .ps-slide .ps-plate .ps-art{margin:auto 0}
 }
 @media (max-width:899px){.ps-slide .ps-digest .ps-art{width:72%;margin-left:auto;margin-right:auto}}
+/* 12-30 17:59: Data page, drawn; a dark pill marks what is Pro */
+.ps-card figcaption span.ps-pro{display:inline-block;margin:2px 0 8px;padding:3px 12px;border-radius:99px;background:#14241f;color:#fff;font-weight:700;font-size:13px;line-height:1.4;letter-spacing:.02em}
+@media (min-width:900px){
+  .ps-data .ps-digest .ps-art{margin:auto 0}
+  .ps-data .ps-plate .ps-art{margin:auto 0}
+  .ps-data .ps-digest,.ps-data .ps-plate{justify-content:flex-start}
+}
+/* 12-30 18:21: Data page redone with five cards, one thing in each */
+@media (min-width:900px){.ps-data .ps-hero .ps-art{width:92%;margin:auto}.ps-data .ps-digest .ps-art{width:88%;margin:auto}}
+/* 12-30 18:26: Data page back to seven cards, drawings without frames and larger */
+@media (min-width:900px){.ps-data .ps-hero .ps-art{width:100%;margin:auto 0}.ps-data .ps-digest .ps-art{width:100%;margin:auto 0}.ps-data .ps-hero{padding:34px 34px 34px}}
