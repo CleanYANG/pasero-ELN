@@ -50,7 +50,7 @@ def page(title_en, desc, body, extra_js=""):
             '<script src="source-tag.js?v=1"></script><script src="/site-analytics.js?v=3"></script><script defer src="/_vercel/insights/script.js"></script>'
             '</head><body class="dl-page fd-page" id="top">' + body + FOOTER +
             '<script src="pasero-ja.js?v=20261108-tools"></script><script src="pasero-i18n.js?v=20261108-tools"></script>'
-            '<script src="feed-2026.js?v=8" defer></script>' + extra_js + '</body></html>')
+            '<script src="feed-2026.js?v=9" defer></script>' + extra_js + '</body></html>')
 
 
 # ---------------------------------------------------------------- 推荐页
