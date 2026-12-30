@@ -12,11 +12,11 @@
     document.querySelectorAll('[data-en-alt]').forEach(function (el) { el.alt = el.getAttribute('data-' + l + '-alt') || el.getAttribute('data-en-alt'); });
     document.querySelectorAll('[data-en-label]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-' + l + '-label') || el.getAttribute('data-en-label')); });
     document.querySelectorAll('img[data-src-en]').forEach(function (el) {
-      var src = (l === 'zh' && el.getAttribute('data-src-zh')) || el.getAttribute('data-src-en');
+      var src = (l === 'zh' && el.getAttribute('data-src-zh')) || (l === 'ja' && el.getAttribute('data-src-ja')) || el.getAttribute('data-src-en');
       if (el.getAttribute('src') !== src) el.src = src;
     });
     document.querySelectorAll('source[data-srcset-en]').forEach(function (el) {
-      var src = (l === 'zh' && el.getAttribute('data-srcset-zh')) || el.getAttribute('data-srcset-en');
+      var src = (l === 'zh' && el.getAttribute('data-srcset-zh')) || (l === 'ja' && el.getAttribute('data-srcset-ja')) || el.getAttribute('data-srcset-en');
       if (el.getAttribute('srcset') !== src) el.srcset = src;
     });
     document.querySelectorAll('img[data-shot]').forEach(function (el) {
@@ -123,4 +123,18 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.max(1, current() - 1)); }
     });
   }
+})();
+
+/* 12-30: on a computer, each card of a picture-story page fades up slowly as it scrolls into view */
+(function(){
+  try{
+    if(!window.IntersectionObserver||!window.matchMedia)return;
+    if(!matchMedia('(min-width:900px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    var els=document.querySelectorAll('.fd-nogallery .fs-role-hero .fs-big,.fd-nogallery .fs-story .fs-tile');
+    if(!els.length)return;
+    var io=new IntersectionObserver(function(list){
+      list.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});
+    },{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){el.classList.add('fs-reveal');io.observe(el);});
+  }catch(e){}
 })();

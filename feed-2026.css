@@ -320,3 +320,112 @@ a.fd-tab-link:hover{color:var(--purd)}
   .fs-stage img.fs-plain{border:0}
   .fs-role-hero .fs-tile:nth-child(1) img,.fs-role-cards .fs-tile:nth-child(2) img,.fs-role-cards~.fs-role-cards .fs-tile img{border-color:#16876c}
 }
+
+/* ---------- 12-30, computer only: calm product-page look. Soft grey page, white cards, one sentence per section, colour only from the screenshots. Phones unchanged. ---------- */
+.fs-big{display:none}
+@media (min-width:900px){
+  html body.fd-page:has(.fd-nogallery),html body.fd-page:has(.fd-nogallery)>header,html body.fd-page:has(.fd-nogallery)>header>.nav{background:#f5f5f7!important}
+  .fd-detail.fd-nogallery{max-width:1120px;padding-bottom:40px}
+  .fd-nogallery .fd-head{background:none;padding:28px 0 0;align-items:end}
+  .fd-nogallery .fd-head h1{font-size:56px;line-height:1.08;letter-spacing:-.01em}
+  .fd-nogallery .fd-num-s{display:none}
+  .fd-nogallery .fd-feat-l{font-size:22px;margin-top:10px}
+  .fd-nogallery .fd-lead{font-size:19px;color:#56655d;max-width:30em}
+  .fd-nogallery .fs-story{display:block;margin-top:72px}
+  .fd-nogallery .fs-story>.fs-blk,.fd-nogallery .fs-story>.fs-role-cards{display:block;margin:0 0 96px!important}
+  .fd-nogallery .fs-blk>.fs-head{display:block;margin:0 0 28px}
+  .fd-nogallery .fs-head h2,.fd-nogallery .fs-head p:not(.fs-big){display:none}
+  .fd-nogallery .fs-big{display:block;margin:0;font-family:'Space Grotesk','DM Sans',sans-serif;font-size:44px;line-height:1.12;font-weight:600;color:#14241f;letter-spacing:-.01em}
+  html[lang="zh-CN"] .fd-nogallery .fs-big,html[lang="ja"] .fd-nogallery .fs-big{font-family:'DM Sans','Noto Sans SC','PingFang SC',sans-serif;font-weight:500}
+  .fd-nogallery .fs-blk>.fs-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:stretch}
+  .fd-nogallery .fs-story .fs-tile{order:0;display:flex;flex-direction:column;background:#fff;border-radius:28px;padding:30px 32px 0;overflow:hidden;height:440px}
+  .fd-nogallery .fs-story .fs-tile.fs-5{grid-column:span 5}
+  .fd-nogallery .fs-story .fs-tile.fs-7{grid-column:span 7}
+  .fd-nogallery .fs-story .fs-tile.fs-12{grid-column:span 12;height:480px}
+  .fd-nogallery .fs-story .fs-tile figcaption{order:-1;display:block;margin:0;min-height:0}
+  .fd-nogallery .fs-story .fs-tile figcaption b{display:block;width:auto;font-size:22px;font-weight:600;margin:0 0 6px}
+  html[lang="zh-CN"] .fd-nogallery .fs-story .fs-tile figcaption b{font-weight:500!important}
+  .fd-nogallery .fs-chip{display:block;font-size:15px;line-height:1.5;color:#6b7770}
+  .fd-nogallery .fs-chip::before{display:none}
+  .fd-nogallery .fs-story .fs-stage{background:none!important;flex:1;height:auto;min-height:0;padding:0;margin-top:24px;display:flex;justify-content:center;align-items:flex-start;gap:28px;overflow:visible;border-radius:0}
+  .fd-nogallery .fs-story .fs-stage picture{display:block;width:auto;max-width:100%}
+  .fd-nogallery .fs-story .fs-stage img{transform:none!important;border:0!important;border-radius:14px 14px 0 0;max-height:none;width:auto;max-width:100%;box-shadow:0 2px 6px rgba(0,0,0,.05),0 18px 40px rgba(0,0,0,.09)}
+  .fd-nogallery .fs-story .fs-tile.fs-5 .fs-stage img{max-width:92%}
+  .fd-nogallery .fs-story .fs-stage img.fs-plain{box-shadow:none;border-radius:0;max-width:300px;align-self:center;mix-blend-mode:normal}
+  .fd-nogallery .fs-role-strip .fs-stage{align-items:flex-start}
+  .fd-nogallery .fs-role-strip .fs-stage picture{flex:1;min-width:0}
+  .fd-nogallery .fs-role-strip .fs-stage picture img{width:100%}
+}
+@media (min-width:900px){.fd-nogallery .fs-role-strip .fs-tile.fs-12{height:400px}}
+/* 12-30 14:04, computer only: the page takes the app's own green-grey; screenshots lose their shadow and edges so they sit in the white card like part of it */
+@media (min-width:900px){
+  html body.fd-page:has(.fd-nogallery),html body.fd-page:has(.fd-nogallery)>header,html body.fd-page:has(.fd-nogallery)>header>.nav{background:#eef2ee!important}
+  .fd-nogallery .fs-story .fs-stage img{box-shadow:none;border-radius:0;mix-blend-mode:multiply}
+  .fd-nogallery .fs-story .fs-tile{padding:30px 32px 0}
+  .fd-nogallery .fs-big{color:#13241d}
+  .fd-nogallery .fs-story .fs-tile figcaption b{color:#4c3c78}
+}
+/* 12-30 14:08: on a computer, the freezer, the box and material tracking are our own drawings in the Pasero palette */
+.fs-art{display:none}
+@media (min-width:900px){
+  .fd-nogallery .fs-stage:has(.fs-art)>img,.fd-nogallery .fs-stage:has(.fs-art)>picture{display:none}
+  .fd-nogallery .fs-art{display:block;width:100%;align-self:flex-start}
+  .fd-nogallery .fs-art svg{display:block;width:100%;height:auto}
+  .fd-nogallery .fs-5 .fs-art{width:78%}
+}
+/* 12-30 14:14, computer only: the box is the one big picture; everything else is small and sits below it */
+@media (min-width:900px){
+  .fd-nogallery .fs-story{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;margin-top:64px}
+  .fd-nogallery .fs-story>.fs-blk,.fd-nogallery .fs-story>.fs-role-cards,.fd-nogallery .fs-blk>.fs-grid{display:contents}
+  .fd-nogallery .fs-blk>.fs-head{display:none}
+  .fd-nogallery .fs-role-hero>.fs-head{display:block;grid-column:1/-1;order:0;margin:0 0 12px;text-align:center}
+  .fd-nogallery .fs-role-hero .fs-big{font-size:56px}
+  .fd-nogallery .fs-story .fs-tile{order:2;grid-column:span 4!important;height:350px!important;padding:26px 28px 0}
+  .fd-nogallery .fs-story .fs-tile figcaption b{font-size:19px}
+  .fd-nogallery .fs-story .fs-chip{font-size:14px}
+  .fd-nogallery .fs-story .fs-stage{margin-top:18px}
+  .fd-nogallery .fs-story .fs-role-hero .fs-tile:nth-child(2){order:1;grid-column:1/-1!important;height:620px!important;padding-top:36px;text-align:center;margin-bottom:8px}
+  .fd-nogallery .fs-story .fs-role-hero .fs-tile:nth-child(2) figcaption b{font-size:24px}
+  .fd-nogallery .fs-story .fs-role-hero .fs-tile:nth-child(2) .fs-chip{font-size:16px}
+  .fd-nogallery .fs-story .fs-role-hero .fs-tile:nth-child(2) .fs-art{width:74%;margin:0 auto}
+  .fd-nogallery .fs-5 .fs-art{width:62%}
+  .fd-nogallery .fs-story .fs-role-strip .fs-tile{order:3;grid-column:span 5!important;height:380px!important}
+  .fd-nogallery .fs-story .fs-role-strip~.fs-blk .fs-tile{order:3;grid-column:span 7!important;height:380px!important}
+  .fd-nogallery .fs-role-strip .fs-stage{flex-direction:column;align-items:center;gap:10px}
+  .fd-nogallery .fs-story .fs-role-strip .fs-stage img.fs-plain{max-width:210px;align-self:center}
+  .fd-nogallery .fs-role-strip .fs-stage picture{flex:none;width:100%}
+}
+/* 12-30 14:17, computer only: the big card shows the whole box and nothing else */
+@media (min-width:900px){
+  .fd-nogallery .fs-story .fs-role-hero .fs-tile:nth-child(2){height:auto!important;padding:44px 32px 48px}
+  .fd-nogallery .fs-story .fs-role-hero .fs-tile:nth-child(2) figcaption{display:none}
+  .fd-nogallery .fs-story .fs-role-hero .fs-tile:nth-child(2) .fs-stage{margin-top:0}
+  .fd-nogallery .fs-story .fs-role-hero .fs-tile:nth-child(2) .fs-art{width:56%}
+}
+/* 12-30 14:22, computer only: box on the left (bigger), each tube + label on its right, no freezer; then Sheedy and its answer; material tracking last */
+@media (min-width:900px){
+  .fd-nogallery .fs-story .fs-role-hero .fs-tile:nth-child(1){display:none}
+  .fd-nogallery .fs-story .fs-role-hero .fs-tile:nth-child(2){order:1;grid-column:span 8!important;grid-row:span 2;height:auto!important;padding:34px 34px 38px;margin-bottom:0}
+  .fd-nogallery .fs-story .fs-role-hero .fs-tile:nth-child(2) .fs-art{width:100%}
+  .fd-nogallery .fs-story .fs-role-cards .fs-tile{order:1;grid-column:span 4!important;height:auto!important;min-height:0}
+  .fd-nogallery .fs-story .fs-role-strip .fs-tile{order:3;grid-column:1/-1!important;height:400px!important}
+  .fd-nogallery .fs-role-strip .fs-stage{flex-direction:row;align-items:flex-start;gap:36px}
+  .fd-nogallery .fs-story .fs-role-strip .fs-stage img.fs-plain{max-width:320px;align-self:center}
+  .fd-nogallery .fs-role-strip .fs-stage picture{flex:1;width:auto;min-width:0}
+  .fd-nogallery .fs-story .fs-role-strip~.fs-blk .fs-tile{order:4;grid-column:1/-1!important;height:auto!important;padding-bottom:34px}
+}
+@media (min-width:900px){.fd-nogallery .fs-story{align-items:stretch}.fd-nogallery .fs-story .fs-tile{align-self:stretch}.fd-nogallery .fs-story .fs-role-cards .fs-stage{align-items:center;padding-bottom:26px}.fd-nogallery .fs-story .fs-role-strip~.fs-blk .fs-stage{padding-bottom:0}}
+/* 12-30 14:25, computer only: caption and picture closer in the two small cards; cards fade up as they scroll in */
+@media (min-width:900px){
+  .fd-nogallery .fs-story .fs-role-cards .fs-stage{align-items:flex-start;flex:none;margin-top:20px;padding-bottom:28px}
+  .fd-nogallery .fs-story .fs-role-strip~.fs-blk .fs-stage{padding-bottom:0}
+  .fd-nogallery .fs-reveal{opacity:0;transform:translateY(28px)!important;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .fd-nogallery .fs-reveal.is-in{opacity:1;transform:none!important}
+}
+@media (min-width:900px){.fd-nogallery .fs-story .fs-role-hero+.fs-role-cards .fs-tile{justify-content:center;padding-bottom:6px}}
+/* 12-30 14:27, phone only: no outlines; each screenshot sits inside a soft card, its white blending into the card */
+@media (max-width:899px){
+  .fd-nogallery .fs-story .fs-tile{background:#eef2ee;border-radius:22px;padding:18px 16px 16px;overflow:hidden}
+  .fd-nogallery .fs-story .fs-stage img{border:0!important;border-radius:0;box-shadow:none;mix-blend-mode:multiply}
+  .fd-nogallery .fs-story .fs-tile figcaption{margin-top:14px}
+}
