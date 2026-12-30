@@ -365,3 +365,11 @@ a.fd-tab-link:hover{color:var(--purd)}
   .fd-nogallery .fs-big{color:#13241d}
   .fd-nogallery .fs-story .fs-tile figcaption b{color:#4c3c78}
 }
+/* 12-30 14:08: on a computer, the freezer, the box and material tracking are our own drawings in the Pasero palette */
+.fs-art{display:none}
+@media (min-width:900px){
+  .fd-nogallery .fs-stage:has(.fs-art)>img,.fd-nogallery .fs-stage:has(.fs-art)>picture{display:none}
+  .fd-nogallery .fs-art{display:block;width:100%;align-self:flex-start}
+  .fd-nogallery .fs-art svg{display:block;width:100%;height:auto}
+  .fd-nogallery .fs-5 .fs-art{width:78%}
+}

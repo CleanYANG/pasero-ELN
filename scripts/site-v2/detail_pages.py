@@ -4,6 +4,7 @@ sys.path.insert(0, "/home/claude/canvas")
 import gen
 import site_gen as SG
 import tools_gen as TG
+import story_art as ART
 from site_gen import t, header, page, shot_img
 from gen import c_box, c_seq, c_plate, c_bars, c_slide, c_plasmid, c_bench, LAV, MINT
 
@@ -32,6 +33,8 @@ def story(p):
                     mzh = f' data-srcset-zh="{base}{mobile}.zh.webp"' if mobile in ZH else ""
                     tag = f'<picture><source media="(max-width:899px)" srcset="{base}{mobile}.webp" data-srcset-en="{base}{mobile}.webp"{mzh}>{tag}</picture>'
                 imgs += tag
+            if tile.get("art"):  # computer only: our own drawing instead of the screenshot (CSS swaps them)
+                imgs += f'<div class="fs-art">{tile["art"]()}</div>'
             pair = " fs-pair" if tile.get("pair") else ""
             out += (f'<figure class="fs-tile fs-{tile["span"]}"><div class="fs-stage{pair}" style="background:{blk["color"]}">{imgs}</div>'
                     '<figcaption>' + t(*tile["title"], tag="b") + "".join(t(*c, cls="fs-chip") for c in tile["chips"]) + '</figcaption></figure>')
@@ -93,9 +96,9 @@ PAGES = {
         dir="materials", zh=("freezer", "tube", "label", "sheedy", "search", "search-m", "tracking", "tracking-m"),
         story=[
             dict(big=("Every tube has a place.", "每一管，都有位置。", "すべてのチューブに、場所を。"), h=("Put it in", "放进去", "入れる"), sub=("Freezers, boxes, one tube per cell", "冰箱、盒子、一格一管", "冷凍庫・箱・1 マス 1 本"), color="#E9F4EE", role="hero", tiles=[
-                dict(span=5, imgs=["freezer"], title=("Freezers", "冰箱", "冷凍庫"),
+                dict(span=5, imgs=["freezer"], art=ART.freezer, title=("Freezers", "冰箱", "冷凍庫"),
                      chips=[("Shelf by shelf, boxes by number", "冰箱分层，盒子按编号放", "段ごとに、箱は番号順"), ("Tap + on an empty spot to add a box", "空位点 + 加盒子", "空きの + で箱を追加")]),
-                dict(span=7, imgs=["box-m"], title=("Boxes", "盒子", "箱"),
+                dict(span=7, imgs=["box-m"], art=ART.box, title=("Boxes", "盒子", "箱"),
                      chips=[("One tube per cell, cap colour at a glance", "一格一管，管盖颜色一眼认", "1 マス 1 本、キャップの色でわかる"), ("The dot marks A1", "黑点 = A1，盒子不拿反", "黒点が A1")])]),
             dict(big=("Take it out. It keeps count.", "拿出来用，它替你记着。", "取り出すたび、記録が残る。"), h=("Take it out", "拿出来", "取り出す"), sub=("Each tube's label and history", "每一管的标签和历史", "1 本ごとのラベルと履歴"), color="#F1ECFA", role="cards", tiles=[
                 dict(span=5, imgs=["tube"], title=("Each tube", "每一管", "1 本ごと"),
@@ -106,7 +109,7 @@ PAGES = {
                 dict(span=12, pair=True, imgs=["sheedy", ("search", "search-m")], title=("Sheedy search", "Sheedy 搜索", "Sheedy 検索"),
                      chips=[("Ask for a name, like TM3", "问一个名字，比如 TM3", "TM3 のように名前で聞く"), ("Notes, plasmids and frozen cells come up together, by year", "笔记、质粒、冻存细胞一起找出来，按年份分好", "ノート・プラスミド・凍結細胞をまとめて、年ごとに")])]),
             dict(big=("See where it went.", "这一管，用在了哪。", "どこで使ったか、ひと目で。"), h=("See where it went", "用在哪", "どこで使ったか"), sub=("Material tracking, back to step 1", "材料追踪，回到第 1 步", "材料の追跡、ステップ 1 へ"), color="#E9F4EE", role="cards", tiles=[
-                dict(span=12, imgs=[("tracking", "tracking-m")], title=("Material tracking", "材料追踪", "材料の追跡"),
+                dict(span=12, imgs=[("tracking", "tracking-m")], art=ART.tracking, title=("Material tracking", "材料追踪", "材料の追跡"),
                      chips=[("Which day and which experiment used it", "这管用在哪天、哪个实验", "いつ・どの実験で使ったか"), ("Tap a point to open that note", "点一下打开那条笔记", "点をタップでノートを開く")])]),
         ],
         num=1, title=("Find your materials", "找材料做实验", "材料を探す"),
