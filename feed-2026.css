@@ -320,3 +320,40 @@ a.fd-tab-link:hover{color:var(--purd)}
   .fs-stage img.fs-plain{border:0}
   .fs-role-hero .fs-tile:nth-child(1) img,.fs-role-cards .fs-tile:nth-child(2) img,.fs-role-cards~.fs-role-cards .fs-tile img{border-color:#16876c}
 }
+
+/* ---------- 12-30, computer only: calm product-page look. Soft grey page, white cards, one sentence per section, colour only from the screenshots. Phones unchanged. ---------- */
+.fs-big{display:none}
+@media (min-width:900px){
+  html body.fd-page:has(.fd-nogallery),html body.fd-page:has(.fd-nogallery)>header,html body.fd-page:has(.fd-nogallery)>header>.nav{background:#f5f5f7!important}
+  .fd-detail.fd-nogallery{max-width:1120px;padding-bottom:40px}
+  .fd-nogallery .fd-head{background:none;padding:28px 0 0;align-items:end}
+  .fd-nogallery .fd-head h1{font-size:56px;line-height:1.08;letter-spacing:-.01em}
+  .fd-nogallery .fd-num-s{display:none}
+  .fd-nogallery .fd-feat-l{font-size:22px;margin-top:10px}
+  .fd-nogallery .fd-lead{font-size:19px;color:#56655d;max-width:30em}
+  .fd-nogallery .fs-story{display:block;margin-top:72px}
+  .fd-nogallery .fs-story>.fs-blk,.fd-nogallery .fs-story>.fs-role-cards{display:block;margin:0 0 96px!important}
+  .fd-nogallery .fs-blk>.fs-head{display:block;margin:0 0 28px}
+  .fd-nogallery .fs-head h2,.fd-nogallery .fs-head p:not(.fs-big){display:none}
+  .fd-nogallery .fs-big{display:block;margin:0;font-family:'Space Grotesk','DM Sans',sans-serif;font-size:44px;line-height:1.12;font-weight:600;color:#14241f;letter-spacing:-.01em}
+  html[lang="zh-CN"] .fd-nogallery .fs-big,html[lang="ja"] .fd-nogallery .fs-big{font-family:'DM Sans','Noto Sans SC','PingFang SC',sans-serif;font-weight:500}
+  .fd-nogallery .fs-blk>.fs-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:stretch}
+  .fd-nogallery .fs-story .fs-tile{order:0;display:flex;flex-direction:column;background:#fff;border-radius:28px;padding:30px 32px 0;overflow:hidden;height:440px}
+  .fd-nogallery .fs-story .fs-tile.fs-5{grid-column:span 5}
+  .fd-nogallery .fs-story .fs-tile.fs-7{grid-column:span 7}
+  .fd-nogallery .fs-story .fs-tile.fs-12{grid-column:span 12;height:480px}
+  .fd-nogallery .fs-story .fs-tile figcaption{order:-1;display:block;margin:0;min-height:0}
+  .fd-nogallery .fs-story .fs-tile figcaption b{display:block;width:auto;font-size:22px;font-weight:600;margin:0 0 6px}
+  html[lang="zh-CN"] .fd-nogallery .fs-story .fs-tile figcaption b{font-weight:500!important}
+  .fd-nogallery .fs-chip{display:block;font-size:15px;line-height:1.5;color:#6b7770}
+  .fd-nogallery .fs-chip::before{display:none}
+  .fd-nogallery .fs-story .fs-stage{background:none!important;flex:1;height:auto;min-height:0;padding:0;margin-top:24px;display:flex;justify-content:center;align-items:flex-start;gap:28px;overflow:visible;border-radius:0}
+  .fd-nogallery .fs-story .fs-stage picture{display:block;width:auto;max-width:100%}
+  .fd-nogallery .fs-story .fs-stage img{transform:none!important;border:0!important;border-radius:14px 14px 0 0;max-height:none;width:auto;max-width:100%;box-shadow:0 2px 6px rgba(0,0,0,.05),0 18px 40px rgba(0,0,0,.09)}
+  .fd-nogallery .fs-story .fs-tile.fs-5 .fs-stage img{max-width:92%}
+  .fd-nogallery .fs-story .fs-stage img.fs-plain{box-shadow:none;border-radius:0;max-width:300px;align-self:center;mix-blend-mode:normal}
+  .fd-nogallery .fs-role-strip .fs-stage{align-items:flex-start}
+  .fd-nogallery .fs-role-strip .fs-stage picture{flex:1;min-width:0}
+  .fd-nogallery .fs-role-strip .fs-stage picture img{width:100%}
+}
+@media (min-width:900px){.fd-nogallery .fs-role-strip .fs-tile.fs-12{height:400px}}

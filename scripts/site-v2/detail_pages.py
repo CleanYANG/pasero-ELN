@@ -17,7 +17,7 @@ def story(p):
     """Picture story (12-29): blocks of cropped screenshots on soft brand tints, a few words under each. Desktop and phone."""
     out = ""
     for blk in p["story"]:
-        out += f'<section class="fs-blk fs-role-{blk.get("role", "plain")}">' + '<div class="fs-head">' + t(*blk["h"], tag="h2") + t(*blk["sub"], tag="p") + '</div><div class="fs-grid">'
+        out += f'<section class="fs-blk fs-role-{blk.get("role", "plain")}">' + '<div class="fs-head">' + (t(*blk["big"], tag="p", cls="fs-big") if blk.get("big") else "") + t(*blk["h"], tag="h2") + t(*blk["sub"], tag="p") + '</div><div class="fs-grid">'
         for tile in blk["tiles"]:
             imgs = ""
             ZH = p.get("zh", ())
@@ -92,20 +92,20 @@ PAGES = {
     "feature-materials.html": dict(
         dir="materials", zh=("freezer", "tube", "label", "sheedy", "search", "search-m", "tracking", "tracking-m"),
         story=[
-            dict(h=("Put it in", "放进去", "入れる"), sub=("Freezers, boxes, one tube per cell", "冰箱、盒子、一格一管", "冷凍庫・箱・1 マス 1 本"), color="#E9F4EE", role="hero", tiles=[
+            dict(big=("Every tube has a place.", "每一管，都有位置。", "すべてのチューブに、場所を。"), h=("Put it in", "放进去", "入れる"), sub=("Freezers, boxes, one tube per cell", "冰箱、盒子、一格一管", "冷凍庫・箱・1 マス 1 本"), color="#E9F4EE", role="hero", tiles=[
                 dict(span=5, imgs=["freezer"], title=("Freezers", "冰箱", "冷凍庫"),
                      chips=[("Shelf by shelf, boxes by number", "冰箱分层，盒子按编号放", "段ごとに、箱は番号順"), ("Tap + on an empty spot to add a box", "空位点 + 加盒子", "空きの + で箱を追加")]),
                 dict(span=7, imgs=["box-m"], title=("Boxes", "盒子", "箱"),
                      chips=[("One tube per cell, cap colour at a glance", "一格一管，管盖颜色一眼认", "1 マス 1 本、キャップの色でわかる"), ("The dot marks A1", "黑点 = A1，盒子不拿反", "黒点が A1")])]),
-            dict(h=("Take it out", "拿出来", "取り出す"), sub=("Each tube's label and history", "每一管的标签和历史", "1 本ごとのラベルと履歴"), color="#F1ECFA", role="cards", tiles=[
+            dict(big=("Take it out. It keeps count.", "拿出来用，它替你记着。", "取り出すたび、記録が残る。"), h=("Take it out", "拿出来", "取り出す"), sub=("Each tube's label and history", "每一管的标签和历史", "1 本ごとのラベルと履歴"), color="#F1ECFA", role="cards", tiles=[
                 dict(span=5, imgs=["tube"], title=("Each tube", "每一管", "1 本ごと"),
                      chips=[("Date in and freeze–thaws kept for you", "放进日期、冻融次数自动记", "入れた日と凍結融解の回数を記録"), ("Take out and use, or used up, in one tap", "取出使用 / 用完，点一下", "取り出す・使い切るをワンタップ")]),
                 dict(span=7, imgs=["label"], title=("Label", "标签", "ラベル"),
                      chips=[("Concentration, date, maker, cap colour", "浓度、日期、谁做的、管盖颜色", "濃度・日付・作成者・キャップの色"), ("Filled in from the plasmid, frozen cells or reagent", "从质粒、冻存、试剂自动带出来", "プラスミド・凍結細胞・試薬から自動入力")])]),
-            dict(h=("Find it", "找得到", "見つける"), sub=("Ask Sheedy for a name", "问 Sheedy 一个名字", "Sheedy に名前を聞く"), color="#FFF6D8", role="strip", tiles=[
+            dict(big=("Just ask Sheedy.", "问 Sheedy 一句就够了。", "Sheedy に聞くだけ。"), h=("Find it", "找得到", "見つける"), sub=("Ask Sheedy for a name", "问 Sheedy 一个名字", "Sheedy に名前を聞く"), color="#FFF6D8", role="strip", tiles=[
                 dict(span=12, pair=True, imgs=["sheedy", ("search", "search-m")], title=("Sheedy search", "Sheedy 搜索", "Sheedy 検索"),
                      chips=[("Ask for a name, like TM3", "问一个名字，比如 TM3", "TM3 のように名前で聞く"), ("Notes, plasmids and frozen cells come up together, by year", "笔记、质粒、冻存细胞一起找出来，按年份分好", "ノート・プラスミド・凍結細胞をまとめて、年ごとに")])]),
-            dict(h=("See where it went", "用在哪", "どこで使ったか"), sub=("Material tracking, back to step 1", "材料追踪，回到第 1 步", "材料の追跡、ステップ 1 へ"), color="#E9F4EE", role="cards", tiles=[
+            dict(big=("See where it went.", "这一管，用在了哪。", "どこで使ったか、ひと目で。"), h=("See where it went", "用在哪", "どこで使ったか"), sub=("Material tracking, back to step 1", "材料追踪，回到第 1 步", "材料の追跡、ステップ 1 へ"), color="#E9F4EE", role="cards", tiles=[
                 dict(span=12, imgs=[("tracking", "tracking-m")], title=("Material tracking", "材料追踪", "材料の追跡"),
                      chips=[("Which day and which experiment used it", "这管用在哪天、哪个实验", "いつ・どの実験で使ったか"), ("Tap a point to open that note", "点一下打开那条笔记", "点をタップでノートを開く")])]),
         ],
