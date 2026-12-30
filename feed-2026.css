@@ -532,3 +532,10 @@ html[lang="zh-CN"] .ps-card figcaption span.ps-ai,html[lang="ja"] .ps-card figca
   .ps-slide .ps-plate .ps-art{margin:auto 0}
 }
 @media (max-width:899px){.ps-slide .ps-digest .ps-art{width:72%;margin-left:auto;margin-right:auto}}
+/* 12-30 17:59: Data page, drawn; a dark pill marks what is Pro */
+.ps-card figcaption span.ps-pro{display:inline-block;margin:2px 0 8px;padding:3px 12px;border-radius:99px;background:#14241f;color:#fff;font-weight:700;font-size:13px;line-height:1.4;letter-spacing:.02em}
+@media (min-width:900px){
+  .ps-data .ps-digest .ps-art{margin:auto 0}
+  .ps-data .ps-plate .ps-art{margin:auto 0}
+  .ps-data .ps-digest,.ps-data .ps-plate{justify-content:flex-start}
+}
