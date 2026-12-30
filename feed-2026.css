@@ -415,3 +415,11 @@ a.fd-tab-link:hover{color:var(--purd)}
   .fd-nogallery .fs-story .fs-role-strip~.fs-blk .fs-tile{order:4;grid-column:1/-1!important;height:auto!important;padding-bottom:34px}
 }
 @media (min-width:900px){.fd-nogallery .fs-story{align-items:stretch}.fd-nogallery .fs-story .fs-tile{align-self:stretch}.fd-nogallery .fs-story .fs-role-cards .fs-stage{align-items:center;padding-bottom:26px}.fd-nogallery .fs-story .fs-role-strip~.fs-blk .fs-stage{padding-bottom:0}}
+/* 12-30 14:25, computer only: caption and picture closer in the two small cards; cards fade up as they scroll in */
+@media (min-width:900px){
+  .fd-nogallery .fs-story .fs-role-cards .fs-stage{align-items:flex-start;flex:none;margin-top:20px;padding-bottom:28px}
+  .fd-nogallery .fs-story .fs-role-strip~.fs-blk .fs-stage{padding-bottom:0}
+  .fd-nogallery .fs-reveal{opacity:0;transform:translateY(28px)!important;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .fd-nogallery .fs-reveal.is-in{opacity:1;transform:none!important}
+}
+@media (min-width:900px){.fd-nogallery .fs-story .fs-role-hero+.fs-role-cards .fs-tile{justify-content:center;padding-bottom:6px}}
