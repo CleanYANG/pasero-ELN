@@ -173,7 +173,8 @@ def mat_story(t, base):
         cap = ""
         if title:
             cap = '<figcaption>' + t(*title, tag="b") + "".join(t(*ln[:3], cls=ln[3] if len(ln) > 3 else "") for ln in lines) + '</figcaption>'
-        return f'<figure class="ps-card {cls}">{cap}<div class="ps-art">{art}</div></figure>'
+        swipe = (f'<span class="ps-swipe" aria-hidden="true">' + t("Swipe", "向右滑", "右へスワイプ") + '<svg width="18" height="12" viewBox="0 0 18 12"><path d="M1 6h14M11 1.5L15.5 6L11 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>') if "ps-track" in cls else ""
+        return f'<figure class="ps-card {cls}">{cap}{swipe}<div class="ps-art">{art}</div></figure>'
     sheedy = (f'<img class="ps-sheedy" src="{base}sheedy.webp" data-src-en="{base}sheedy.webp" data-src-zh="{base}sheedy.zh.webp" alt="Sheedy" loading="lazy">'
               f'<div class="ps-answer">{answer()}</div>')
     out = '<div class="ps ps-mat">' + t(*MAT_BIG, tag="p", cls="ps-big") + '<div class="ps-grid">'

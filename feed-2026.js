@@ -138,3 +138,14 @@
     els.forEach(function(el){el.classList.add('fs-reveal');io.observe(el);});
   }catch(e){}
 })();
+
+/* 12-30: the "swipe" hint fades once its card has been scrolled sideways */
+(function(){
+  try{
+    document.querySelectorAll('.ps-swipe').forEach(function(hint){
+      var art=hint.parentElement&&hint.parentElement.querySelector('.ps-art');
+      if(!art)return;
+      art.addEventListener('scroll',function(){if(art.scrollLeft>24)hint.classList.add('is-done');},{passive:true});
+    });
+  }catch(e){}
+})();

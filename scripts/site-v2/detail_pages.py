@@ -6,6 +6,7 @@ import site_gen as SG
 import tools_gen as TG
 import story_art as ART
 import seq_art as SEQ
+import cell_art as CELL
 from site_gen import t, header, page, shot_img
 from gen import c_box, c_seq, c_plate, c_bars, c_slide, c_plasmid, c_bench, LAV, MINT
 
@@ -178,6 +179,7 @@ PAGES = {
         next=("feature-cells.html", ("4 · Cell experiments", "4 · 做细胞实验", "4 · 細胞実験"))),
 
     "feature-cells.html": dict(
+        drawn=CELL.story,
         num=4, title=("Run cell experiments", "做细胞实验", "細胞実験"),
         feat=("Cell library", "细胞库", "細胞ライブラリ"),
         lead=("Every culture from thaw to freeze, with passage reminders, and transfection mixes worked out by group.",
