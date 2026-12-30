@@ -8,7 +8,7 @@ HEAD = F[:F.find("</head>")]
 HEAD = re.sub(r"<title>.*?</title>", "<title>{TITLE}</title>", HEAD, count=1, flags=re.S)
 EXTRA = ('<link rel="stylesheet" href="pasero-download-2026.css?v=5">'
          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-regular.css">'
-         '<link rel="stylesheet" href="feed-2026.css?v=25"><link rel="stylesheet" href="pasero-white-2026.css?v=1">'
+         '<link rel="stylesheet" href="feed-2026.css?v=26"><link rel="stylesheet" href="pasero-white-2026.css?v=1">'
          '<style>.fd-page main{display:block}.fd-page .brand-story,.fd-page .px-pricing{background:#fff!important}'
          '.fd-pricing #pricing.px-pricing{--px-bg:#fff;--px-card:#fff;--px-card-2:#f6f8f5;--px-ink:#14241f;--px-lav:#7658b0;--px-lav-band:#f6f1fc;--px-lav-line:#d9ccef;--px-line:#e3e9e4;--px-mint:#e3f1ea;--px-mint-ink:#1f3a28;--px-muted:#56655d;color:#14241f}.fd-pricing .px-v-yes,.fd-pricing .px-plan-proai .px-plan-name{color:#16876c}.fd-pricing .px-plan-proai{border-color:#bfe0cf}@media(max-width:420px){html body>header.fd-header .navlinks{gap:12px!important}html body>header.fd-header .navlinks a:not(.btn){font-size:15px!important}}.fd-founder .story-read,.fd-founder .story-topline{display:none!important}</style></head>')
 

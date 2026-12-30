@@ -113,3 +113,78 @@ def tracking():
                 fill, ink = (MINT, "#11503f") if col == GRN else (LAV2, PURD)
                 b += f'<rect x="{x - 40}" y="{y + 30}" width="80" height="32" rx="9" fill="{fill}" stroke="{col}" stroke-width="2"/>' + tx(x, y + 51, "", 12.5, ink, 600, "middle", tri=lab)
     return svg(W, 440, b, "A timeline of what each material was used for, day by day")
+
+
+# ---------------------------------------------------------------- 12-30: the materials page is all drawn (no screenshots)
+ORG, BLU, LINE = "#e0862f", "#3d7ebf", "#dfe7e1"
+
+
+def tube():
+    b = f'<rect x="6" y="6" width="408" height="268" rx="18" fill="#fff" stroke="{LINE}" stroke-width="2"/>'
+    b += f'<circle cx="40" cy="44" r="15" fill="{PUR}"/>' + tx(66, 42, "pCAG-hyg", 20, INK, 700)
+    b += tx(66, 62, "", 12.5, MUTED, 500, tri=("F1 −20 °C · shelf 1 · BOX-001 · A1", "F1 −20 °C · 第 1 层 · BOX-001 · A1", "F1 −20 °C · 1 段目 · BOX-001 · A1"))
+    rows = [(("Type", "类型", "種類"), ("Plasmid", "质粒", "プラスミド")), (("Put in", "放进来", "入れた日"), "2026-12-24"),
+            (("Last used", "上次用", "最後に使用"), "2026-12-28"), (("Freeze–thaws", "冻融", "凍結融解"), ("2", "2 次", "2 回"))]
+    for k, (lab, val) in enumerate(rows):
+        y = 84 + k * 32
+        b += f'<path d="M24 {y}H396" stroke="{LINE}" stroke-width="1.5"/>' + tx(26, y + 22, "", 14, MUTED, 500, tri=lab)
+        b += tx(394, y + 22, "", 14.5, INK, 700, "end", tri=val) if isinstance(val, tuple) else tx(394, y + 22, val, 14.5, INK, 700, "end")
+    b += f'<rect x="24" y="222" width="180" height="36" rx="10" fill="{PUR}"/>' + tx(114, 245, "", 14, "#fff", 600, "middle", tri=("Take out and use", "取出使用", "取り出して使う"))
+    b += f'<rect x="216" y="222" width="180" height="36" rx="10" fill="#fff" stroke="{LINE}" stroke-width="2"/>' + tx(306, 245, "", 14, INK, 500, "middle", tri=("Used up", "用完了", "使い切った"))
+    return svg(420, 280, b, "One tube: where it is, when it went in, how many freeze-thaws")
+
+
+def label():
+    caps = [(PUR, ("Purple", "紫", "紫")), (GRN, ("Green", "绿", "緑")), (ORG, ("Orange", "橙", "オレンジ")), ("#c8444a", ("Red", "红", "赤")),
+            (BLU, ("Blue", "蓝", "青")), ("#9a7400", ("Yellow", "黄", "黄")), (INK, ("Dark grey", "深灰", "濃いグレー")), ("#fff", ("White", "白", "白"))]
+    b = tx(8, 20, "", 14, MUTED, 500, tri=("Cap colour", "管盖颜色", "キャップの色"))
+    for k, (col, name) in enumerate(caps):
+        x, y = 6 + (k % 4) * 103, 34 + (k // 4) * 50
+        on = k == 0
+        b += f'<rect x="{x}" y="{y}" width="95" height="38" rx="19" fill="{LAV if on else "#fff"}" stroke="{PUR if on else LINE}" stroke-width="2"/>'
+        b += f'<circle cx="{x + 20}" cy="{y + 19}" r="8" fill="{col}"' + (f' stroke="{MUTED}" stroke-width="1.5"' if col == "#fff" else "") + '/>'
+        b += tx(x + 34, y + 24, "", 13, PURD if on else INK, 500, tri=name)
+    return svg(420, 126, b, "Cap colours to choose from for a label")
+
+
+def answer():
+    b = f'<rect x="6" y="6" width="330" height="46" rx="23" fill="#fff" stroke="{PUR}" stroke-width="2"/>'
+    b += f'<circle cx="34" cy="28" r="8" fill="none" stroke="{PUR}" stroke-width="2.5"/><path d="M40 34l6 6" stroke="{PUR}" stroke-width="2.5" stroke-linecap="round"/>' + tx(58, 35, "TM3", 18, INK, 600)
+    tabs = [(("Notes 36", "笔记 36", "ノート 36"), True), (("Plasmids 1", "质粒 1", "プラスミド 1"), False), (("Frozen cells 3", "冻存细胞 3", "凍結細胞 3"), False)]
+    x = 8
+    for lab, on in tabs:
+        w = 124
+        b += f'<rect x="{x}" y="70" width="{w}" height="34" rx="17" fill="{LAV if on else "#fff"}" stroke="{PUR if on else LINE}" stroke-width="2"/>' + tx(x + w / 2, 92, "", 13.5, PURD if on else INK, 600 if on else 500, "middle", tri=lab)
+        x += w + 10
+    rows = [("2026", ("24 notes", "24 条笔记", "24 件"), 1.0), ("2025", ("9 notes", "9 条笔记", "9 件"), .38), ("2024", ("3 notes", "3 条笔记", "3 件"), .13)]
+    for k, (yr, n, frac) in enumerate(rows):
+        y = 122 + k * 44
+        b += f'<rect x="8" y="{y}" width="500" height="36" rx="10" fill="#fff" stroke="{LINE}" stroke-width="1.5"/>' + tx(24, y + 24, yr, 15, INK, 700)
+        b += f'<rect x="84" y="{y + 13}" width="{260 * frac:.0f}" height="10" rx="5" fill="{GRNL if k == 0 else MINT}"/>' + tx(492, y + 24, "", 13.5, MUTED, 500, "end", tri=n)
+    return svg(516, 256, b, "Sheedy's answer: notes, plasmids and frozen cells for one name, by year")
+
+
+MAT_BIG = ("Every tube has a place.", "每一管，都有位置。", "すべてのチューブに、場所を。")
+
+
+def mat_story(t, base):
+    """The materials page, all drawn. t is site_gen.t; base is the folder of the Sheedy picture."""
+    def card(cls, art, title=None, lines=()):
+        cap = ""
+        if title:
+            cap = '<figcaption>' + t(*title, tag="b") + "".join(t(*ln[:3], cls=ln[3] if len(ln) > 3 else "") for ln in lines) + '</figcaption>'
+        return f'<figure class="ps-card {cls}">{cap}<div class="ps-art">{art}</div></figure>'
+    sheedy = (f'<img class="ps-sheedy" src="{base}sheedy.webp" data-src-en="{base}sheedy.webp" data-src-zh="{base}sheedy.zh.webp" alt="Sheedy" loading="lazy">'
+              f'<div class="ps-answer">{answer()}</div>')
+    out = '<div class="ps ps-mat">' + t(*MAT_BIG, tag="p", cls="ps-big") + '<div class="ps-grid">'
+    out += card("ps-box", box())
+    out += card("ps-side", tube(), ("Each tube", "每一管", "1 本ごと"),
+                [("Freeze–thaws counted for you", "冻融次数自动记", "凍結融解の回数を自動で記録", "ps-hl"),
+                 ("Take out and use, or used up, in one tap", "取出使用、用完了，点一下", "取り出す・使い切るをワンタップ")])
+    out += card("ps-side", label(), ("Label", "标签", "ラベル"),
+                [("Concentration, date and maker filled in from the plasmid, frozen cells or reagent", "浓度、日期、谁做的，从质粒、冻存、试剂自动带出来", "濃度・日付・作成者を、プラスミド・凍結細胞・試薬から自動入力")])
+    out += card("ps-wide ps-ask", sheedy, ("Just ask Sheedy", "问 Sheedy 一句就够了", "Sheedy に聞くだけ"),
+                [("Give it a name: notes, plasmids and frozen cells come up together, by year", "给它一个名字，笔记、质粒、冻存细胞一起找出来，按年份分好", "名前を伝えると、ノート・プラスミド・凍結細胞をまとめて、年ごとに")])
+    out += card("ps-wide ps-track", tracking(), ("See where it went", "这一管，用在了哪", "どこで使ったか"),
+                [("Which day and which experiment used it. Tap a point to open that note", "哪天、哪个实验用了它，点一下打开那条笔记", "いつ・どの実験で使ったか。点をタップでノートを開く")])
+    return out + '</div></div>'

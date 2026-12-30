@@ -62,7 +62,7 @@ def build(p):
     nxt_href, nxt = p["next"]
     num = p["num"]
     num_html = f'<span class="fd-num-s" aria-hidden="true">{num}</span>' if num else ''
-    body = (header() + f'<main class="fd-detail{" fd-nogallery" if p.get("story") else ""}">'
+    body = (header() + f'<main class="fd-detail{" fd-nogallery" if p.get("story") else ""}{" fd-pstory" if p.get("drawn") else ""}">'
             '<div class="fd-back"><a href="features.html" aria-label="Back to features">'
             '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>'
             + t(*p["feat"], cls="fd-back-title") + '</div>'
@@ -76,7 +76,7 @@ def build(p):
             + '<div class="fd-head-cta"><a href="download.html" class="fd-cta-dl">' + t("Free download", "免费下载", "無料ダウンロード") + '</a>'
             + f'<a href="{nxt_href}" class="fd-cta-next">'
             + t("Next: " + nxt[0] + " →", "下一个功能：" + nxt[1] + " →", "次へ：" + nxt[2] + " →") + '</a></div></div>'
-            + (story(p) if p.get("story") else
+            + (ART.mat_story(t, f'{A}{p["dir"]}/') if p.get("drawn") else story(p) if p.get("story") else
                '<div class="fd-body">' + t("Feature details", "功能详情", "機能の詳細", tag="p", cls="fd-body-label") + secs + '</div>')
             + '</main>'
             '<nav class="fd-bar" aria-label="Page actions">'
@@ -94,7 +94,7 @@ def G(slot, en, zh, ja):
 
 PAGES = {
     "feature-materials.html": dict(
-        dir="materials", zh=("freezer", "tube", "label", "sheedy", "search", "search-m", "tracking", "tracking-m"), ja=("tube", "label", "tracking", "tracking-m"),
+        dir="materials", drawn=True, zh=("freezer", "tube", "label", "sheedy", "search", "search-m", "tracking", "tracking-m"), ja=("tube", "label", "tracking", "tracking-m"),
         story=[
             dict(big=("Every tube has a place.", "每一管，都有位置。", "すべてのチューブに、場所を。"), h=("Put it in", "放进去", "入れる"), sub=("Freezers, boxes, one tube per cell", "冰箱、盒子、一格一管", "冷凍庫・箱・1 マス 1 本"), color="#E9F4EE", role="hero", tiles=[
                 dict(span=5, imgs=["freezer"], art=ART.freezer, title=("Freezers", "冰箱", "冷凍庫"),
